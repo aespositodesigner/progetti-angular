@@ -38,7 +38,8 @@ import {
   faSearch,
   faBox,
   faCog,
-  // Aggiungi tutte le altre icone che usi
+  faInfoCircle,
+  faEye,
 } from '@fortawesome/free-solid-svg-icons';
 
 export function tokenGetter() {
@@ -113,7 +114,9 @@ export class AppModule
       faClipboardCheck,
       faEdit,
       faTrash,
-      faSearch
+      faSearch,
+      faInfoCircle,
+      faEye
     );
   }
 }

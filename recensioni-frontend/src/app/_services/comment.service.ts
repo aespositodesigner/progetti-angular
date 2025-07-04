@@ -8,7 +8,7 @@ import { CommentoDTO } from '../_models/comment';
 })
 export class CommentService
 {
-  private baseUrl = 'http://localhost:8080/api/recensioni/commenti';
+  private baseUrl = 'http://localhost:8080/recensioni/api/commenti';
 
   constructor(private http: HttpClient) { }
 

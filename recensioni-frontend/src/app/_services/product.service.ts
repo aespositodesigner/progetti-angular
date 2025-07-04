@@ -8,7 +8,7 @@ import { ProdottoDTO } from '../_models/product';
 })
 export class ProductService
 {
-  private baseUrl = 'http://localhost:8080/api/recensioni/prodotti';
+  private baseUrl = 'http://localhost:8080/recensioni/api/prodotti';
 
   constructor(private http: HttpClient) { }
 

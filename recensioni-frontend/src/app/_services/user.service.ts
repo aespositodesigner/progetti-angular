@@ -8,7 +8,7 @@ import { UtenteResponseDTO, UtenteUpdateRequestDTO, UtenteCreateRequestDTO } fro
 })
 export class UserService
 {
-  private baseUrl = 'http://localhost:8080/api/recensioni/utenti';
+  private baseUrl = 'http://localhost:8080/recensioni/api/utenti';
 
   constructor(private http: HttpClient) { }
 

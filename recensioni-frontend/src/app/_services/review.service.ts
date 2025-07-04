@@ -9,8 +9,8 @@ import { VotoRecensioneDTO } from '../_models/vote';
 })
 export class ReviewService
 {
-  private baseUrl = 'http://localhost:8080/api/recensioni/recensioni';
-  private voteBaseUrl = 'http://localhost:8080/api/recensioni/voti-recensioni';
+  private baseUrl = 'http://localhost:8080/recensioni/api/recensioni';
+  private voteBaseUrl = 'http://localhost:8080/recensioni/api/voti-recensioni';
 
   constructor(private http: HttpClient) { }
 
