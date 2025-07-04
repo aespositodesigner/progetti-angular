@@ -24,10 +24,10 @@ export class CommentService
 
   getCommentsByReview(reviewId: number): Observable<CommentoDTO[]>
   {
-    return this.http.get<CommentoDTO[]>(`${this.baseUrl}/recensioni/${reviewId}`);
+    return this.http.get<CommentoDTO[]>(`${this.baseUrl}/recensione/${reviewId}`);
   }
 
-  createComment(comment: CommentoDTO): Observable<CommentoDTO>
+  createComment(comment: Omit<CommentoDTO, 'id'>): Observable<CommentoDTO>
   {
     return this.http.post<CommentoDTO>(this.baseUrl, comment);
   }

@@ -22,7 +22,7 @@ export class ProductService
     return this.http.get<ProdottoDTO>(`${this.baseUrl}/${id}`);
   }
 
-  createProduct(product: ProdottoDTO): Observable<ProdottoDTO>
+  createProduct(product: Omit<ProdottoDTO, 'id'>): Observable<ProdottoDTO>
   {
     return this.http.post<ProdottoDTO>(this.baseUrl, product);
   }

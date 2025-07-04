@@ -1,8 +1,7 @@
-// src/app/_services/user.service.ts
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import { UtenteResponseDTO, UtenteUpdateRequestDTO, UtenteCreateRequestDTO } from '../_models/auth';
+import { UtenteResponseDTO, UtenteUpdateRequestDTO, UtenteCreateRequestDTO } from '../_models/user';
 
 @Injectable({
   providedIn: 'root'
