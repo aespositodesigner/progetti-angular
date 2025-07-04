@@ -1,0 +1,48 @@
+<div class="container mt-4">
+  <h2>{{ isEditMode ? 'Modifica Prodotto' : 'Crea Nuovo Prodotto' }}</h2>
+  <hr>
+
+  <div *ngIf="message" [class.alert-success]="!isError" [class.alert-danger]="isError" class="alert">
+    {{ message }}
+  </div>
+
+  <form [formGroup]="productForm" (ngSubmit)="onSubmit()">
+    <div class="mb-3">
+      <label for="nome" class="form-label">Nome Prodotto</label>
+      <input type="text" id="nome" formControlName="nome" class="form-control"
+             [class.is-invalid]="productForm.get('nome')?.invalid && productForm.get('nome')?.touched">
+      <div *ngIf="productForm.get('nome')?.invalid && productForm.get('nome')?.touched" class="invalid-feedback">
+        Il nome è obbligatorio e deve avere almeno 3 caratteri.
+      </div>
+    </div>
+
+    <div class="mb-3">
+      <label for="descrizione" class="form-label">Descrizione</label>
+      <textarea id="descrizione" formControlName="descrizione" class="form-control" rows="3"></textarea>
+    </div>
+
+    <div class="mb-3">
+      <label for="categoria" class="form-label">Categoria</label>
+      <input type="text" id="categoria" formControlName="categoria" class="form-control"
+             [class.is-invalid]="productForm.get('categoria')?.invalid && productForm.get('categoria')?.touched">
+      <div *ngIf="productForm.get('categoria')?.invalid && productForm.get('categoria')?.touched" class="invalid-feedback">
+        La categoria è obbligatoria.
+      </div>
+    </div>
+
+    <div class="mb-3">
+      <label for="produttore" class="form-label">Produttore</label>
+      <input type="text" id="produttore" formControlName="produttore" class="form-control">
+    </div>
+
+    <div class="mb-3">
+      <label for="immagineUrl" class="form-label">URL Immagine</label>
+      <input type="url" id="immagineUrl" formControlName="immagineUrl" class="form-control">
+    </div>
+
+    <button type="submit" class="btn btn-primary" [disabled]="productForm.invalid">
+      {{ isEditMode ? 'Aggiorna Prodotto' : 'Crea Prodotto' }}
+    </button>
+    <button type="button" class="btn btn-secondary ms-2" (click)="router.navigateByUrl('/products')">Annulla</button>
+  </form>
+</div>

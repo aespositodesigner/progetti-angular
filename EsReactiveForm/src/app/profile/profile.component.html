@@ -1,0 +1,65 @@
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+      <div class="card shadow-sm border-0">
+        <div class="card-body p-4 text-center">
+          <div *ngIf="auth.user$ | async as user">
+            <h2 class="card-title mb-4">Il Tuo Profilo</h2>
+
+            <div *ngIf="user.picture" class="mb-3">
+              <img [src]="user.picture" alt="Immagine profilo utente" class="rounded-circle border border-primary p-1" style="width: 150px; height: 150px; object-fit: cover;">
+            </div>
+
+            <h3 class="mb-2">{{ user.name }}</h3>
+
+            <p class="text-muted mb-4" *ngIf="user.email">{{ user.email }}</p>
+
+            <hr class="my-4">
+
+            <div class="text-start">
+              <h5 class="mb-3">Dettagli Utente</h5>
+              <ul class="list-group list-group-flush">
+                <li class="list-group-item d-flex justify-content-between align-items-center">
+                  <strong>Nome Completo:</strong>
+                  <span>{{ user.name }}</span>
+                </li>
+                <li class="list-group-item d-flex justify-content-between align-items-center" *ngIf="user.nickname">
+                  <strong>Nickname:</strong>
+                  <span>{{ user.nickname }}</span>
+                </li>
+                <li class="list-group-item d-flex justify-content-between align-items-center" *ngIf="user.email">
+                  <strong>Email:</strong>
+                  <span>{{ user.email }}</span>
+                </li>
+                <li class="list-group-item d-flex justify-content-between align-items-center" *ngIf="user.email_verified !== undefined">
+                  <strong>Email Verificata:</strong>
+                  <span [class]="user.email_verified ? 'text-success' : 'text-danger'">
+                    <i class="bi" [class.bi-check-circle-fill]="user.email_verified" [class.bi-x-circle-fill]="!user.email_verified"></i>
+                    {{ user.email_verified ? 'Sì' : 'No' }}
+                  </span>
+                </li>
+                <li class="list-group-item d-flex justify-content-between align-items-center" *ngIf="user.updated_at">
+                  <strong>Ultimo Aggiornamento:</strong>
+                  <span>{{ user.updated_at | date:'medium' }}</span>
+                </li>
+                <li class="list-group-item d-flex justify-content-between align-items-center" *ngIf="user.locale">
+                  <strong>Lingua Preferita:</strong>
+                  <span>{{ user.locale }}</span>
+                </li>
+                <li class="list-group-item d-flex justify-content-between align-items-center" *ngIf="user.sub">
+                  <strong>ID Utente (sub):</strong>
+                  <span class="text-break">{{ user.sub }}</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div *ngIf="!(auth.isAuthenticated$ | async)">
+            <h4 class="text-danger mb-3">Accesso Negato</h4>
+            <p class="text-muted">Per favore, esegui il <a routerLink="/" (click)="auth.loginWithRedirect()">login</a> per visualizzare le tue informazioni del profilo.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

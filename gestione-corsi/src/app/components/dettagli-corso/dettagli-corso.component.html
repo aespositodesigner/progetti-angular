@@ -1,0 +1,17 @@
+<div class="card mt-4" *ngIf="corso">
+  <div class="card-header">
+    <h3>Dettagli Corso: {{ corso.nome }}</h3>
+  </div>
+  <div class="card-body">
+    <p><strong>Nome:</strong> {{ corso.nome }}</p>
+    <p><strong>Argomenti:</strong> {{ corso.argomenti }}</p>
+    <p><strong>Durata:</strong> {{ corso.durataGiorni }} giorni</p>
+    <p><strong>Costo:</strong> {{ corso.costo | currency:'EUR':'symbol':'1.2-2' }}</p>
+    <p><strong>Min. Partecipanti:</strong> {{ corso.minPartecipanti }}</p>
+    <p><strong>Max. Partecipanti:</strong> {{ corso.maxPartecipanti }}</p>
+    <button class="btn btn-primary" (click)="goBack()">Torna alla Lista</button>
+  </div>
+</div>
+<div *ngIf="!corso" class="alert alert-warning mt-4">
+  Corso non trovato.
+</div>

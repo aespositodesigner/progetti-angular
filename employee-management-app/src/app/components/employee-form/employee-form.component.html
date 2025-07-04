@@ -1,0 +1,324 @@
+<div class="container-fluid mt-4">
+  <div class="row">
+    <div class="col-md-5 order-md-1">
+      <div class="card shadow-sm employee-form-card">
+        <div class="card-header bg-primary text-white text-center">
+          <h2 class="mb-0">
+            {{ isEditMode ? 'Modifica Dipendente' : 'Aggiungi Nuovo Dipendente' }}
+          </h2>
+        </div>
+        <div class="card-body">
+          <form [formGroup]="employeeForm" (ngSubmit)="onSubmit()">
+            <input type="hidden" formControlName="id" />
+
+            <div class="text-center mb-4">
+              <img
+                [src]="profileImageUrl"
+                class="img-thumbnail rounded-circle profile-img-preview"
+                alt="Immagine Profilo"
+                onerror="this.onerror=null; this.src='https://via.placeholder.com/150/CCCCCC/FFFFFF?text=No+Image';"
+              />
+            </div>
+
+            <div class="row mb-3">
+              <div class="col-md-6">
+                <label for="nome" class="form-label">Nome *</label>
+                <input
+                  type="text"
+                  id="nome"
+                  class="form-control"
+                  formControlName="nome"
+                  [class.is-invalid]="
+                    nome?.invalid && (nome?.dirty || nome?.touched)
+                  "
+                />
+                <div *ngIf="nome?.invalid && (nome?.dirty || nome?.touched)" class="invalid-feedback">
+                  <div *ngIf="nome?.errors?.['required']">Il nome è obbligatorio.</div>
+                  <div *ngIf="nome?.errors?.['minlength']">Il nome deve contenere almeno 2 caratteri.</div>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <label for="cognome" class="form-label">Cognome *</label>
+                <input
+                  type="text"
+                  id="cognome"
+                  class="form-control"
+                  formControlName="cognome"
+                  [class.is-invalid]="
+                    cognome?.invalid && (cognome?.dirty || cognome?.touched)
+                  "
+                />
+                <div *ngIf="cognome?.invalid && (cognome?.dirty || cognome?.touched)" class="invalid-feedback">
+                  <div *ngIf="cognome?.errors?.['required']">Il cognome è obbligatorio.</div>
+                  <div *ngIf="cognome?.errors?.['minlength']">Il cognome deve contenere almeno 2 caratteri.</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="row mb-3">
+              <div class="col-md-6">
+                <label for="codiceFiscale" class="form-label">Codice Fiscale *</label>
+                <input
+                  type="text"
+                  id="codiceFiscale"
+                  class="form-control"
+                  formControlName="codiceFiscale"
+                  [class.is-invalid]="
+                    codiceFiscale?.invalid &&
+                    (codiceFiscale?.dirty || codiceFiscale?.touched)
+                  "
+                />
+                <div *ngIf="
+                    codiceFiscale?.invalid &&
+                    (codiceFiscale?.dirty || codiceFiscale?.touched)
+                  "
+                     class="invalid-feedback"
+                >
+                  <div *ngIf="codiceFiscale?.errors?.['required']">Il codice fiscale è obbligatorio.</div>
+                  <div *ngIf="codiceFiscale?.errors?.['minlength'] || codiceFiscale?.errors?.['maxlength']">
+                    Il codice fiscale deve essere di esattamente 16 caratteri.
+                  </div>
+                  <div *ngIf="codiceFiscale?.errors?.['pattern']">Formato codice fiscale non valido.</div>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <label for="dataNascita" class="form-label">Data di Nascita *</label>
+                <input
+                  type="date"
+                  id="dataNascita"
+                  class="form-control"
+                  formControlName="dataNascita"
+                  [class.is-invalid]="
+                    dataNascita?.invalid && (dataNascita?.dirty || dataNascita?.touched)
+                  "
+                />
+                <div *ngIf="dataNascita?.invalid && (dataNascita?.dirty || dataNascita?.touched)" class="invalid-feedback">
+                  <div *ngIf="dataNascita?.errors?.['required']">La data di nascita è obbligatoria.</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label for="indirizzo" class="form-label">Indirizzo *</label>
+              <input
+                type="text"
+                id="indirizzo"
+                class="form-control"
+                formControlName="indirizzo"
+                [class.is-invalid]="
+                  indirizzo?.invalid && (indirizzo?.dirty || indirizzo?.touched)
+                "
+              />
+              <div *ngIf="indirizzo?.invalid && (indirizzo?.dirty || indirizzo?.touched)" class="invalid-feedback">
+                <div *ngIf="indirizzo?.errors?.['required']">L'indirizzo è obbligatorio.</div>
+                <div *ngIf="indirizzo?.errors?.['minlength']">L'indirizzo deve contenere almeno 2 caratteri.</div>
+              </div>
+            </div>
+
+            <div class="row mb-3">
+              <div class="col-md-4">
+                <label for="citta" class="form-label">Città *</label>
+                <input
+                  type="text"
+                  id="citta"
+                  class="form-control"
+                  formControlName="citta"
+                  [class.is-invalid]="
+                    citta?.invalid && (citta?.dirty || citta?.touched)
+                  "
+                />
+                <div *ngIf="citta?.invalid && (citta?.dirty || citta?.touched)" class="invalid-feedback">
+                  <div *ngIf="citta?.errors?.['required']">La città è obbligatoria.</div>
+                  <div *ngIf="citta?.errors?.['minlength']">La città deve contenere almeno 2 caratteri.</div>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <label for="provincia" class="form-label">Provincia *</label>
+                <input
+                  type="text"
+                  id="provincia"
+                  class="form-control"
+                  formControlName="provincia"
+                  [class.is-invalid]="
+                    provincia?.invalid && (provincia?.dirty || provincia?.touched)
+                  "
+                />
+                <div *ngIf="provincia?.invalid && (provincia?.dirty || provincia?.touched)" class="invalid-feedback">
+                  <div *ngIf="provincia?.errors?.['required']">La provincia è obbligatoria.</div>
+                  <div *ngIf="provincia?.errors?.['minlength']">La provincia deve contenere almeno 2 caratteri.</div>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <label for="cap" class="form-label">CAP *</label>
+                <input
+                  type="text"
+                  id="cap"
+                  class="form-control"
+                  formControlName="cap"
+                  [class.is-invalid]="
+                    cap?.invalid && (cap?.dirty || cap?.touched)
+                  "
+                />
+                <div *ngIf="cap?.invalid && (cap?.dirty || cap?.touched)" class="invalid-feedback">
+                  <div *ngIf="cap?.errors?.['required']">Il CAP è obbligatorio.</div>
+                  <div *ngIf="cap?.errors?.['minlength'] || cap?.errors?.['maxlength']">
+                    Il CAP deve essere di esattamente 5 caratteri.
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="row mb-3">
+              <div class="col-md-6">
+                <label for="mansione" class="form-label">Mansione *</label>
+                <input
+                  type="text"
+                  id="mansione"
+                  class="form-control"
+                  formControlName="mansione"
+                  [class.is-invalid]="
+                    mansione?.invalid && (mansione?.dirty || mansione?.touched)
+                  "
+                />
+                <div *ngIf="mansione?.invalid && (mansione?.dirty || mansione?.touched)" class="invalid-feedback">
+                  <div *ngIf="mansione?.errors?.['required']">La mansione è obbligatoria.</div>
+                  <div *ngIf="mansione?.errors?.['minlength']">La mansione deve contenere almeno 2 caratteri.</div>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <label for="iban" class="form-label">IBAN *</label>
+                <input
+                  type="text"
+                  id="iban"
+                  class="form-control"
+                  formControlName="iban"
+                  [class.is-invalid]="
+                    iban?.invalid && (iban?.dirty || iban?.touched)
+                  "
+                />
+                <div *ngIf="iban?.invalid && (iban?.dirty || iban?.touched)" class="invalid-feedback">
+                  <div *ngIf="iban?.errors?.['required']">L'IBAN è obbligatorio.</div>
+                  <div *ngIf="iban?.errors?.['minlength'] || iban?.errors?.['maxlength']">
+                    L'IBAN deve essere di esattamente 27 caratteri.
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label for="immagineProfiloUrl" class="form-label">URL Immagine Profilo</label>
+              <input
+                type="url"
+                id="immagineProfiloUrl"
+                class="form-control"
+                formControlName="immagineProfiloUrl"
+                [class.is-invalid]="immagineProfiloUrl?.invalid && (immagineProfiloUrl?.dirty || immagineProfiloUrl?.touched)"
+                placeholder="https://example.com/image.jpg"
+              />
+              <div *ngIf="immagineProfiloUrl?.invalid && (immagineProfiloUrl?.dirty || immagineProfiloUrl?.touched)" class="invalid-feedback">
+                <div *ngIf="immagineProfiloUrl?.errors?.['invalidUrl']">URL immagine profilo non valido.</div>
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label for="note" class="form-label">Note</label>
+              <textarea
+                id="note"
+                class="form-control"
+                formControlName="note"
+                rows="3"
+                [class.is-invalid]="note?.invalid && (note?.dirty || note?.touched)"
+              ></textarea>
+              <div *ngIf="note?.invalid && (note?.dirty || note?.touched)" class="invalid-feedback">
+                <div *ngIf="note?.errors?.['maxlength']">Le note non possono contenere più di 255 caratteri.</div>
+              </div>
+            </div>
+
+            <div class="d-grid gap-2">
+              <button
+                type="submit"
+                class="btn btn-success btn-lg"
+                [disabled]="employeeForm.invalid"
+              >
+                {{ isEditMode ? 'Aggiorna Dipendente' : 'Aggiungi Dipendente' }}
+              </button>
+              <button
+                type="button"
+                class="btn btn-secondary btn-lg"
+                (click)="resetForm()"
+              >
+                {{ isEditMode ? 'Annulla Modifica' : 'Reset Form' }}
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-7 order-md-2">
+      <div class="card shadow-sm employee-list-card">
+        <div class="card-header bg-info text-white text-center">
+          <h2 class="mb-0">Lista Dipendenti</h2>
+        </div>
+        <div class="card-body p-0">
+          <div *ngIf="employees.length === 0" class="alert alert-warning m-3 text-center">
+            Nessun dipendente presente. Aggiungine uno!
+          </div>
+          <ul class="list-group list-group-flush" *ngIf="employees.length > 0">
+            <li
+              class="list-group-item d-flex justify-content-between align-items-center employee-item"
+              *ngFor="let employee of employees"
+            >
+              <div class="employee-info">
+                <img
+                  [src]="
+                    (employee.immagineProfiloUrl && isValidUrl(employee.immagineProfiloUrl))
+                      ? employee.immagineProfiloUrl
+                      : defaultImageUrl
+                  "
+                  class="img-fluid rounded-circle me-3 list-profile-img"
+                  alt="Profilo"
+                  onerror="this.onerror=null; this.src='https://via.placeholder.com/50/CCCCCC/FFFFFF?text=NI';"
+                />
+                <div>
+                  <h5 class="mb-1">{{ employee.nome }} {{ employee.cognome }}</h5>
+                  <p class="mb-0 text-muted">{{ employee.mansione }} - {{ employee.citta }}</p>
+                </div>
+              </div>
+              <div class="employee-actions">
+                <button
+                  class="btn btn-sm btn-outline-primary me-2"
+                  (click)="editEmployee(employee)"
+                  title="Modifica Dipendente"
+                >
+                  <i class="bi bi-pencil-fill"></i> Modifica
+                </button>
+                <button
+                  class="btn btn-sm btn-outline-danger"
+                  (click)="deleteEmployee(employee.id, confirmDeleteModal)"
+                  title="Elimina Dipendente"
+                >
+                  <i class="bi bi-trash-fill"></i> Elimina
+                </button>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<ng-template #confirmDeleteModal let-modal>
+  <div class="modal-header">
+    <h4 class="modal-title" id="modal-basic-title">Conferma Eliminazione</h4>
+    <button type="button" class="btn-close" aria-label="Close" (click)="modal.dismiss('Cross click')"></button>
+  </div>
+  <div class="modal-body">
+    <p>Sei sicuro di voler eliminare questo dipendente? Questa azione è irreversibile.</p>
+  </div>
+  <div class="modal-footer">
+    <button type="button" class="btn btn-outline-secondary" (click)="modal.dismiss('cancel click')">Annulla</button>
+    <button type="button" class="btn btn-danger" (click)="modal.close('confirm')">Elimina</button>
+  </div>
+</ng-template>

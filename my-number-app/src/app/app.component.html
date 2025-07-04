@@ -1,0 +1,35 @@
+<div class="container my-5">
+  <div class="text-center mb-4">
+    <h1 class="display-4 text-primary">{{ title }}</h1>
+    <p class="lead">Genera e visualizza numeri casuali pari o dispari.</p>
+  </div>
+
+  <div class="d-grid gap-2 col-6 mx-auto mb-4">
+    <button class="btn btn-success btn-lg" (click)="generaNumero()">Genera Numero Casuale</button>
+  </div>
+
+  <hr class="my-4">
+
+  <div class="row justify-content-center mb-4">
+    <div class="col-auto">
+      <button class="btn btn-outline-primary me-2" [class.active]="showPari" (click)="mostraPari()">Mostra Pari</button>
+      <button class="btn btn-outline-info" [class.active]="showDispari" (click)="mostraDispari()">Mostra Dispari</button>
+    </div>
+  </div>
+
+  <div class="row justify-content-center">
+    <div class="col-md-6">
+      <div *ngIf="showPari" class="card shadow-sm mb-4">
+        <div class="card-body">
+          <app-number-list [numbers]="numeriPari" [title]="'Numeri Pari'"></app-number-list>
+        </div>
+      </div>
+
+      <div *ngIf="showDispari" class="card shadow-sm">
+        <div class="card-body">
+          <app-number-list [numbers]="numeriDispari" [title]="'Numeri Dispari'"></app-number-list>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

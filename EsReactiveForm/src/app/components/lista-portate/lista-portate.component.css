@@ -1,0 +1,11 @@
+.card-title
+{
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: #007bff;
+}
+
+.card-text.text-muted
+{
+  font-size: 0.95rem;
+}

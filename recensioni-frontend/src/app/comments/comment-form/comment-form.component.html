@@ -1,0 +1,24 @@
+<div class="card p-3 mb-3">
+  <h5>{{ isEditMode ? 'Modifica il tuo commento' : 'Aggiungi un commento' }}</h5>
+  <hr>
+
+  <div *ngIf="message" [class.alert-success]="!isError" [class.alert-danger]="isError" class="alert">
+    {{ message }}
+  </div>
+
+  <form [formGroup]="commentForm" (ngSubmit)="onSubmit()">
+    <div class="mb-3">
+      <label for="contenuto" class="form-label">Contenuto del Commento</label>
+      <textarea id="contenuto" formControlName="contenuto" class="form-control" rows="2"
+                [class.is-invalid]="commentForm.get('contenuto')?.invalid && commentForm.get('contenuto')?.touched"></textarea>
+      <div *ngIf="commentForm.get('contenuto')?.invalid && commentForm.get('contenuto')?.touched" class="invalid-feedback">
+        Il contenuto è obbligatorio e non può superare i 500 caratteri.
+      </div>
+    </div>
+
+    <button type="submit" class="btn btn-sm btn-primary me-2" [disabled]="commentForm.invalid">
+      {{ isEditMode ? 'Aggiorna Commento' : 'Invia Commento' }}
+    </button>
+    <button *ngIf="isEditMode" type="button" class="btn btn-sm btn-secondary" (click)="onCancel()">Annulla</button>
+  </form>
+</div>

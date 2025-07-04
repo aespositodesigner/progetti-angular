@@ -1,0 +1,52 @@
+<div class="container d-flex justify-content-center align-items-center min-vh-100">
+  <div class="card shadow-lg p-4" style="width: 25rem;">
+    <div class="card-body">
+      <h3 class="card-title text-center mb-4">Registrati</h3>
+      <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+        <div class="mb-3">
+          <label for="username" class="form-label">Nome Utente</label>
+          <input type="text" id="username" class="form-control" formControlName="username"
+                 [class.is-invalid]="registerForm.get('username')?.invalid && registerForm.get('username')?.touched">
+          <div *ngIf="registerForm.get('username')?.invalid && registerForm.get('username')?.touched" class="invalid-feedback">
+            Il nome utente è richiesto.
+          </div>
+        </div>
+        <div class="mb-3">
+          <label for="email" class="form-label">Email</label>
+          <input type="email" id="email" class="form-control" formControlName="email"
+                 [class.is-invalid]="registerForm.get('email')?.invalid && registerForm.get('email')?.touched">
+          <div *ngIf="registerForm.get('email')?.invalid && registerForm.get('email')?.touched" class="invalid-feedback">
+            Inserisci un'email valida.
+          </div>
+        </div>
+        <div class="mb-3">
+          <label for="password" class="form-label">Password</label>
+          <input type="password" id="password" class="form-control" formControlName="password"
+                 [class.is-invalid]="registerForm.get('password')?.invalid && registerForm.get('password')?.touched">
+          <div *ngIf="registerForm.get('password')?.invalid && registerForm.get('password')?.touched" class="invalid-feedback">
+            La password è richiesta e deve avere almeno 6 caratteri.
+          </div>
+        </div>
+        <div class="mb-3">
+          <label for="confirmPassword" class="form-label">Conferma Password</label>
+          <input type="password" id="confirmPassword" class="form-control" formControlName="confirmPassword"
+                 [class.is-invalid]="registerForm.get('confirmPassword')?.invalid && registerForm.get('confirmPassword')?.touched || registerForm.hasError('mismatch')">
+          <div *ngIf="registerForm.get('confirmPassword')?.invalid && registerForm.get('confirmPassword')?.touched" class="invalid-feedback">
+            Conferma password richiesta.
+          </div>
+          <div *ngIf="registerForm.hasError('mismatch') && registerForm.get('confirmPassword')?.touched" class="invalid-feedback d-block">
+            Le password non corrispondono.
+          </div>
+        </div>
+        <div *ngIf="registerError" class="alert alert-danger mt-3">{{ registerError }}</div>
+        <div *ngIf="registerSuccess" class="alert alert-success mt-3">Registrazione avvenuta con successo! Reindirizzamento al login...</div>
+        <div class="d-grid gap-2">
+          <button type="submit" class="btn btn-success mt-3" [disabled]="registerForm.invalid">
+            <i class="bi bi-person-plus-fill me-2"></i>Registrati
+          </button>
+          <button type="button" class="btn btn-link mt-2" (click)="goToLogin()">Hai già un account? Accedi qui</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

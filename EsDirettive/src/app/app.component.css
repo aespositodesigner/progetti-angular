@@ -1,0 +1,26 @@
+.error-message
+{
+  color: red;
+  font-size: 0.8em;
+  margin-top: 5px;
+}
+
+.custom-tooltip {
+  position: fixed;
+  background-color: #333;
+  color: #fff;
+  padding: 8px 12px;
+  border-radius: 4px;
+  font-size: 0.9em;
+  white-space: nowrap;
+  z-index: 1000;
+  pointer-events: none;
+  transition: opacity 0.2s ease-in-out;
+  opacity: 0;
+  max-width: 200px;
+  text-align: center;
+}
+
+.custom-tooltip.is-visible {
+  opacity: 1;
+}

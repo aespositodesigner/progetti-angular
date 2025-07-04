@@ -1,0 +1,292 @@
+.hero-section
+{
+  height: 80vh;
+  background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
+  url('https://source.unsplash.com/random/1600x900/?office,teamwork') no-repeat center center;
+  background-size: cover;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  color: white;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.hero-section::before
+{
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 123, 255, 0.2);
+  z-index: 1;
+}
+
+.hero-section .container
+{
+  position: relative;
+  z-index: 2;
+}
+
+.hero-section h1
+{
+  font-size: 3.5rem;
+  font-weight: 700;
+  margin-bottom: 20px;
+  line-height: 1.2;
+}
+
+.hero-section p.lead
+{
+  font-size: 1.5rem;
+  font-weight: 300;
+}
+
+.hero-section .btn-primary
+{
+  background-color: #007bff;
+  border-color: #007bff;
+  padding: 15px 30px;
+  font-size: 1.3rem;
+  border-radius: 50px;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 10px rgba(0, 123, 255, 0.4);
+}
+
+.hero-section .btn-primary:hover
+{
+  background-color: #0056b3;
+  border-color: #0056b3;
+  transform: translateY(-3px);
+  box-shadow: 0 6px 15px rgba(0, 123, 255, 0.6);
+}
+
+.hero-section .btn-outline-light
+{
+  padding: 15px 30px;
+  font-size: 1.3rem;
+  border-radius: 50px;
+  border: 2px solid white;
+  color: white;
+  transition: all 0.3s ease;
+}
+
+.hero-section .btn-outline-light:hover
+{
+  background-color: rgba(255, 255, 255, 0.1);
+  color: white;
+  transform: translateY(-3px);
+}
+
+.features-section
+{
+  background-color: #f8f9fa;
+  padding: 80px 0;
+}
+
+.features-section h2
+{
+  font-size: 2.5rem;
+  font-weight: 600;
+  color: #343a40;
+  margin-bottom: 60px;
+}
+
+.feature-card
+{
+  background-color: #ffffff;
+  border-radius: 12px;
+  padding: 30px;
+  transition: all 0.3s ease;
+  min-height: 250px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.feature-card:hover
+{
+  transform: translateY(-10px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15) !important;
+}
+
+.feature-icon
+{
+  font-size: 3.5rem;
+  color: #007bff;
+  margin-bottom: 20px;
+}
+
+.feature-card h3
+{
+  font-size: 1.7rem;
+  font-weight: 600;
+  color: #343a40;
+  margin-bottom: 15px;
+}
+
+.feature-card p
+{
+  font-size: 1.1rem;
+  color: #6c757d;
+  line-height: 1.6;
+}
+
+.call-to-action
+{
+  padding: 60px 0;
+  background: linear-gradient(
+    to right,
+    #007bff,
+    #0056b3
+  );
+  color: white;
+}
+
+.call-to-action h2
+{
+  font-size: 2.8rem;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+.call-to-action p.lead
+{
+  font-size: 1.4rem;
+  font-weight: 300;
+}
+
+.call-to-action .btn-light
+{
+  background-color: #ffffff;
+  color: #007bff;
+  border-color: #ffffff;
+  padding: 15px 35px;
+  font-size: 1.4rem;
+  border-radius: 50px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.call-to-action .btn-light:hover
+{
+  background-color: #e2e6ea;
+  color: #0056b3;
+  transform: translateY(-3px);
+  box-shadow: 0 5px 15px rgba(255, 255, 255, 0.3);
+}
+
+.footer
+{
+  background-color: #343a40 !important;
+  color: rgba(255, 255, 255, 0.6) !important;
+  padding: 30px 0;
+  font-size: 0.9rem;
+}
+
+.footer p
+{
+  margin-bottom: 5px;
+}
+
+.footer i.bi-heart-fill
+{
+  color: #dc3545;
+  margin: 0 5px;
+}
+
+@keyframes pulse
+{
+  0% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+
+.pulse-button
+{
+  animation: pulse 2s infinite ease-in-out;
+}
+
+.animate__animated {
+  visibility: hidden;
+}
+
+.animate__animated.animate__fadeInDown,
+.animate__animated.animate__fadeInUp,
+.animate__animated.animate__zoomIn,
+.animate__animated.animate__fadeInLeft,
+.animate__animated.animate__fadeInRight,
+.animate__animated.animate__pulse {
+  visibility: visible;
+}
+
+@media (max-width: 768px)
+{
+  .hero-section
+  {
+    height: 70vh;
+  }
+  .hero-section h1
+  {
+    font-size: 2.5rem;
+  }
+  .hero-section p.lead
+  {
+    font-size: 1.2rem;
+  }
+  .hero-section .btn-lg
+  {
+    font-size: 1.1rem;
+    padding: 12px 25px;
+  }
+  .features-section h2
+  {
+    font-size: 2rem;
+  }
+  .feature-card
+  {
+    min-height: auto;
+  }
+  .feature-icon
+  {
+    font-size: 3rem;
+  }
+  .call-to-action h2
+  {
+    font-size: 2rem;
+  }
+  .call-to-action p.lead
+  {
+    font-size: 1.2rem;
+  }
+  .call-to-action .btn-lg
+  {
+    font-size: 1.2rem;
+    padding: 12px 30px;
+  }
+}
+
+@media (max-width: 576px)
+{
+  .hero-section
+  {
+    height: 60vh;
+  }
+  .hero-section h1
+  {
+    font-size: 2rem;
+  }
+  .hero-section p.lead
+  {
+    font-size: 1rem;
+  }
+  .hero-section .btn-lg
+  {
+    width: 100%;
+    margin-bottom: 15px;
+  }
+}

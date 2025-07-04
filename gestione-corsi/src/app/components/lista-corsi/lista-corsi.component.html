@@ -1,0 +1,20 @@
+<div class="card mt-4">
+  <div class="card-header">
+    <h3>Lista Corsi Disponibili</h3>
+  </div>
+  <div class="card-body">
+    <div *ngIf="corsi.length === 0" class="alert alert-info">Nessun corso disponibile.</div>
+    <ul class="list-group">
+      <li *ngFor="let corso of corsi" class="list-group-item d-flex justify-content-between align-items-center">
+        <div>
+          <strong>{{ corso.nome }}</strong> - Prezzo: {{ corso.costo | currency:'EUR':'symbol':'1.2-2' }}
+        </div>
+        <div>
+          <button class="btn btn-info btn-sm me-2" (click)="viewDetails(corso.id!)">Dettagli</button>
+          <button class="btn btn-warning btn-sm me-2" (click)="editCorso(corso.id!)">Modifica</button>
+          <button class="btn btn-danger btn-sm me-2" (click)="deleteCorso(corso.id!)">Elimina</button>
+        </div>
+      </li>
+    </ul>
+  </div>
+</div>

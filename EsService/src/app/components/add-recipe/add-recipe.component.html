@@ -1,0 +1,15 @@
+<div style="text-align:center">
+  <h2>Aggiungi Nuova Ricetta</h2>
+</div>
+
+<div class="add-recipe-form">
+  <div class="form-group">
+    <label for="title">Titolo Ricetta:</label>
+    <input type="text" id="title" [(ngModel)]="newRecipeTitle" placeholder="Es: Lasagne al Forno">
+  </div>
+  <div class="form-group">
+    <label for="ingredients">Ingredienti (separati da virgola):</label>
+    <textarea id="ingredients" [(ngModel)]="newRecipeIngredients" rows="3" placeholder="Es: Pasta, Besciamella, Ragù, Parmigiano"></textarea>
+  </div>
+  <button (click)="addRecipe()" [disabled]="!newRecipeTitle.trim() || !newRecipeIngredients.trim()">Aggiungi Ricetta</button>
+</div>

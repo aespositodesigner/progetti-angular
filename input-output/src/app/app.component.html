@@ -1,0 +1,140 @@
+<div class="container mt-4">
+  <h1 class="text-center mb-4">{{ title }}</h1>
+
+  <div class="row">
+    <div class="col-md-5">
+      <div class="card shadow-sm mb-4">
+        <div class="card-header bg-primary text-white">
+          <h2 class="h5 mb-0">Lista Persone</h2>
+        </div>
+        <div class="card-body">
+          <div *ngFor="let p of persone">
+            <app-persona-detail [persona]="p" (personaSelected)="onPersonaSelected($event)"></app-persona-detail>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-7">
+      <div class="card shadow-sm">
+        <div class="card-header bg-success text-white">
+          <h2 class="h5 mb-0">Dettagli e Modifica</h2>
+        </div>
+        <div class="card-body">
+          <app-modifica-persona
+            [personaToEdit]="selectedPersona" (personaUpdated)="updatePersonaInList($event)">
+          </app-modifica-persona>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!--<div>
+  <h1>ES PIPE 1</h1>
+  <p>'5, 10, 15' diventa: {{ '5, 10, 15' | spitAndSum }}</p>
+  <p>'5' diventa: {{ '5' | spitAndSum }}</p>
+  <p>'5, ciao, 10' diventa: {{ '5, ciao, 10' | spitAndSum }}</p>
+  <p>'1, 2, 3, a' diventa: {{ '1, 2, 3, a' | spitAndSum }}</p>
+  <p>'' (vuoto) diventa: {{ '' | spitAndSum }}</p>
+  <p>'5, 18'  diventa: {{ '5, 18' | spitAndSum }}</p>
+  <p>' ' (spazi) diventa: {{ ' ' | spitAndSum }}</p>
+  <p>'2, 17, 19, 6, 4, 38, 27'   diventa {{ '2, 17, 19, 6, 4, 38, 27' | spitAndSum }}</p>
+  <p>null diventa: {{ null | spitAndSum }}</p>
+  <p>undefined diventa: {{ undefined | spitAndSum }}</p>
+</div>> <!-->
+
+<!--<div>
+<h1>ES PIPE 2</h1>
+<p>'1500KB' diventa: {{ '1500KB' | convert }}</p>
+<p>'1000KB' diventa: {{ '1000KB' | convert }}</p>
+<p>'1030MB' diventa: {{ '1030MB' | convert }}</p>
+<p>'128637KB' diventa: {{ '128637KB' | convert }}</p>
+<p>'500MB' diventa: {{ '500MB' | convert }}</p>
+<p>'2GB' diventa: {{ '2GB' | convert }}</p>
+<p>'1024KB' diventa: {{ '1024KB' | convert }}</p>
+<p>'2870KB' diventa: {{ '2870KB' | convert }}</p>
+<p>'1024MB' diventa: {{ '1024MB' | convert }}</p>
+<p>'0.5KB' diventa: {{ '0.5KB' | convert }}</p>
+<p>'invalid input' diventa: {{ 'invalid input' | convert }}</p>
+<p>'' (vuoto) diventa: {{ '' | convert }}</p>
+<p>null diventa: {{ null | convert }}</p>
+<div><!-->
+
+<!--<div>
+  <h1>ES PIPE 3</h1>
+  <p>'Fabio Leonardi' diventa: {{ 'Fabio Leonardi' | iniziali }}</p>
+  <p>'single' diventa: {{ 'single' | iniziali }}</p>
+  <p>'   spaced   words   ' diventa: {{ '   spaced   words   ' | iniziali }}</p>
+  <p>'Matteo Angelucci' diventa: {{ 'Matteo Angelucci' | iniziali }}</p>
+  <p>'' (vuoto) diventa: {{ '' | iniziali }}</p>
+  <p>null diventa: {{ null | iniziali }}</p>
+  <p>undefined diventa: {{ undefined | iniziali }}</p>
+  <p>'Carlos Sainz Vázquez de Castro' diventa: {{ 'Carlos Sainz Vázquez de Castro' | iniziali }}</p>
+  <p>'  ' (solo spazi) diventa: {{ '  ' | iniziali }}</p>
+</div><!-->
+
+<!--
+<div>
+  <h1>ES PIPE 4</h1>
+  <p>'yuri' | repeatPipe:5 restituisce: '{{ 'yuri' | ripeti:5 }}'</p>
+  <p>'test' | repeatPipe:3 restituisce: '{{ 'test' | ripeti:3 }}'</p>
+  <p>'single' | repeatPipe:1 restituisce: '{{ 'single' | ripeti:1 }}'</p>
+  <p>'ciao' | repeatPipe:0 restituisce: '{{ 'ciao' | ripeti:0 }}'</p>
+  <p>'  space  ' | repeatPipe:2 restituisce: '{{ '  space  ' | ripeti:2 }}'</p>
+  <p>'' | repeatPipe:5 (vuoto) restituisce: '{{ '' | ripeti:5 }}'</p>
+  <p>null | repeatPipe:5 restituisce: '{{ null | ripeti:5 }}'</p>
+  <p>'word' | repeatPipe:null restituisce: '{{ 'word' | ripeti:null }}'</p>
+  <p>'word' | repeatPipe:-2 restituisce: '{{ 'word' | ripeti:-2 }}'</p>
+</div><!-->
+
+<!--<div>
+  <h1>ES PIPE 5</h1>
+  <p>2500 diventa: {{ 2500 | formatNumber }}</p>
+  <p>1000000 diventa: {{ 1000000 | formatNumber }}</p>
+  <p>10 diventa: {{ 10 | formatNumber }}</p>
+  <p>123456789 diventa: {{ 123456789 | formatNumber }}</p>
+  <p>123 diventa: {{ 123 | formatNumber }}</p>
+  <p>-5000 diventa: {{ -5000 | formatNumber }}</p>
+  <p>1234.56 diventa: {{ 1234.56 | formatNumber }}</p>
+  <p>0 diventa: {{ 0 | formatNumber }}</p>
+  <p>null diventa: {{ null | formatNumber }}</p>
+  <p>undefined diventa: {{ undefined | formatNumber }}</p>
+</div><!-->
+
+<!--
+<div>
+  <h1>ES PIPE 6</h1>
+  <p>[5, 10, 15, 20, 25, 56, 47] diventa: {{ [5, 10, 15, 20, 25, 56, 47] | customJoin }}</p>
+  <p>[5, 'ciao', true] diventa: {{ [5, 'ciao', true] | customJoin }}</p>
+  <p>[] diventa: {{ [] | customJoin }}</p>
+  <p>['a']  diventa: {{ ['a'] | customJoin }}</p>
+  <p>[null, undefined, 0] diventa: {{ [null, undefined, 0] | customJoin }}</p>
+  <p>null diventa: {{ null | customJoin }}</p>
+  <p>undefined diventa: {{ undefined | customJoin }}</p>
+</div>
+<!-->
+
+<!--
+<div>
+  <h1>ES PIPE 7</h1>
+  <p>0 diventa: {{ 0 | numberInLetters }}</p>
+  <p>5 diventa: {{ 5 | numberInLetters }}</p>
+  <p>11 diventa: {{ 11 | numberInLetters }}</p>
+  <p>23 diventa: {{ 23 | numberInLetters }}</p>
+  <p>101 diventa: {{ 101 | numberInLetters }}</p>
+  <p>267 diventa: {{ 267 | numberInLetters }}</p>
+  <p>1025 diventa: {{ 1025 | numberInLetters }}</p>
+  <p>9999 diventa: {{ 9999 | numberInLetters }}</p>
+  <p>1 diventa: {{ 1 | numberInLetters }}</p>
+  <p>100 diventa: {{ 100 | numberInLetters }}</p>
+  <p>2000 diventa: {{ 2000 | numberInLetters }}</p>
+  <p>42 diventa: {{ 42 | numberInLetters }}</p>
+  <p>88 diventa: {{ 88 | numberInLetters }}</p>
+  <p>1999 diventa: {{ 1999 | numberInLetters }}</p>
+  <p>-1 diventa: {{ -1 | numberInLetters }}</p>
+  <p>10000 diventa: {{ 10000 | numberInLetters }}</p>
+  <p>null diventa: {{ null | numberInLetters }}</p>
+  <p>undefined diventa: {{ undefined | numberInLetters }}</p>
+</div>
+<!-->

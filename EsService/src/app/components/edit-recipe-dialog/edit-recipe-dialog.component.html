@@ -1,0 +1,29 @@
+<div mat-dialog-title class="dialog-header d-flex align-items-center justify-content-center p-3">
+  <mat-icon color="accent" class="me-2">edit_note</mat-icon>
+  <h2 class="mb-0 text-white">Modifica Ricetta</h2>
+</div>
+
+<mat-divider></mat-divider>
+
+<mat-dialog-content class="mat-typography dialog-content-custom-spacing px-4" style="max-height: 65vh; overflow-y: auto;">
+  <form>
+    <div class="mb-3">
+      <label for="recipeTitleInput" class="form-label form-label-styled">Titolo Ricetta</label>
+      <input type="text" class="form-control" id="recipeTitleInput"
+             [(ngModel)]="data.recipe.title" name="recipeTitle" required>
+    </div>
+
+    <div class="mb-3">
+      <label for="recipeIngredientsInput" class="form-label form-label-styled">Ingredienti (separati da virgola)</label>
+      <textarea class="form-control custom-textarea-height" id="recipeIngredientsInput"
+                [(ngModel)]="ingredientsString" name="recipeIngredients" rows="6" required></textarea>
+    </div>
+  </form>
+</mat-dialog-content>
+
+<mat-divider></mat-divider>
+
+<mat-dialog-actions align="end" class="pt-3 pb-3 px-4">
+  <button mat-raised-button color="warn" (click)="onCancel()" class="me-2">Annulla</button>
+  <button mat-raised-button color="accent" (click)="onSave()" [disabled]="!data.recipe.title.trim() || !ingredientsString.trim()">Salva Modifiche</button>
+</mat-dialog-actions>

@@ -1,0 +1,133 @@
+<mat-toolbar color="primary">
+  <span>{{ title }}</span>
+</mat-toolbar>
+
+<div class="container my-5">
+  <mat-card class="mb-5 custom-card">
+    <mat-card-header>
+      <mat-card-title>Lista Persone</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <div class="d-flex flex-wrap gap-2 mb-3">
+        <button mat-raised-button color="warn" (click)="svuotaArray()">
+        Svuota Lista Persone
+        </button>
+        <button mat-raised-button color="primary" (click)="resetPersone()">
+          Reset Persone
+        </button>
+      </div>
+
+      <mat-divider class="my-3"></mat-divider>
+
+      <div *ngIf="persone.length > 0; else noPeople">
+        <mat-list>
+          <mat-list-item *ngFor="let p of persone">
+            <span matListItemTitle>{{ p.nome }} {{ p.cognome }} ({{ p.nazione }})</span>
+            <div matListItemMeta> <span [ngSwitch]="p.nazione">
+              <span *ngSwitchCase="'Italia'" class="flag-icon flag-icon-it" title="Italia"></span>
+              <span *ngSwitchCase="'Francia'" class="flag-icon flag-icon-fr" title="Francia"></span>
+              <span *ngSwitchCase="'Germania'" class="flag-icon flag-icon-de" title="Germania"></span>
+              <span *ngSwitchCase="'Turchia'" class="flag-icon flag-icon-tr" title="Turchia"></span>
+              <span *ngSwitchDefault class="text-muted" title="Nazione Sconosciuta">❓</span>
+            </span>
+            </div>
+            <mat-divider></mat-divider>
+            <mat-divider></mat-divider>
+          </mat-list-item>
+        </mat-list>
+      </div>
+
+      <ng-template #noPeople>
+        <div class="alert alert-warning text-center">
+          <p>Persone non trovate.</p>
+        </div>
+      </ng-template>
+    </mat-card-content>
+  </mat-card>
+
+  <mat-card class="mb-5 custom-card">
+    <mat-card-header>
+      <mat-card-title>Lista Automobili</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <button mat-raised-button color="accent" (click)="mostraPrezzoMassimo()" class="mb-3">
+        Vedi Prezzo Massimo
+      </button>
+
+      <mat-divider class="my-3"></mat-divider>
+
+      <div *ngIf="automobili.length > 0; else noCars">
+        <mat-list>
+          <mat-list-item *ngFor="let auto of automobili">
+            <span matListItemTitle>{{ auto.marca }} - {{ auto.modello }} ({{ auto.prezzo }} €)</span>
+            <div matListItemMeta> <span [ngSwitch]="auto.marca">
+              <img *ngSwitchCase="'Fiat'" src="assets/img/fiat_logo.png" alt="Fiat Logo" class="brand-logo">
+              <img *ngSwitchCase="'Ford'" src="assets/img/Ford_logo.png" alt="Ford Logo" class="brand-logo">
+              <img *ngSwitchCase="'Ferrari'" src="assets/img/Ferrari_Logo.png" alt="Ferrari Logo" class="brand-logo">
+              <img *ngSwitchCase="'Mercedes'" src="assets/img/Mercedes_logo.webp" alt="Mercedes Logo" class="brand-logo">
+              <img *ngSwitchCase="'Audi'" src="assets/img/audi_logo.png" alt="Audi Logo" class="brand-logo">
+              <img *ngSwitchCase="'Volvo'" src="assets/img/Volvo_logo.png" alt="Volvo Logo" class="brand-logo">
+              <span *ngSwitchDefault class="text-muted">Logo sconosciuto</span>
+            </span>
+            </div>
+            <mat-divider></mat-divider>
+            <mat-divider></mat-divider>
+          </mat-list-item>
+        </mat-list>
+      </div>
+
+      <ng-template #noCars>
+        <div class="alert alert-warning text-center">
+          <p>Nessuna automobile trovata.</p>
+        </div>
+      </ng-template>
+    </mat-card-content>
+  </mat-card>
+
+  <mat-card class="custom-card">
+    <mat-card-header>
+      <mat-card-title>Lista Libri</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <div class="d-flex flex-wrap gap-2 mb-3">
+        <button mat-raised-button color="primary" (click)="ordinaPerPrezzoCrescente()">
+          Ordina per Prezzo Crescente
+        </button>
+        <button mat-raised-button color="primary" (click)="ordinaPerPrezzoDecrescente()">
+          Ordina per Prezzo Decrescente
+        </button>
+        <button mat-raised-button color="primary" (click)="ordinaPerTitolo()">
+          Ordina per Titolo
+        </button>
+      </div>
+
+      <mat-divider class="my-3"></mat-divider>
+
+      <div *ngIf="libri.length > 0; else noLibri">
+        <mat-list>
+          <mat-list-item *ngFor="let l of libri">
+            <span matListItemTitle>{{ l.titolo }} ({{ l.prezzo }} €)</span>
+            <span matListItemLine>{{ l.casaEditrice }} - {{ l.trama }}</span>
+            <div matListItemMeta>
+              <span [ngSwitch]="l.casaEditrice">
+                <img *ngSwitchCase="'Bompiani'" src="assets/img/Bompiani_logo.png" alt="Bompiani Logo" class="publisher-logo">
+                <img *ngSwitchCase="'Einaudi'" src="assets/img/Einaudi_logo.png" alt="Einaudi Logo" class="publisher-logo">
+                <img *ngSwitchCase="'Salani'" src="assets/img/Salani_logo.png" alt="Salani Logo" class="publisher-logo">
+                <img *ngSwitchCase="'Mondadori'" src="assets/img/Mondadori_logo.png" alt="Mondadori Logo" class="publisher-logo">
+                <img *ngSwitchCase="'Newton Compton'" src="assets/img/NewtonCompton_logo.png" alt="Newton Compton Logo" class="publisher-logo">
+                <span *ngSwitchDefault class="text-muted">Logo sconosciuto</span>
+              </span>
+            </div>
+            <mat-divider></mat-divider>
+          </mat-list-item>
+        </mat-list>
+      </div>
+
+      <ng-template #noLibri>
+        <div class="alert alert-warning text-center">
+          <p>Nessun libro trovato.</p>
+        </div>
+      </ng-template>
+    </mat-card-content>
+  </mat-card>
+</div>

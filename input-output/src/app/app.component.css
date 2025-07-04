@@ -1,0 +1,48 @@
+.container
+{
+  font-family: Arial, sans-serif;
+  max-width: 1200px;
+  margin: 20px auto;
+  padding: 20px;
+  border: 1px solid #eee;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  background-color: #fff;
+}
+
+h1
+{
+  text-align: center;
+  color: #333;
+  margin-bottom: 30px;
+}
+
+.content-wrapper
+{
+  display: flex;
+  gap: 30px;
+}
+
+.persona-list
+{
+  flex: 1;
+  padding: 15px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  background-color: #f5f5f5;
+}
+
+.persona-list h2
+{
+  color: #555;
+  margin-top: 0;
+  margin-bottom: 20px;
+  border-bottom: 1px dashed #ccc;
+  padding-bottom: 10px;
+  text-align: center;
+}
+
+.edit-section
+{
+  flex: 2;
+}

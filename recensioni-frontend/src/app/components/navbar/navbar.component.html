@@ -1,0 +1,46 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+  <div class="container-fluid">
+    <a class="navbar-brand" routerLink="/">RecensioniApp</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/products" routerLinkActive="active">Prodotti</a>
+        </li>
+        <li class="nav-item" *ngIf="authService.isLoggedIn()">
+          <a class="nav-link" routerLink="/profile" routerLinkActive="active">Profilo</a>
+        </li>
+        <li class="nav-item dropdown" *ngIf="authService.isAdmin()">
+          <a class="nav-link dropdown-toggle" href="#" id="adminDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            Admin
+          </a>
+          <ul class="dropdown-menu" aria-labelledby="adminDropdown">
+            <li><a class="dropdown-item" routerLink="/admin/products/new">Nuovo Prodotto</a></li>
+            <li><a class="dropdown-item" routerLink="/admin/users">Gestione Utenti</a></li>
+            <li><a class="dropdown-item" routerLink="/admin/reviews">Moderazione Recensioni</a></li>
+          </ul>
+        </li>
+      </ul>
+      <ul class="navbar-nav">
+        <ng-container *ngIf="!authService.isLoggedIn()">
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/login" routerLinkActive="active">Login</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/register" routerLinkActive="active">Registrati</a>
+          </li>
+        </ng-container>
+        <ng-container *ngIf="authService.isLoggedIn()">
+          <li class="nav-item">
+            <span class="nav-link text-white">Ciao, {{ currentUser?.username }}</span>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" (click)="logout()" style="cursor: pointer;">Logout</a>
+          </li>
+        </ng-container>
+      </ul>
+    </div>
+  </div>
+</nav>

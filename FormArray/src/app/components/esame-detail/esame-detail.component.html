@@ -1,0 +1,43 @@
+<div class="container mt-4">
+  <div class="card shadow-lg">
+    <div class="card-header bg-info text-white">
+      <h3 class="card-title mb-0">Dettaglio Esame</h3>
+    </div>
+    <div class="card-body" *ngIf="esame && studente">
+      <div class="row mb-3">
+        <div class="col-md-6"><strong>Studente:</strong></div>
+        <div class="col-md-6">{{ studente.nome }} {{ studente.cognome }} (Matricola: {{ studente.matricola }})</div>
+      </div>
+      <div class="row mb-3">
+        <div class="col-md-6"><strong>Nome Esame:</strong></div>
+        <div class="col-md-6">{{ esame.nome }}</div>
+      </div>
+      <div class="row mb-3">
+        <div class="col-md-6"><strong>Professore:</strong></div>
+        <div class="col-md-6">{{ esame.professore }}</div>
+      </div>
+      <div class="row mb-3">
+        <div class="col-md-6"><strong>CFU:</strong></div>
+        <div class="col-md-6">{{ esame.cfu }}</div>
+      </div>
+      <div class="row mb-3">
+        <div class="col-md-6"><strong>Data Svolgimento:</strong></div>
+        <div class="col-md-6">{{ formatDate(esame.dataSvolgimento) }}</div>
+      </div>
+      <div class="row mb-3">
+        <div class="col-md-6"><strong>Voto Conseguito:</strong></div>
+        <div class="col-md-6">
+          <span class="badge {{ esame.votoConseguito >= 28 ? 'bg-success' : 'bg-warning' }}">{{ esame.votoConseguito }}</span>
+          <span *ngIf="esame.votoConseguito === 31" class="badge bg-primary ms-2">e Lode!</span>
+        </div>
+      </div>
+      <hr>
+      <button class="btn btn-secondary" (click)="goBackToStudentDetail()">
+        <i class="bi bi-arrow-left me-2"></i>Torna al Dettaglio Studente
+      </button>
+    </div>
+    <div class="card-body" *ngIf="!esame || !studente">
+      <div class="alert alert-warning">Dettagli dell'esame non trovati.</div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,19 @@
+<div class="card mt-4">
+  <div class="card-header">
+    <h3>Lista Autori</h3>
+  </div>
+  <div class="card-body">
+    <div *ngIf="autori.length === 0" class="alert alert-info">Nessun autore disponibile.</div>
+    <ul class="list-group">
+      <li *ngFor="let autore of autori" class="list-group-item d-flex justify-content-between align-items-center">
+        <div>
+          <strong>{{ autore.nome }} - {{ autore.cognome }}</strong>
+        </div>
+        <div>
+          <button class="btn btn-sm btn-info me-2" (click)="editAutore(autore.id!)">Modifica</button>
+          <button class="btn btn-sm btn-danger" (click)="deleteAutore(autore.id!)">Elimina</button>
+        </div>
+      </li>
+    </ul>
+  </div>
+</div>

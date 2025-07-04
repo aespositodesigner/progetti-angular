@@ -1,0 +1,19 @@
+<div>
+  <h2>Inserimento Dati</h2>
+
+  <div>
+    <label for="nome">Nome:</label>
+    <input type="text" id="nome" name="nome" #nomeInput>
+  </div>
+
+  <div>
+    <label for="nome">Cognome:</label>
+    <input type="text" id="cognome" name="cognome" #cognomeInput>
+  </div>
+
+  <button (click)="mostraSaluti()">Mostra Saluti</button>
+
+  <p *ngIf="messaggioVisibile">
+  {{ messaggio }}
+  </p>
+</div>

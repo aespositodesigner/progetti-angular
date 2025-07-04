@@ -1,0 +1,35 @@
+<h2 class="text-center mb-4">Lista Portate Disponibili</h2>
+
+<div *ngIf="(portate$ | async) as portate; else noPortate">
+  <div class="row row-cols-1 g-3" *ngIf="portate.length > 0; else noPortate">
+    <div class="col" *ngFor="let portata of portate">
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <div>
+              <h5 class="card-title mb-1">{{ portata.nome }}</h5>
+              <p class="card-text text-muted mb-0">€{{ portata.prezzo | number:'1.2-2' }}</p>
+            </div>
+            <div class="d-flex gap-2">
+              <button class="btn btn-outline-info btn-sm" (click)="viewDetails(portata.id)">
+                Visualizza di più
+              </button>
+              <button class="btn btn-outline-primary btn-sm" (click)="editPortata(portata.id)">
+                Modifica
+              </button>
+              <button class="btn btn-outline-danger btn-sm" (click)="deletePortata(portata.id, portata.nome)">
+                Elimina
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<ng-template #noPortate>
+  <div class="alert alert-info text-center mt-4" role="alert">
+    Nessuna portata disponibile. Aggiungine una dalla sezione "Crea Portata"!
+  </div>
+</ng-template>

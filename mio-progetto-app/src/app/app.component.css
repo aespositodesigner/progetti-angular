@@ -1,0 +1,18 @@
+body
+{
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f8f9fa;
+  color: #343a40;
+}
+
+.container
+{
+  padding: 20px;
+}
+
+h2
+{
+  color: #007bff;
+  margin-bottom: 1.5rem;
+  font-weight: 600;
+}

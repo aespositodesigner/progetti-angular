@@ -1,0 +1,65 @@
+.recipe-mat-card
+{
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  transition: transform 0.2s ease-in-out;
+  background-color: #f0f8ff;
+}
+
+.recipe-mat-card:hover
+{
+  transform: translateY(-5px);
+}
+
+mat-card-header
+{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding-bottom: 0;
+}
+
+mat-card-title
+{
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #0056b3;
+  margin: 0;
+  text-align: center;
+  width: 100%;
+}
+
+.ingredients-list
+{
+  margin-top: 10px;
+}
+
+.ingredients-list li
+{
+  font-size: 1.0rem;
+}
+
+.mat-warn
+{
+  background-color: #dc3545 !important;
+  color: white !important;
+}
+
+.mat-warn:hover
+{
+  background-color: #c82333 !important;
+}
+
+.mat-primary
+{
+  background-color: #2d9cd8 !important;
+  color: white !important;
+}
+
+.mat-primary:hover
+{
+  background-color: #008fda !important;
+}

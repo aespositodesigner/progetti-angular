@@ -1,0 +1,90 @@
+<div class="container mt-4">
+  <h2>Gestione Utenti</h2>
+  <hr>
+
+  <div *ngIf="message" [class.alert-success]="!isError" [class.alert-danger]="isError" class="alert">
+    {{ message }}
+  </div>
+
+  <div class="row">
+    <div class="col-md-6">
+      <h3>Lista Utenti</h3>
+      <button class="btn btn-success mb-3" (click)="createNewUser()">Nuovo Utente</button>
+      <ul class="list-group">
+        <li *ngFor="let user of users" class="list-group-item d-flex justify-content-between align-items-center">
+          {{ user.username }} ({{ user.ruolo }})
+          <div>
+            <button class="btn btn-sm btn-info me-2" (click)="selectUser(user)">Modifica</button>
+            <button class="btn btn-sm btn-danger" (click)="deleteUser(user.id)">Elimina</button>
+          </div>
+        </li>
+      </ul>
+    </div>
+
+    <div class="col-md-6">
+      <h3>{{ isEditMode ? 'Modifica Utente' : 'Crea Nuovo Utente' }}</h3>
+      <form [formGroup]="userForm" (ngSubmit)="onSubmit()">
+        <div class="mb-3">
+          <label for="username" class="form-label">Username</label>
+          <input type="text" id="username" formControlName="username" class="form-control"
+                 [class.is-invalid]="userForm.get('username')?.invalid && userForm.get('username')?.touched">
+          <div *ngIf="userForm.get('username')?.invalid && userForm.get('username')?.touched" class="invalid-feedback">
+            Lo username è obbligatorio e deve avere tra 3 e 50 caratteri.
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label for="email" class="form-label">Email</label>
+          <input type="email" id="email" formControlName="email" class="form-control"
+                 [class.is-invalid]="userForm.get('email')?.invalid && userForm.get('email')?.touched">
+          <div *ngIf="userForm.get('email')?.invalid && userForm.get('email')?.touched" class="invalid-feedback">
+            <div *ngIf="userForm.get('email')?.errors?.['required']">L'email è obbligatoria.</div>
+            <div *ngIf="userForm.get('email')?.errors?.['email']">Formato email non valido.</div>
+          </div>
+        </div>
+
+        <div class="mb-3" *ngIf="!isEditMode">
+          <label for="password" class="form-label">Password</label>
+          <input type="password" id="password" formControlName="password" class="form-control"
+                 [class.is-invalid]="userForm.get('password')?.invalid && userForm.get('password')?.touched">
+          <div *ngIf="userForm.get('password')?.invalid && userForm.get('password')?.touched" class="invalid-feedback">
+            La password è obbligatoria (solo per nuovi utenti).
+          </div>
+        </div>
+
+        <div class="mb-3" *ngIf="isEditMode">
+          <label for="newPassword" class="form-label">Nuova Password (lascia vuoto per non modificare)</label>
+          <input type="password" id="newPassword" formControlName="password" class="form-control">
+        </div>
+
+        <div class="mb-3">
+          <label for="nome" class="form-label">Nome</label>
+          <input type="text" id="nome" formControlName="nome" class="form-control">
+        </div>
+
+        <div class="mb-3">
+          <label for="cognome" class="form-label">Cognome</label>
+          <input type="text" id="cognome" formControlName="cognome" class="form-control">
+        </div>
+
+        <div class="mb-3">
+          <label for="ruolo" class="form-label">Ruolo</label>
+          <select id="ruolo" formControlName="ruolo" class="form-select"
+                  [class.is-invalid]="userForm.get('ruolo')?.invalid && userForm.get('ruolo')?.touched">
+            <option value="ADMIN">ADMIN</option>
+            <option value="IMPIEGATO">IMPIEGATO</option>
+            <option value="CLIENTE">CLIENTE</option>
+          </select>
+          <div *ngIf="userForm.get('ruolo')?.invalid && userForm.get('ruolo')?.touched" class="invalid-feedback">
+            Il ruolo è obbligatorio.
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary" [disabled]="userForm.invalid">
+          {{ isEditMode ? 'Aggiorna Utente' : 'Crea Utente' }}
+        </button>
+        <button type="button" class="btn btn-secondary ms-2" (click)="createNewUser()">Annulla</button>
+      </form>
+    </div>
+  </div>
+</div>

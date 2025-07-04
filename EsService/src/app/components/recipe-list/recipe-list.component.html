@@ -1,0 +1,32 @@
+<div class="container my-1">
+  <h2 class="text-center mb-4 text-primary">Elenco Ricette</h2>
+
+  <div *ngIf="recipes.length === 0" class="alert alert-info text-center" role="alert">
+    Nessuna ricetta disponibile al momento. Aggiungine una!
+  </div>
+
+  <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+    <div *ngFor="let r of recipes" class="col">
+      <mat-card class="recipe-mat-card">
+        <mat-card-header>
+          <mat-card-title class="text-center w-100">{{ r.title }}</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <p class="mb-1 mt-3"><strong>ID:</strong> {{ r.id }}</p>
+          <p class="mb-1"><strong>Ingredienti:</strong></p>
+          <ul class="list-unstyled ingredients-list">
+            <li *ngFor="let i of r.ingredients" class="badge bg-success text-wrap me-1 mb-1">{{ i }}</li>
+          </ul>
+        </mat-card-content>
+        <mat-card-actions class="d-flex justify-content-end p-2 border-top">
+          <button mat-raised-button color="primary" (click)="openEditDialog(r.id)" class="me-2" [disabled]="isDialogOpen">
+            Modifica
+          </button>
+          <button mat-raised-button color="warn" (click)="onDeleteRecipe(r.id)" [disabled]="isDialogOpen">
+            Cancella
+          </button>
+        </mat-card-actions>
+      </mat-card>
+    </div>
+  </div>
+</div>

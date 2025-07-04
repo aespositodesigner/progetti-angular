@@ -1,0 +1,45 @@
+<div>
+  <h1>Direttive d'attributo in Azione</h1>
+
+  <button mat-raised-button color="accent" (click)="show = !show">
+    {{ show ? 'Nascondi Paragrafo' : 'Mostra Paragrafo' }}
+  </button>
+  <br><br>
+
+  <mat-divider></mat-divider> <h2>Esempio con *ngIf</h2>
+  <p *ngIf="show">Questo paragrafo è visibile</p>
+
+  <mat-divider></mat-divider> <h2>Esempio con ngClass</h2>
+  <p [ngClass]="{'hidden': !show}">
+    Questo paragrafo è controllato da ngClass
+  </p>
+
+  <mat-divider></mat-divider> <h2>Esempio con ngStyle</h2>
+  <p [ngStyle]="{'display': show ? 'block' : 'none'}">
+    Questo paragrafo è controllato da ngStyle
+  </p>
+
+  <mat-divider></mat-divider> </div>
+
+<div class="container mt-4"> <h1>Direttive d'attributo in Azione</h1>
+
+  <button class="btn btn-primary" (click)="show = !show"> {{ show ? 'Nascondi Paragrafo' : 'Mostra Paragrafo' }}
+  </button>
+  <br><br>
+
+  <hr> <h2>Esempio con *ngIf</h2>
+  <p *ngIf="show" class="alert alert-info"> Questo paragrafo è visibile
+  </p>
+
+  <hr>
+  <h2>Esempio con ngClass</h2>
+  <p [ngClass]="{'d-none': !show, 'text-success': show}" class="my-3">
+    Questo paragrafo è controllato da ngClass
+  </p>
+  <hr>
+  <h2>Esempio con ngStyle</h2>
+  <p [ngStyle]="{'display': show ? 'block' : 'none'}" class="border border-danger p-2">
+    Questo paragrafo è controllato da ngStyle
+  </p>
+  <hr>
+</div>

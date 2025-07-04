@@ -1,0 +1,69 @@
+<div class="container mt-4">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Elenco Studenti</h2>
+    <button class="btn btn-primary" (click)="addStudente()">
+      <i class="bi bi-plus-circle"></i> Aggiungi Nuovo Studente
+    </button>
+  </div>
+
+  <div *ngIf="studenti.length === 0" class="alert alert-info">
+    Nessun studente registrato.
+  </div>
+
+  <div class="accordion" id="studentiAccordion">
+    <div *ngFor="let studente of studenti" class="accordion-item mb-2 shadow-sm">
+      <h2 class="accordion-header" [id]="'heading' + studente.id">
+        <button class="accordion-button" type="button"
+                [attr.data-bs-toggle]="'collapse'" [attr.data-bs-target]="'#collapse' + studente.id"
+                [attr.aria-expanded]="selectedStudenteId === studente.id ? 'true' : 'false'"
+                [attr.aria-controls]="'collapse' + studente.id"
+                (click)="toggleDetails(studente.id)">
+          <div class="d-flex justify-content-between align-items-center w-100 pe-3">
+            <div>
+              <h5 class="mb-1">{{ studente.nome }} {{ studente.cognome }}</h5>
+              <p class="mb-0 text-muted">Matricola: {{ studente.matricola }}</p>
+            </div>
+            <span class="badge bg-secondary ms-3">Esami: {{ studente.esamiSvolti.length }}</span>
+          </div>
+        </button>
+      </h2>
+      <div [id]="'collapse' + studente.id"
+           class="accordion-collapse collapse"
+           [class.show]="selectedStudenteId === studente.id"
+           [attr.aria-labelledby]="'heading' + studente.id"
+           data-bs-parent="#studentiAccordion">
+        <div class="accordion-body">
+          <div class="mb-3">
+            <p><strong>Email:</strong> {{ studente.email }}</p>
+          </div>
+
+          <h6>Esami Sostenuti:</h6>
+          <div *ngIf="studente.esamiSvolti.length === 0" class="alert alert-light mt-2">
+            Nessun esame registrato per questo studente.
+          </div>
+          <ul class="list-group mb-3" *ngIf="studente.esamiSvolti.length > 0">
+            <li *ngFor="let esame of studente.esamiSvolti" class="list-group-item d-flex justify-content-between align-items-center">
+              <div>
+                <strong>{{ esame.nome }}</strong> - {{ esame.professore }} (CFU: {{ esame.cfu }})
+                <br>
+                <small class="text-muted">Voto: {{ esame.votoConseguito }} (Data: {{ formatDate(esame.dataSvolgimento) }})</small>
+              </div>
+              <button class="btn btn-info btn-sm" (click)="goToEsameDetail(studente.id, esame.id)">
+                <i class="bi bi-info-circle"></i> Dettagli Esame
+              </button>
+            </li>
+          </ul>
+
+          <div class="d-flex justify-content-end gap-2">
+            <button class="btn btn-info btn-sm" (click)="editStudente(studente.id)">
+              <i class="bi bi-pencil"></i> Modifica Studente
+            </button>
+            <button class="btn btn-danger btn-sm" (click)="deleteStudente(studente.id)">
+              <i class="bi bi-trash"></i> Elimina Studente
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

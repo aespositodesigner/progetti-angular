@@ -1,0 +1,24 @@
+<div class="card mb-3">
+  <div class="card-header">
+    <h3>Lista Libri</h3>
+  </div>
+  <div class="card-body">
+    <div *ngIf="libriConAutore.length === 0" class="alert alert-info">
+      Nessun libro disponibile.
+    </div>
+    <ul class="list-group">
+      <li *ngFor="let libro of libriConAutore" class="list-group-item d-flex justify-content-between align-items-center">
+        <div>
+          <strong>{{ libro.titolo }}</strong> <br>
+          <small>Autore: {{ libro.autoreNome }} {{ libro.autoreCognome}}</small>
+          Prezzo: {{ libro.prezzo | currency:'EUR':'symbol':'1.2-2' }}
+        </div>
+        <div>
+          <button class="btn btn-info btn-sm me-2" (click)="viewSetails(libro.id!)">Dettagli</button>
+          <button class="btn btn-warning btn-sm me-2" (click)="editLibro(libro.id!)">Modifica</button>
+          <button class="btn btn-danger btn-sm me-2" (click)="deleteLibro(libro.id!)">Elimina</button>
+        </div>
+      </li>
+    </ul>
+  </div>
+</div>

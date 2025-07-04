@@ -1,0 +1,14 @@
+<div>
+  <h3 class="card-title text-secondary mb-3">{{ title }}</h3>
+  <div *ngIf="numbers.length > 0">
+    <ul class="list-group list-group-flush">
+      <li *ngFor="let num of numbers" class="list-group-item d-flex justify-content-between align-items-center">
+        Numero: <span class="badge bg-primary rounded-pill">{{ num }}</span>
+      </li>
+    </ul>
+  </div>
+  <div *ngIf="numbers.length === 0" class="alert alert-warning" role="alert">
+    <i class="bi bi-exclamation-triangle-fill me-2"></i>
+    Nessun {{ title.toLowerCase().includes('pari') ? 'numero pari' : title.toLowerCase().includes('dispari') ? 'numero dispari' : 'numero' }} generato.
+  </div>
+</div>

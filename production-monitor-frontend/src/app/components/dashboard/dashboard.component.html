@@ -1,0 +1,27 @@
+<div class="dashboard-container">
+  <h1>Monitoraggio Linea di Produzione</h1>
+
+  <div class="kpi-cards">
+    <div class="kpi-card">
+      <h3>Temperatura Forno</h3>
+      <p class="kpi-value">{{ kpis.temperature_forno }} °C</p>
+    </div>
+
+    <div class="kpi-card">
+      <h3>Velocità Nastro</h3>
+      <p class="kpi-value">{{ kpis.velocita_nastro }} m/s</p>
+      <p class="kpi-status" [style.color]="getStatusColor(kpis.stato_nastro)">Stato: {{ kpis.stato_nastro }}</p>
+    </div>
+
+    <div class="kpi-card">
+      <h3>Pezzi Prodotti</h3>
+      <p class="kpi-value">{{ kpis.pezzi_prodotti_totale }}</p>
+      <p class="kpi-detail">Tasso: {{ kpis.tasso_produzione_orario }} pezzi/ora</p>
+    </div>
+  </div>
+
+  <div class="chart-container">
+    <h2>Andamento Temperatura Forno</h2>
+    <canvas #temperatureChart></canvas>
+  </div>
+</div>

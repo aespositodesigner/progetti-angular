@@ -1,0 +1,54 @@
+<div class="card shadow-sm p-4 mt-4">
+  <h2 class="card-title text-center mb-4">
+    {{ isEditMode ? 'Modifica Portata' : 'Crea Nuova Portata' }}
+  </h2>
+
+  <form [formGroup]="portataForm" (ngSubmit)="onSubmit()">
+    <input type="hidden" formControlName="id">
+
+    <div class="mb-3">
+      <label for="nome" class="form-label">Nome:</label>
+      <input id="nome" type="text" formControlName="nome" class="form-control"
+             [class.is-invalid]="portataForm.get('nome')?.invalid && (portataForm.get('nome')?.dirty || portataForm.get('nome')?.touched)">
+      <div *ngIf="portataForm.get('nome')?.invalid && (portataForm.get('nome')?.dirty || portataForm.get('nome')?.touched)" class="invalid-feedback">
+        Il nome è obbligatorio.
+      </div>
+    </div>
+
+    <div class="mb-3">
+      <label for="tipo" class="form-label">Tipo:</label>
+      <select id="tipo" formControlName="tipo" class="form-select"
+              [class.is-invalid]="portataForm.get('tipo')?.invalid && (portataForm.get('tipo')?.dirty || portataForm.get('tipo')?.touched)">
+        <option [ngValue]="null" disabled>Seleziona un tipo</option>
+        <option *ngFor="let tipo of tipiPortata" [value]="tipo">{{ tipo | titlecase }}</option>
+      </select>
+      <div *ngIf="portataForm.get('tipo')?.invalid && (portataForm.get('tipo')?.dirty || portataForm.get('tipo')?.touched)" class="invalid-feedback">
+        Il tipo è obbligatorio.
+      </div>
+    </div>
+
+    <div class="mb-3">
+      <label for="ingredienti" class="form-label">Ingredienti (separati da virgola):</label>
+      <textarea id="ingredienti" formControlName="ingredienti" class="form-control" rows="3"
+                [class.is-invalid]="portataForm.get('ingredienti')?.invalid && (portataForm.get('ingredienti')?.dirty || portataForm.get('ingredienti')?.touched)"></textarea>
+      <div *ngIf="portataForm.get('ingredienti')?.invalid && (portataForm.get('ingredienti')?.dirty || portataForm.get('ingredienti')?.touched)" class="invalid-feedback">
+        Gli ingredienti sono obbligatori.
+      </div>
+    </div>
+
+    <div class="mb-3">
+      <label for="prezzo" class="form-label">Prezzo:</label>
+      <input id="prezzo" type="number" formControlName="prezzo" class="form-control"
+             [class.is-invalid]="portataForm.get('prezzo')?.invalid && (portataForm.get('prezzo')?.dirty || portataForm.get('prezzo')?.touched)">
+      <div *ngIf="portataForm.get('prezzo')?.invalid && (portataForm.get('prezzo')?.dirty || portataForm.get('prezzo')?.touched)" class="invalid-feedback">
+        Il prezzo è obbligatorio e deve essere maggiore di zero.
+      </div>
+    </div>
+
+    <div class="d-grid gap-2">
+      <button type="submit" class="btn btn-primary btn-lg" [disabled]="!portataForm.valid">
+        {{ submitButtonText }}
+      </button>
+    </div>
+  </form>
+</div>

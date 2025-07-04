@@ -1,0 +1,30 @@
+<div class="card mt-4" *ngIf="libroConAutore">
+  <div class="card-header">
+    <h3>Dettagli Libro: {{ libroConAutore.titolo }}</h3>
+  </div>
+  <div class="card-body">
+    <p><strong>Titolo:</strong> {{ libroConAutore.titolo }}</p>
+    <p><strong>Autore:</strong> {{ libroConAutore.autoreNome }} {{ libroConAutore.autoreCognome }}</p>
+    <p><strong>Trama:</strong> {{ libroConAutore.trama }}</p>
+    <p><strong>Prezzo:</strong> {{ libroConAutore.prezzo | currency:'EUR':'symbol':'1.2-2' }}</p>
+
+    <button class="btn btn-primary" (click)="goBack()">Torna alla Lista</button>
+
+    <ng-container *ngIf="libriDelloStessoAutore.length > 0">
+      <h5 class="mt-4">Altri libri di {{ libroConAutore.autoreNome }} {{ libroConAutore.autoreCognome }}:</h5>
+      <div class="d-flex overflow-auto pb-2">
+        <div *ngFor="let altroLibro of libriDelloStessoAutore" class="card me-2 flex-shrink-0" style="width: 15rem;">
+          <div class="card-body">
+            <h6 class="card-title">{{ altroLibro.titolo }}</h6>
+            <p class="card-text"><small>Prezzo: {{ altroLibro.prezzo | currency:'EUR':'symbol':'1.2-2' }}</small></p>
+            <button class="btn btn-link btn-sm" (click)="viewDetails(altroLibro.id!)">Vedi</button>
+          </div>
+        </div>
+      </div>
+    </ng-container>
+
+  </div>
+</div>
+<div *ngIf="!libroConAutore" class="alert alert-warning mt-4">
+  Libro non trovato.
+</div>

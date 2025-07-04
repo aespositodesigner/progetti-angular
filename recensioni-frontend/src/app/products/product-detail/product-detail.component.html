@@ -1,0 +1,32 @@
+<div *ngIf="product" class="container product-detail">
+  <h2>{{ product.nome }}</h2>
+  <p><strong>Descrizione:</strong> {{ product.descrizione }}</p>
+  <p><strong>Prezzo:</strong> {{ product.prezzo | currency:'EUR':'symbol':'1.2-2' }}</p>
+  <p><strong>Disponibilità:</strong> {{ product.disponibile ? 'Disponibile' : 'Non disponibile' }}</p>
+
+  <div class="product-actions mt-3">
+    <ng-container *ngIf="authService.isAdmin()">
+      <button class="btn btn-warning me-2" [routerLink]="['/admin/products/edit', product.id]">Modifica Prodotto</button>
+      <button class="btn btn-danger" (click)="deleteProduct(product.id!)">Elimina Prodotto</button>
+    </ng-container>
+  </div>
+
+  <hr>
+
+  <h3>Recensioni</h3>
+  <div *ngIf="authService.isLoggedIn()">
+    <app-review-form [idProdotto]="productId" (reviewSubmitted)="onReviewAdded($event)"></app-review-form>
+  </div>
+  <div *ngIf="reviews.length > 0; else noReviews">
+    <div *ngFor="let review of reviews" class="card mb-3">
+      <app-review-card [review]="review" (reviewDeleted)="loadProductReviews(productId!)"></app-review-card>
+    </div>
+  </div>
+  <ng-template #noReviews>
+    <p>Non ci sono ancora recensioni per questo prodotto. Sii il primo a scriverne una!</p>
+  </ng-template>
+</div>
+
+<div *ngIf="!product">
+  <p>Prodotto non trovato.</p>
+</div>

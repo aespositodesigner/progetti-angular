@@ -1,0 +1,32 @@
+<div class="card mt-4">
+  <div class="card-header">
+    <h3>{{ isEditMode ? 'Modifica Libro' : 'Crea Nuovo Libro' }}</h3>
+  </div>
+  <div class="card-body">
+    <form (ngSubmit)="onSubmit()" #libroForm="ngForm">
+      <div class="mb-3">
+        <label for="titolo" class="form-label">Titolo</label>
+        <input type="text" class="form-control" id="titolo" name="titolo" [(ngModel)]="libro.titolo" required>
+      </div>
+      <div class="mb-3">
+        <label for="autore" class="form-label">Autore</label>
+        <select class="form-select" id="autore" name="autore" [(ngModel)]="libro.autoreId" required>
+          <option [ngValue]="null" disabled>Seleziona un autore</option>
+          <option *ngFor="let autore of autori" [ngValue]="autore.id">{{ autore.nome }} {{ autore.cognome }}</option>
+        </select>
+      </div>
+      <div class="mb-3">
+        <label for="trama" class="form-label">Trama</label>
+        <textarea class="form-control" id="trama" name="trama" [(ngModel)]="libro.trama" rows="5"></textarea>
+      </div>
+      <div class="mb-3">
+        <label for="prezzo" class="form-label">Prezzo (€)</label>
+        <input type="number" class="form-control" id="prezzo" name="prezzo" [(ngModel)]="libro.prezzo" required min="0">
+      </div>
+      <button type="submit" class="btn btn-primary" [disabled]="!libroForm.form.valid">
+        {{ isEditMode ? 'Salva Modifiche' : 'Crea Libro' }}
+      </button>
+      <button type="button" class="btn btn-secondary ms-2" (click)="onCancel()">Annulla</button>
+    </form>
+  </div>
+</div>

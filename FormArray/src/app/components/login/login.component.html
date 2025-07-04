@@ -1,0 +1,32 @@
+<div class="container d-flex justify-content-center align-items-center min-vh-100">
+  <div class="card shadow-lg p-4" style="width: 25rem;">
+    <div class="card-body">
+      <h3 class="card-title text-center mb-4">Accedi</h3>
+      <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+        <div class="mb-3">
+          <label for="username" class="form-label">Nome Utente</label>
+          <input type="text" id="username" class="form-control" formControlName="username"
+                 [class.is-invalid]="loginForm.get('username')?.invalid && loginForm.get('username')?.touched">
+          <div *ngIf="loginForm.get('username')?.invalid && loginForm.get('username')?.touched" class="invalid-feedback">
+            Il nome utente è richiesto.
+          </div>
+        </div>
+        <div class="mb-3">
+          <label for="password" class="form-label">Password</label>
+          <input type="password" id="password" class="form-control" formControlName="password"
+                 [class.is-invalid]="loginForm.get('password')?.invalid && loginForm.get('password')?.touched">
+          <div *ngIf="loginForm.get('password')?.invalid && loginForm.get('password')?.touched" class="invalid-feedback">
+            La password è richiesta.
+          </div>
+        </div>
+        <div *ngIf="loginError" class="alert alert-danger mt-3">{{ loginError }}</div>
+        <div class="d-grid gap-2">
+          <button type="submit" class="btn btn-primary mt-3" [disabled]="loginForm.invalid">
+            <i class="bi bi-box-arrow-in-right me-2"></i>Accedi
+          </button>
+          <button type="button" class="btn btn-link mt-2" (click)="goToRegister()">Non hai un account? Registrati qui</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

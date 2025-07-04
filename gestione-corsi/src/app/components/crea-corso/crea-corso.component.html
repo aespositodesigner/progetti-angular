@@ -1,0 +1,37 @@
+<div class="card mt-4">
+  <div class="card-header">
+    <h3>{{ isEditMode ? 'Modifica Corso' : 'Crea Nuovo Corso' }}</h3>
+  </div>
+  <div class="card-body">
+    <form (ngSubmit)="onSubmit()" #corsoForm="ngForm">
+      <div class="mb-3">
+        <label for="nome" class="form-label">Nome Corso</label>
+        <input type="text" class="form-control" id="nome" name="nome" [(ngModel)]="corso.nome" required>
+      </div>
+      <div class="mb-3">
+        <label for="argomenti" class="form-label">Argomenti</label>
+        <textarea class="form-control" id="argomenti" name="argomenti" [(ngModel)]="corso.argomenti" rows="3"></textarea>
+      </div>
+      <div class="mb-3">
+        <label for="durata" class="form-label">Durata (giorni)</label>
+        <input type="number" class="form-control" id="durata" name="durata" [(ngModel)]="corso.durataGiorni" required>
+      </div>
+      <div class="mb-3">
+        <label for="costo" class="form-label">Costo (€)</label>
+        <input type="number" class="form-control" id="costo" name="costo" [(ngModel)]="corso.costo" required>
+      </div>
+      <div class="mb-3">
+        <label for="minPartecipanti" class="form-label">Min. Partecipanti</label>
+        <input type="number" class="form-control" id="minPartecipanti" name="minPartecipanti" [(ngModel)]="corso.minPartecipanti" required>
+      </div>
+      <div class="mb-3">
+        <label for="maxPartecipanti" class="form-label">Max. Partecipanti</label>
+        <input type="number" class="form-control" id="maxPartecipanti" name="maxPartecipanti" [(ngModel)]="corso.maxPartecipanti" required>
+      </div>
+      <button type="submit" class="btn btn-primary" [disabled]="!corsoForm.form.valid">
+        {{ isEditMode ? 'Salva Modifiche' : 'Crea Corso' }}
+      </button>
+      <button type="button" class="btn btn-secondary ms-2" (click)="onCancel()">Annulla</button>
+    </form>
+  </div>
+</div>

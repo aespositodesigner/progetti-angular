@@ -1,0 +1,42 @@
+<div class="card p-3 mb-3">
+  <h4>{{ isEditMode ? 'Modifica la tua recensione' : 'Scrivi una recensione' }}</h4>
+  <hr>
+
+  <div *ngIf="message" [class.alert-success]="!isError" [class.alert-danger]="isError" class="alert">
+    {{ message }}
+  </div>
+
+  <form [formGroup]="reviewForm" (ngSubmit)="onSubmit()">
+    <div class="mb-3">
+      <label for="titolo" class="form-label">Titolo</label>
+      <input type="text" id="titolo" formControlName="titolo" class="form-control"
+             [class.is-invalid]="reviewForm.get('titolo')?.invalid && reviewForm.get('titolo')?.touched">
+      <div *ngIf="reviewForm.get('titolo')?.invalid && reviewForm.get('titolo')?.touched" class="invalid-feedback">
+        Il titolo è obbligatorio.
+      </div>
+    </div>
+
+    <div class="mb-3">
+      <label for="contenuto" class="form-label">Contenuto</label>
+      <textarea id="contenuto" formControlName="contenuto" class="form-control" rows="4"
+                [class.is-invalid]="reviewForm.get('contenuto')?.invalid && reviewForm.get('contenuto')?.touched"></textarea>
+      <div *ngIf="reviewForm.get('contenuto')?.invalid && reviewForm.get('contenuto')?.touched" class="invalid-feedback">
+        Il contenuto è obbligatorio.
+      </div>
+    </div>
+
+    <div class="mb-3">
+      <label for="valutazione" class="form-label">Valutazione (1-5)</label>
+      <input type="number" id="valutazione" formControlName="valutazione" class="form-control" min="1" max="5"
+             [class.is-invalid]="reviewForm.get('valutazione')?.invalid && reviewForm.get('valutazione')?.touched">
+      <div *ngIf="reviewForm.get('valutazione')?.invalid && reviewForm.get('valutazione')?.touched" class="invalid-feedback">
+        La valutazione è obbligatoria e deve essere tra 1 e 5.
+      </div>
+    </div>
+
+    <button type="submit" class="btn btn-primary me-2" [disabled]="reviewForm.invalid">
+      {{ isEditMode ? 'Aggiorna Recensione' : 'Invia Recensione' }}
+    </button>
+    <button *ngIf="isEditMode" type="button" class="btn btn-secondary" (click)="onCancel()">Annulla</button>
+  </form>
+</div>

@@ -1,0 +1,17 @@
+<div class="card shadow-lg p-4 mt-4" *ngIf="portata">
+  <h2 class="card-title text-center mb-4">Dettaglio Portata: <span class="text-primary">{{ portata.nome }}</span></h2>
+  <div class="card-body">
+    <p class="lead"><strong>Tipo:</strong> {{ portata.tipo | titlecase }}</p>
+    <p class="lead"><strong>Prezzo:</strong> €{{ portata.prezzo | number:'1.2-2' }}</p>
+    <h5 class="mt-4 mb-3 text-muted">Ingredienti:</h5>
+    <p class="card-text border p-3 rounded bg-light">{{ portata.ingredienti }}</p>
+  </div>
+  <div class="card-footer text-center mt-4">
+    <button (click)="goBack()" class="btn btn-secondary btn-lg">Torna alla Lista Portate</button>
+  </div>
+</div>
+
+<div *ngIf="!portata" class="alert alert-warning text-center mt-4" role="alert">
+  <p>Portata non trovata.</p>
+  <button (click)="goBack()" class="btn btn-secondary mt-3">Torna alla Lista Portate</button>
+</div>

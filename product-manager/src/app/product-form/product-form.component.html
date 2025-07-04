@@ -1,0 +1,36 @@
+<form [formGroup]="productForm" (ngSubmit)="onSubmit()">
+  <div class="mb-3">
+    <label for="nome" class="form-label">Nome</label>
+    <input type="text" class="form-control" id="nome" formControlName="nome"
+           [class.is-invalid]="productForm.get('nome')?.invalid && productForm.get('nome')?.touched">
+    <div *ngIf="productForm.get('nome')?.invalid && productForm.get('nome')?.touched" class="invalid-feedback">
+      Il nome è obbligatorio.
+    </div>
+  </div>
+
+  <div class="mb-3">
+    <label for="descrizione" class="form-label">Descrizione</label>
+    <textarea class="form-control" id="descrizione" formControlName="descrizione"></textarea>
+  </div>
+
+  <div class="mb-3">
+    <label for="qta" class="form-label">Quantità</label>
+    <input type="number" class="form-control" id="qta" formControlName="qta"
+           [class.is-invalid]="productForm.get('qta')?.invalid && productForm.get('qta')?.touched">
+    <div *ngIf="productForm.get('qta')?.invalid && productForm.get('qta')?.touched" class="invalid-feedback">
+      La quantità è obbligatoria e deve essere non negativa.
+    </div>
+  </div>
+
+  <div class="mb-3">
+    <label for="prezzo" class="form-label">Prezzo</label>
+    <input type="number" class="form-control" id="prezzo" formControlName="prezzo"
+           [class.is-invalid]="productForm.get('prezzo')?.invalid && productForm.get('prezzo')?.touched">
+    <div *ngIf="productForm.get('prezzo')?.invalid && productForm.get('prezzo')?.touched" class="invalid-feedback">
+      Il prezzo è obbligatorio e deve essere non negativo.
+    </div>
+  </div>
+
+  <button type="submit" class="btn btn-primary" [disabled]="submitting || productForm.invalid">Salva</button>
+  <span *ngIf="submitting" class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+</form>

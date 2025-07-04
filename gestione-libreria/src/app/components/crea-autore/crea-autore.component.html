@@ -1,0 +1,21 @@
+<div class="container mt-4">
+  <div class="card-header">
+    <h3>{{ isEditMode ? 'Modifica Autore' : 'Crea Nuovo Autore' }}</h3>
+  </div>
+  <div class="card-body">
+    <form (ngSubmit)="onSubmit()" #autoreForm="ngForm">
+      <div class="mb-3">
+        <label for="nome" class="form-label">Nome Autore</label>
+        <input type="text" class="form-control" id="nome" name="nome" [(ngModel)]="autore.nome" required>
+      </div>
+      <div class="mb-3">
+        <label for="cognome" class="form-label">Cognome Autore</label>
+        <input type="text" class="form-control" id="cognome" name="cognome" [(ngModel)]="autore.cognome" required>
+      </div>
+      <button type="submit" class="btn btn-primary" [disabled]="!autoreForm.form.valid">
+        {{ isEditMode ? 'Salva Modifiche' : 'Crea Autore' }}
+      </button>
+      <button type="button" class="btn btn-secondary ms-2" (click)="onCancel()">Annulla</button>
+    </form>
+  </div>
+</div>

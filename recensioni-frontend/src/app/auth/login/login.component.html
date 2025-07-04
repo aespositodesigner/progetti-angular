@@ -1,0 +1,29 @@
+<div class="row justify-content-center mt-5">
+  <div class="col-md-6 col-lg-4">
+    <div class="card">
+      <div class="card-header text-center">
+        <h3>Login</h3>
+      </div>
+      <div class="card-body">
+        <form (ngSubmit)="onSubmit()">
+          <div class="mb-3">
+            <label for="username" class="form-label">Username:</label>
+            <input type="text" id="username" class="form-control" [(ngModel)]="loginRequest.username" name="username" required>
+          </div>
+          <div class="mb-3">
+            <label for="password" class="form-label">Password:</label>
+            <input type="password" id="password" class="form-control" [(ngModel)]="loginRequest.password" name="password" required>
+          </div>
+          <div *ngIf="isError" class="alert alert-danger">
+            {{ message }} </div>
+          <div class="d-grid gap-2">
+            <button type="submit" class="btn btn-primary">Accedi</button>
+          </div>
+        </form>
+        <div class="mt-3 text-center">
+          Non hai un account? <a routerLink="/register">Registrati qui</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

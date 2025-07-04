@@ -1,0 +1,23 @@
+.navbar-brand
+{
+  font-weight: bold;
+  font-size: 1.6rem;
+  color: #ffffff !important;
+}
+
+.nav-link.active
+{
+  font-weight: bold;
+  color: #ffc107 !important;
+  border-bottom: 2px solid #ffc107;
+}
+
+.nav-link
+{
+  color: rgba(255, 255, 255, 0.75) !important;
+}
+
+.nav-link:hover
+{
+  color: #ffffff !important;
+}

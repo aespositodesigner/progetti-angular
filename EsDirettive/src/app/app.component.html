@@ -1,0 +1,88 @@
+<!--   ESERCIZIO VALIDATE
+<h1>User Registration</h1>
+
+<form>
+  <div>
+    <label for="nome">Nome:</label>
+    <input type="text" id="nome" name="nome" appValidate>
+  </div>
+
+  <div>
+    <label for="cognome">Cognome:</label>
+    <input type="text" id="cognome" name="cognome" appValidate>
+  </div>
+
+  <button type="submit">Invia</button>
+</form>
+<!-->
+
+<!--   ESERCIZIO BlockCopyDirective
+<p appBlockCopy>
+  Questo testo non lo puoi ne copiare ne tagliare
+</p>
+
+<div style="border: 1px solid #ccc; padding:10px" appBlockCopy>
+  <h2>Informazioni Confidenziali</h2>
+  <p>Non è consentito copiare o tagliare questo contenuto</p>
+  <ul>
+    <li>Item 1</li>
+    <li>Item 2</li>
+  </ul>
+</div>
+
+<p>
+  Questo è un testo normale che può essere copiare e tagliato
+</p>
+<!-->
+
+<div style="margin: 50px;">
+  <button
+    [appCustomTooltip]="'Questo è un tooltip in basso.'"
+    [appCustomTooltipPosition]="'bottom'" style="margin-right: 20px; padding: 10px 15px; background-color: #007bff; color: white; border: none; border-radius: 5px; cursor: pointer;"
+  >
+    Bottone con tooltip (Default: Bottom)
+  </button>
+
+  <button
+    [appCustomTooltip]="'Questo è un tooltip in alto.'"
+    [appCustomTooltipPosition]="'top'" style="margin-right: 20px; padding: 10px 15px; background-color: #28a745; color: white; border: none; border-radius: 5px; cursor: pointer;"
+  >
+    Bottone con tooltip (Top)
+  </button>
+
+  <button
+    [appCustomTooltip]="'Questo è un tooltip a sinistra.'"
+    [appCustomTooltipPosition]="'left'" style="margin-right: 20px; padding: 10px 15px; background-color: #ffc107; color: white; border: none; border-radius: 5px; cursor: pointer;"
+  >
+    Bottone con tooltip (Left)
+  </button>
+
+  <button
+    [appCustomTooltip]="'Questo è un tooltip a destra.'"
+    [appCustomTooltipPosition]="'right'" style="margin-right: 20px; padding: 10px 15px; background-color: #dc3545; color: white; border: none; border-radius: 5px; cursor: pointer;"
+  >
+    Bottone con tooltip (Right)
+  </button>
+
+  <p style="margin-top: 50px;">
+    <span
+      [appCustomTooltip]="'Tooltip su un elemento inline.'"
+      [appCustomTooltipPosition]="'bottom'" style="padding: 5px; background-color: lightblue;"
+    >
+      Testo con tooltip
+    </span>
+    normale.
+  </p>
+
+  <div style="height: 500px; background-color: #f0f0f0; margin-top: 50px;">
+    Scorri in basso per vedere che i tooltip rimangono al loro posto. Lorem  ipsum dolor sit amet consectetur adipisicing elit. Quisquam, quae.     Scorri in basso per vedere che i tooltip rimangono al loro posto. Lorem  ipsum dolor sit amet consectetur adipisicing elit. Quisquam, quae.     Scorri in basso per vedere che i tooltip rimangono al loro posto. Lorem  ipsum dolor sit amet consectetur adipisicing elit. Quisquam, quae.     Scorri in basso per vedere che i tooltip rimangono al loro posto. Lorem  ipsum dolor sit amet consectetur adipisicing elit. Quisquam, quae.     Scorri in basso per vedere che i tooltip rimangono al loro posto. Lorem  ipsum dolor sit amet consectetur adipisicing elit. Quisquam, quae.     Scorri in basso per vedere che i tooltip rimangono al loro posto. Lorem  ipsum dolor sit amet consectetur adipisicing elit. Quisquam, quae.     Scorri in basso per vedere che i tooltip rimangono al loro posto. Lorem  ipsum dolor sit amet consectetur adipisicing elit. Quisquam, quae.     Scorri in basso per vedere che i tooltip rimangono al loro posto. Lorem  ipsum dolor sit amet consectetur adipisicing elit. Quisquam, quae.     Scorri in basso per vedere che i tooltip rimangono al loro posto. Lorem  ipsum dolor sit amet consectetur adipisicing elit. Quisquam, quae.     Scorri in basso per vedere che i tooltip rimangono al loro posto. Lorem  ipsum dolor sit amet consectetur adipisicing elit. Quisquam, quae.     Scorri in basso per vedere che i tooltip rimangono al loro posto. Lorem  ipsum dolor sit amet consectetur adipisicing elit. Quisquam, quae.     Scorri in basso per vedere che i tooltip rimangono al loro posto. Lorem  ipsum dolor sit amet consectetur adipisicing elit. Quisquam, quae.     Scorri in basso per vedere che i tooltip rimangono al loro posto. Lorem  ipsum dolor sit amet consectetur adipisicing elit. Quisquam, quae.     Scorri in basso per vedere che i tooltip rimangono al loro posto. Lorem  ipsum dolor sit amet consectetur adipisicing elit. Quisquam, quae.     Scorri in basso per vedere che i tooltip rimangono al loro posto. Lorem  ipsum dolor sit amet consectetur adipisicing elit. Quisquam, quae.     Scorri in basso per vedere che i tooltip rimangono al loro posto. Lorem  ipsum dolor sit amet consectetur adipisicing elit. Quisquam, quae.     Scorri in basso per vedere che i tooltip rimangono al loro posto. Lorem  ipsum dolor sit amet consectetur adipisicing elit. Quisquam, quae.     Scorri in basso per vedere che i tooltip rimangono al loro posto. Lorem  ipsum dolor sit amet consectetur adipisicing elit. Quisquam, quae.     Scorri in basso per vedere che i tooltip rimangono al loro posto. Lorem  ipsum dolor sit amet consectetur adipisicing elit. Quisquam, quae.     Scorri in basso per vedere che i tooltip rimangono al loro posto. Lorem  ipsum dolor sit amet consectetur adipisicing elit. Quisquam, quae.     Scorri in basso per vedere che i tooltip rimangono al loro posto. Lorem  ipsum dolor sit amet consectetur adipisicing elit. Quisquam, quae.     Scorri in basso per vedere che i tooltip rimangono al loro posto. Lorem  ipsum dolor sit amet consectetur adipisicing elit. Quisquam, quae.
+    Scorri in basso per vedere che i tooltip rimangono al loro posto. Lorem  ipsum dolor sit amet consectetur adipisicing elit. Quisquam, quae.     Scorri in basso per vedere che i tooltip rimangono al loro posto. Lorem  ipsum dolor sit amet consectetur adipisicing elit. Quisquam, quae.     Scorri in basso per vedere che i tooltip rimangono al loro posto. Lorem  ipsum dolor sit amet consectetur adipisicing elit. Quisquam, quae.     Scorri in basso per vedere che i tooltip rimangono al loro posto. Lorem  ipsum dolor sit amet consectetur adipisicing elit. Quisquam, quae.     Scorri in basso per vedere che i tooltip rimangono al loro posto. Lorem  ipsum dolor sit amet consectetur adipisicing elit. Quisquam, quae.     Scorri in basso per vedere che i tooltip rimangono al loro posto. Lorem  ipsum dolor sit amet consectetur adipisicing elit. Quisquam, quae.     Scorri in basso per vedere che i tooltip rimangono al loro posto. Lorem  ipsum dolor sit amet consectetur adipisicing elit. Quisquam, quae.     Scorri in basso per vedere che i tooltip rimangono al loro posto. Lorem  ipsum dolor sit amet consectetur adipisicing elit. Quisquam, quae.     Scorri in basso per vedere che i tooltip rimangono al loro posto. Lorem  ipsum dolor sit amet consectetur adipisicing elit. Quisquam, quae.     Scorri in basso per vedere che i tooltip rimangono al loro posto. Lorem  ipsum dolor sit amet consectetur adipisicing elit. Quisquam, quae.     Scorri in basso per vedere che i tooltip rimangono al loro posto. Lorem  ipsum dolor sit amet consectetur adipisicing elit. Quisquam, quae.     Scorri in basso per vedere che i tooltip rimangono al loro posto. Lorem  ipsum dolor sit amet consectetur adipisicing elit. Quisquam, quae.     Scorri in basso per vedere che i tooltip rimangono al loro posto. Lorem  ipsum dolor sit amet consectetur adipisicing elit. Quisquam, quae.     Scorri in basso per vedere che i tooltip rimangono al loro posto. Lorem  ipsum dolor sit amet consectetur adipisicing elit. Quisquam, quae.     Scorri in basso per vedere che i tooltip rimangono al loro posto. Lorem  ipsum dolor sit amet consectetur adipisicing elit. Quisquam, quae.     Scorri in basso per vedere che i tooltip rimangono al loro posto. Lorem  ipsum dolor sit amet consectetur adipisicing elit. Quisquam, quae.     Scorri in basso per vedere che i tooltip rimangono al loro posto. Lorem  ipsum dolor sit amet consectetur adipisicing elit. Quisquam, quae.     Scorri in basso per vedere che i tooltip rimangono al loro posto. Lorem  ipsum dolor sit amet consectetur adipisicing elit. Quisquam, quae.     Scorri in basso per vedere che i tooltip rimangono al loro posto. Lorem  ipsum dolor sit amet consectetur adipisicing elit. Quisquam, quae.     Scorri in basso per vedere che i tooltip rimangono al loro posto. Lorem  ipsum dolor sit amet consectetur adipisicing elit. Quisquam, quae.     Scorri in basso per vedere che i tooltip rimangono al loro posto. Lorem  ipsum dolor sit amet consectetur adipisicing elit. Quisquam, quae.     Scorri in basso per vedere che i tooltip rimangono al loro posto. Lorem  ipsum dolor sit amet consectetur adipisicing elit. Quisquam, quae.
+  </div>
+
+  <button
+    [appCustomTooltip]="'Tooltip con scroll.'"
+    [appCustomTooltipPosition]="'top'" style="margin-top: 50px; padding: 10px 15px; background-color: #6f42c1; color: white; border: none; border-radius: 5px; cursor: pointer;"
+  >
+    Bottone (test scroll)
+  </button>
+</div>

@@ -1,0 +1,26 @@
+.navbar {
+  background-color: #343a40 !important; /* Colore scuro */
+}
+.navbar-brand {
+  font-weight: bold;
+}
+.nav-link {
+  color: rgba(255, 255, 255, 0.75);
+}
+.nav-link:hover {
+  color: rgba(255, 255, 255, 1);
+}
+.nav-link.active {
+  color: white;
+  font-weight: bold;
+}
+.dropdown-menu {
+  background-color: #343a40;
+}
+.dropdown-item {
+  color: rgba(255, 255, 255, 0.75);
+}
+.dropdown-item:hover {
+  background-color: #495057;
+  color: white;
+}

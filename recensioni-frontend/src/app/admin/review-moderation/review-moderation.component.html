@@ -1,0 +1,32 @@
+<div class="container mt-4">
+  <h2>Moderazione Recensioni</h2>
+  <hr>
+
+  <div *ngIf="message" [class.alert-success]="!isError" [class.alert-danger]="isError" class="alert">
+    {{ message }}
+  </div>
+
+  <div *ngIf="reviewsToModerate.length === 0 && !message" class="alert alert-info">
+    Nessuna recensione in attesa di moderazione.
+  </div>
+
+  <div *ngIf="reviewsToModerate.length > 0">
+    <div *ngFor="let review of reviewsToModerate" class="card mb-3">
+      <div class="card-header">
+        Recensione di <strong>{{ review.autoreUsername }}</strong> per il Prodotto ID: {{ review.idProdotto }}
+        <span class="badge bg-warning ms-2">In Attesa di Approvazione</span>
+      </div>
+      <div class="card-body">
+        <h5 class="card-title">{{ review.titolo }}</h5>
+        <p class="card-text">{{ review.contenuto }}</p>
+        <p class="card-text small text-muted">Valutazione: {{ review.valutazione }}/5</p>
+        <p class="card-text small text-muted">Creata il: {{ review.dataCreazione | date:'short' }}</p>
+
+        <div class="d-flex justify-content-end">
+          <button class="btn btn-success me-2" (click)="approveReview(review.id!)">Approva</button>
+          <button class="btn btn-danger" (click)="deleteReview(review.id!)">Elimina</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

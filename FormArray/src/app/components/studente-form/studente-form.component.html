@@ -1,0 +1,117 @@
+<div class="container mt-4">
+  <div class="card shadow-sm">
+    <div class="card-header bg-primary text-white">
+      <h3 class="mb-0">{{ isEditMode ? 'Modifica Studente' : 'Aggiungi Nuovo Studente' }}</h3>
+    </div>
+    <div class="card-body">
+      <form [formGroup]="studenteForm" (ngSubmit)="onSubmit()">
+        <div class="row">
+          <div class="col-md-6 mb-3">
+            <label for="nome" class="form-label">Nome:</label>
+            <input id="nome" type="text" class="form-control" formControlName="nome" [class.is-invalid]="studenteForm.get('nome')?.invalid && studenteForm.get('nome')?.touched">
+            <div *ngIf="studenteForm.get('nome')?.invalid && studenteForm.get('nome')?.touched" class="invalid-feedback">
+              Il nome è richiesto.
+            </div>
+          </div>
+          <div class="col-md-6 mb-3">
+            <label for="cognome" class="form-label">Cognome:</label>
+            <input id="cognome" type="text" class="form-control" formControlName="cognome" [class.is-invalid]="studenteForm.get('cognome')?.invalid && studenteForm.get('cognome')?.touched">
+            <div *ngIf="studenteForm.get('cognome')?.invalid && studenteForm.get('cognome')?.touched" class="invalid-feedback">
+              Il cognome è richiesto.
+            </div>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-md-6 mb-3">
+            <label for="matricola" class="form-label">Matricola:</label>
+            <input id="matricola" type="text" class="form-control" formControlName="matricola" [class.is-invalid]="studenteForm.get('matricola')?.invalid && studenteForm.get('matricola')?.touched">
+            <div *ngIf="studenteForm.get('matricola')?.invalid && studenteForm.get('matricola')?.touched" class="invalid-feedback">
+              La matricola è richiesta.
+            </div>
+          </div>
+          <div class="col-md-6 mb-3">
+            <label for="email" class="form-label">Email:</label>
+            <input id="email" type="email" class="form-control" formControlName="email" [class.is-invalid]="studenteForm.get('email')?.invalid && studenteForm.get('email')?.touched">
+            <div *ngIf="studenteForm.get('email')?.invalid && studenteForm.get('email')?.touched" class="invalid-feedback">
+              Inserire un'email valida.
+            </div>
+          </div>
+        </div>
+
+        <hr class="my-4">
+
+        <h4>Esami Svolti</h4>
+        <div formArrayName="esamiSvolti" class="mb-3">
+          <div *ngFor="let esameGroup of esamiSvolti.controls; let i = index" [formGroupName]="i" class="card mb-3 shadow-sm">
+            <div class="card-header d-flex justify-content-between align-items-center bg-light">
+              <h5 class="mb-0">Esame #{{ i + 1 }}</h5>
+              <div class="d-flex justify-content-end gap-2">
+                <button type="button" class="btn btn-outline-info btn-sm"
+                        [routerLink]="['/studenti', studenteId, 'esami', esameGroup.get('id').value]"
+                        [disabled]="!esameGroup.get('id').value">
+                  <i class="bi bi-info-circle"></i> Dettagli
+                </button>
+                <button type="button" class="btn btn-outline-danger btn-sm" (click)="removeEsame(i)">
+                  <i class="bi bi-x-lg"></i> Rimuovi
+                </button>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="row">
+                <div class="col-md-6 mb-3">
+                  <label for="nome-esame-{{i}}" class="form-label">Nome Esame:</label>
+                  <input id="nome-esame-{{i}}" type="text" class="form-control" formControlName="nome" [class.is-invalid]="esameGroup.get('nome')?.invalid && esameGroup.get('nome')?.touched">
+                  <div *ngIf="esameGroup.get('nome')?.invalid && esameGroup.get('nome')?.touched" class="invalid-feedback">
+                    Nome esame richiesto.
+                  </div>
+                </div>
+                <div class="col-md-6 mb-3">
+                  <label for="professore-esame-{{i}}" class="form-label">Professore:</label>
+                  <input id="professore-esame-{{i}}" type="text" class="form-control" formControlName="professore" [class.is-invalid]="esameGroup.get('professore')?.invalid && esameGroup.get('professore')?.touched">
+                  <div *ngIf="esameGroup.get('professore')?.invalid && esameGroup.get('professore')?.touched" class="invalid-feedback">
+                    Professore richiesto.
+                  </div>
+                </div>
+              </div>
+
+              <div class="row">
+                <div class="col-md-4 mb-3">
+                  <label for="cfu-esame-{{i}}" class="form-label">CFU:</label>
+                  <input id="cfu-esame-{{i}}" type="number" class="form-control" formControlName="cfu" [class.is-invalid]="esameGroup.get('cfu')?.invalid && esameGroup.get('cfu')?.touched">
+                  <div *ngIf="esameGroup.get('cfu')?.invalid && esameGroup.get('cfu')?.touched" class="invalid-feedback">
+                    CFU validi richiesti (min. 1).
+                  </div>
+                </div>
+                <div class="col-md-4 mb-3">
+                  <label for="dataSvolgimento-esame-{{i}}" class="form-label">Data Svolgimento:</label>
+                  <input id="dataSvolgimento-esame-{{i}}" type="date" class="form-control" formControlName="dataSvolgimento" [class.is-invalid]="esameGroup.get('dataSvolgimento')?.invalid && esameGroup.get('dataSvolgimento')?.touched">
+                  <div *ngIf="esameGroup.get('dataSvolgimento')?.invalid && esameGroup.get('dataSvolgimento')?.touched" class="invalid-feedback">
+                    Data svolgimento richiesta.
+                  </div>
+                </div>
+                <div class="col-md-4 mb-3">
+                  <label for="votoConseguito-esame-{{i}}" class="form-label">Voto Conseguito:</label>
+                  <input id="votoConseguito-esame-{{i}}" type="number" class="form-control" formControlName="votoConseguito" [class.is-invalid]="esameGroup.get('votoConseguito')?.invalid && esameGroup.get('votoConseguito')?.touched">
+                  <div *ngIf="esameGroup.get('votoConseguito')?.invalid && esameGroup.get('votoConseguito')?.touched" class="invalid-feedback">
+                    Voto valido richiesto (18-31).
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <button type="button" class="btn btn-outline-secondary mb-4" (click)="addEsame()">
+          <i class="bi bi-plus"></i> Aggiungi Nuovo Esame
+        </button>
+
+        <div class="d-flex justify-content-end mt-4">
+          <button type="button" class="btn btn-secondary me-2" (click)="goBack()">Annulla</button>
+          <button type="submit" class="btn btn-success" [disabled]="studenteForm.invalid">
+            <i class="bi bi-save"></i> Salva Studente
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

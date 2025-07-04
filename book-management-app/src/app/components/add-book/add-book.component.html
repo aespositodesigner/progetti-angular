@@ -1,0 +1,70 @@
+<div class="card shadow-sm mb-4">
+  <div class="card-header bg-info text-white">
+    <h2 class="mb-0">Aggiungi Nuovo Libro</h2>
+  </div>
+  <div class="card-body">
+    <form [formGroup]="bookForm" (ngSubmit)="onSubmit()">
+      <div class="mb-3">
+        <label for="titolo" class="form-label">Titolo:</label>
+        <input type="text" id="titolo" formControlName="titolo" class="form-control"
+               [class.is-invalid]="bookForm.get('titolo')?.invalid && bookForm.get('titolo')?.touched">
+        <div *ngIf="bookForm.get('titolo')?.invalid && bookForm.get('titolo')?.touched" class="invalid-feedback">
+          <div *ngIf="bookForm.get('titolo')?.errors?.['required']">Il titolo è obbligatorio.</div>
+          <div *ngIf="bookForm.get('titolo')?.errors?.['maxlength']">Il titolo è troppo lungo (max 100 caratteri).</div>
+        </div>
+      </div>
+
+      <div class="mb-3">
+        <label for="trama" class="form-label">Trama (Opzionale):</label>
+        <textarea id="trama" formControlName="trama" class="form-control" rows="3"
+                  [class.is-invalid]="bookForm.get('trama')?.invalid && bookForm.get('trama')?.touched"></textarea>
+        <div *ngIf="bookForm.get('trama')?.invalid && bookForm.get('trama')?.touched" class="invalid-feedback">
+          <div *ngIf="bookForm.get('trama')?.errors?.['maxlength']">La trama è troppo lunga (max 500 caratteri).</div>
+        </div>
+      </div>
+
+      <div class="mb-3">
+        <label for="casaEditrice" class="form-label">Casa Editrice:</label>
+        <input type="text" id="casaEditrice" formControlName="casaEditrice" class="form-control"
+               [class.is-invalid]="bookForm.get('casaEditrice')?.invalid && bookForm.get('casaEditrice')?.touched">
+        <div *ngIf="bookForm.get('casaEditrice')?.invalid && bookForm.get('casaEditrice')?.touched" class="invalid-feedback">
+          <div *ngIf="bookForm.get('casaEditrice')?.errors?.['required']">La casa editrice è obbligatoria.</div>
+          <div *ngIf="bookForm.get('casaEditrice')?.errors?.['maxlength']">La casa editrice è troppo lunga (max 50 caratteri).</div>
+        </div>
+      </div>
+
+      <div class="mb-3">
+        <label for="autore" class="form-label">Autore:</label>
+        <select id="autore" formControlName="autore" class="form-select"
+                [class.is-invalid]="bookForm.get('autore')?.invalid && bookForm.get('autore')?.touched">
+          <option value="" disabled>Seleziona un autore</option>
+          <option *ngFor="let author of (authors$ | async)" [ngValue]="author.id">{{ author.nome }} {{ author.cognome }}</option>
+        </select>
+        <div *ngIf="bookForm.get('autore')?.invalid && bookForm.get('autore')?.touched" class="invalid-feedback">
+          <div *ngIf="bookForm.get('autore')?.errors?.['required']">L'autore è obbligatorio.</div>
+        </div>
+      </div>
+
+      <div class="mb-3">
+        <label for="prezzo" class="form-label">Prezzo (€):</label>
+        <input type="number" id="prezzo" formControlName="prezzo" class="form-control" step="0.01"
+               [class.is-invalid]="bookForm.get('prezzo')?.invalid && bookForm.get('prezzo')?.touched">
+        <div *ngIf="bookForm.get('prezzo')?.invalid && bookForm.get('prezzo')?.touched" class="invalid-feedback">
+          <div *ngIf="bookForm.get('prezzo')?.errors?.['required']">Il prezzo è obbligatorio.</div>
+          <div *ngIf="bookForm.get('prezzo')?.errors?.['min']">Il prezzo deve essere maggiore di zero.</div>
+          <div *ngIf="bookForm.get('prezzo')?.errors?.['pattern']">Il prezzo deve avere massimo due cifre decimali.</div>
+        </div>
+      </div>
+
+      <button type="submit" [disabled]="!bookForm.valid" class="btn btn-primary">
+        <i class="bi bi-book-fill me-2"></i>Aggiungi Libro
+      </button>
+
+      <div *ngIf="submissionMessage" class="mt-3 alert"
+           [class.alert-success]="bookForm.valid"
+           [class.alert-danger]="!bookForm.valid">
+        {{ submissionMessage }}
+      </div>
+    </form>
+  </div>
+</div>

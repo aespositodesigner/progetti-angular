@@ -1,0 +1,24 @@
+<div class="edit-form-container">
+  <ng-container *ngIf="localPersona; else noPersonaSelected">
+    <h2>Modifica Persona</h2>
+    <div class="form-section">
+      <div class="form-group">
+        <label for="nome">Nome:</label>
+        <input id="nome" type="text" [(ngModel)]="localPersona.nome" name="nomeField" class="form-control">
+      </div>
+
+      <div class="form-group">
+        <label for="cognome">Cognome:</label>
+        <input id="cognome" type="text" [(ngModel)]="localPersona.cognome" name="cognomeField" class="form-control">
+      </div>
+
+      <button class="btn btn-primary" (click)="onSaveChanges()">Salva Modifiche</button>
+    </div>
+  </ng-container>
+
+  <ng-template #noPersonaSelected>
+    <div class="info-message">
+      <h2>Nessuna Persona Selezionata</h2>
+    </div>
+  </ng-template>
+</div>
