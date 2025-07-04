@@ -1,26 +1,19 @@
-import { Injectable } from '@angular/core';
-import { CanActivate, ActivatedRouteSnapshot, RouterStateSnapshot, UrlTree, Router } from '@angular/router';
-import { Observable } from 'rxjs';
+import { inject } from '@angular/core';
+import { CanActivateFn, Router } from '@angular/router';
 import { AuthService } from '../_services/auth.service';
+import { ToastrService } from 'ngx-toastr';
 
-@Injectable({
-  providedIn: 'root'
-})
-export class AuthGuard implements CanActivate {
+export const authGuard: CanActivateFn = (route, state) =>
+{
+  const authService = inject(AuthService);
+  const router = inject(Router);
+  const toastr = inject(ToastrService);
 
-  constructor(private authService: AuthService, private router: Router) {}
-
-  canActivate(
-    route: ActivatedRouteSnapshot,
-    state: RouterStateSnapshot
-  ): Observable<boolean | UrlTree> | Promise<boolean | UrlTree> | boolean | UrlTree {
-
-    if (this.authService.isLoggedIn()) {
-      return true;
-    } else {
-      this.router.navigate(['/login']);
-      alert('Accesso negato: devi effettuare il login per accedere a questa pagina.');
-      return false;
-    }
+  if (authService.isLoggedIn()) {
+    return true;
   }
-}
+
+  toastr.warning('Devi effettuare il login per accedere a questa pagina');
+  router.navigate(['/login'], { queryParams: { returnUrl: state.url } });
+  return false;
+};

@@ -2,6 +2,7 @@ import { Component, OnInit, Input, Output, EventEmitter } from '@angular/core';
 import { CommentoDTO } from '../../_models/comment';
 import { CommentService } from '../../_services/comment.service';
 import { AuthService } from '../../_services/auth.service';
+import { ToastrService } from 'ngx-toastr';
 
 @Component({
   selector: 'app-comment-list',
@@ -15,43 +16,49 @@ export class CommentListComponent implements OnInit {
 
   replyToCommentId: number | null = null;
   editCommentId: number | null = null;
-
+  isLoading: { [key: number]: boolean } = {};
   isLoggedIn: boolean = false;
 
   constructor(
     private commentService: CommentService,
-    private authService: AuthService
+    private authService: AuthService,
+    private toastr: ToastrService
   ) { }
 
   ngOnInit(): void {
-    this.authService.currentUser.subscribe(user => {
+    this.authService.currentUser$.subscribe(user => {
       this.isLoggedIn = !!user;
     });
   }
 
   getParentComments(): CommentoDTO[] {
-    return this.comments.filter(comment => comment.idCommentoPadre === null || comment.idCommentoPadre === 0);
+    return this.comments.filter(comment => !comment.idCommentoPadre);
   }
 
   getChildComments(parentId: number): CommentoDTO[] {
-    return this.comments.filter(comment => comment.idCommentoPadre === parentId);
+    return this.comments
+      .filter(comment => comment.idCommentoPadre === parentId)
+      .sort((a, b) => new Date(a.dataCreazione).getTime() - new Date(b.dataCreazione).getTime());
   }
 
   canEditOrDelete(comment: CommentoDTO): boolean {
-    const currentUser = this.authService.getCurrentUserValue();
-    return !!currentUser && (currentUser.username === comment.autoreUsername || this.authService.isAdmin());
+    const currentUser = this.authService.currentUserValue;
+    return !!currentUser && (currentUser.username === comment.autoreUsername || this.authService.hasRole('ADMIN'));
   }
 
   deleteComment(commentId: number): void {
     if (confirm('Sei sicuro di voler eliminare questo commento?')) {
+      this.isLoading[commentId] = true;
       this.commentService.deleteComment(commentId).subscribe({
         next: () => {
-          console.log('Commento eliminato con successo!');
+          this.toastr.success('Commento eliminato con successo');
           this.commentDeleted.emit();
+          this.isLoading[commentId] = false;
         },
         error: (err) => {
-          console.error('Errore durante l\'eliminazione del commento:', err);
-          alert(err.error?.message || 'Errore durante l\'eliminazione del commento.');
+          console.error('Errore durante l\'eliminazione:', err);
+          this.toastr.error(err.error?.message || 'Errore durante l\'eliminazione');
+          this.isLoading[commentId] = false;
         }
       });
     }
@@ -80,8 +87,14 @@ export class CommentListComponent implements OnInit {
     this.editCommentId = null;
   }
 
-  onCommentFormCancelled(): void {
+  onCommentFormCancelled(): void
+  {
     this.editCommentId = null;
     this.replyToCommentId = null;
+  }
+
+  trackByCommentId(index: number, comment: CommentoDTO): number
+  {
+    return comment.id!;
   }
 }

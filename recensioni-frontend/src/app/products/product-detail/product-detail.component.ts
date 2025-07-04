@@ -5,7 +5,7 @@ import { ProdottoDTO } from '../../_models/product';
 import { AuthService } from '../../_services/auth.service';
 import { ReviewService } from '../../_services/review.service';
 import { RecensioneDTO } from '../../_models/review';
-import { HttpErrorResponse } from '@angular/common/http';
+import { ToastrService } from 'ngx-toastr';
 
 @Component({
   selector: 'app-product-detail',
@@ -13,39 +13,50 @@ import { HttpErrorResponse } from '@angular/common/http';
   styleUrls: ['./product-detail.component.css']
 })
 export class ProductDetailComponent implements OnInit {
-  product: ProdottoDTO | undefined;
-  public productId: number | null = null;
+  product: ProdottoDTO | null = null;
+  productId: number | null = null;
   reviews: RecensioneDTO[] = [];
-  public authService: AuthService;
+  isLoading: boolean = false;
+  isDeleting: boolean = false;
 
   constructor(
     private route: ActivatedRoute,
     private productService: ProductService,
     private router: Router,
-    authService: AuthService,
-    private reviewService: ReviewService
-  ) {
-    this.authService = authService;
-  }
+    public authService: AuthService,
+    private reviewService: ReviewService,
+    private toastr: ToastrService
+  ) {}
 
   ngOnInit(): void {
-    this.route.paramMap.subscribe(params => {
-      const idParam = params.get('id');
-      if (idParam) {
-        this.productId = +idParam;
-        this.loadProductDetails(this.productId);
-        this.loadProductReviews(this.productId);
+    this.route.paramMap.subscribe({
+      next: params => {
+        const idParam = params.get('id');
+        if (idParam && !isNaN(+idParam)) {
+          this.productId = +idParam;
+          this.loadProductDetails(this.productId);
+          this.loadProductReviews(this.productId);
+        } else {
+          this.router.navigate(['/products']);
+        }
+      },
+      error: err => {
+        console.error('Error in route params:', err);
+        this.router.navigate(['/products']);
       }
     });
   }
 
   loadProductDetails(id: number): void {
+    this.isLoading = true;
     this.productService.getProductById(id).subscribe({
       next: (data: ProdottoDTO) => {
         this.product = data;
+        this.isLoading = false;
       },
-      error: (err: HttpErrorResponse) => {
+      error: (err) => {
         console.error('Error fetching product details', err);
+        this.toastr.error('Prodotto non trovato');
         this.router.navigate(['/products']);
       }
     });
@@ -56,8 +67,9 @@ export class ProductDetailComponent implements OnInit {
       next: (data: RecensioneDTO[]) => {
         this.reviews = data;
       },
-      error: (err: HttpErrorResponse) => {
+      error: (err) => {
         console.error('Error fetching reviews', err);
+        this.toastr.error('Errore nel caricamento delle recensioni');
       }
     });
   }
@@ -70,14 +82,16 @@ export class ProductDetailComponent implements OnInit {
 
   deleteProduct(id: number): void {
     if (confirm('Sei sicuro di voler eliminare questo prodotto?')) {
+      this.isDeleting = true;
       this.productService.deleteProduct(id).subscribe({
         next: () => {
-          alert('Prodotto eliminato con successo!');
+          this.toastr.success('Prodotto eliminato con successo');
           this.router.navigate(['/products']);
         },
-        error: (err: HttpErrorResponse) => {
+        error: (err) => {
           console.error('Error deleting product', err);
-          alert('Errore durante l\'eliminazione del prodotto.');
+          this.toastr.error(err.error?.message || 'Errore durante l\'eliminazione');
+          this.isDeleting = false;
         }
       });
     }

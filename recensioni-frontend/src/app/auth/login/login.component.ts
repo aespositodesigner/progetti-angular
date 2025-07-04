@@ -1,51 +1,67 @@
-import { Component, OnInit } from '@angular/core';
+import { Component } from '@angular/core';
 import { Router } from '@angular/router';
 import { AuthService } from '../../_services/auth.service';
 import { LoginRequestDTO } from '../../_models/auth';
+import { ToastrService } from 'ngx-toastr';
+import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 
 @Component({
   selector: 'app-login',
   templateUrl: './login.component.html',
   styleUrls: ['./login.component.css']
 })
-export class LoginComponent implements OnInit {
-  loginRequest: LoginRequestDTO = { username: '', password: '' };
-  message: string = '';
-  isError: boolean = false;
+export class LoginComponent
+{
+  loginForm: FormGroup;
+  isLoading = false;
 
   constructor(
     private authService: AuthService,
-    private router: Router
-  ) { }
+    private router: Router,
+    private toastr: ToastrService,
+    private fb: FormBuilder
+  ) {
+    this.loginForm = this.fb.group({
+      username: ['', [Validators.required]],
+      password: ['', [Validators.required]]
+    });
 
-  ngOnInit(): void {
-    if (this.authService.isLoggedIn()) {
-      this.router.navigate(['/products']);
+    if (this.authService.isLoggedIn())
+    {
+      this.router.navigate(['/']);
     }
   }
 
-  onSubmit(): void {
-    if (!this.loginRequest.username || !this.loginRequest.password) {
-      this.message = 'Username e password sono obbligatori.';
-      this.isError = true;
+  onSubmit(): void
+  {
+    if (this.loginForm.invalid)
+    {
       return;
     }
 
-    this.authService.login(this.loginRequest).subscribe({
-      next: (token) => {
-        this.message = 'Login effettuato con successo!';
-        this.isError = false;
-        this.router.navigate(['/products']);
+    this.isLoading = true;
+    const loginRequest: LoginRequestDTO = this.loginForm.value;
+
+    this.authService.login(loginRequest).subscribe({
+      next: () =>
+      {
+        this.toastr.success('Login effettuato con successo');
+        const returnUrl = this.router.parseUrl(this.router.url).queryParams['returnUrl'] || '/';
+        this.router.navigateByUrl(returnUrl);
       },
-      error: (err) => {
-        console.error('Errore di login:', err);
-        if (err.status === 401) {
-          this.message = 'Credenziali non valide. Riprova.';
-        } else {
-          this.message = err.error?.message || 'Errore durante il login. Riprova più tardi.';
+      error: (err) =>
+      {
+        this.isLoading = false;
+        if (err.status === 401)
+        {
+          this.toastr.error('Credenziali non valide');
         }
-        this.isError = true;
-      }
+        else
+        {
+          this.toastr.error('Errore durante il login. Riprova più tardi.');
+        }
+      },
+      complete: () => this.isLoading = false
     });
   }
 }

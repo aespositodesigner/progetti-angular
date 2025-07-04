@@ -1,8 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import { UserService } from '../../_services/user.service';
-import {UtenteCreateRequestDTO, UtenteUpdateRequestDTO } from '../../_models/auth';
-import {UtenteResponseDTO} from '../../_models/user';
+import {UtenteResponseDTO, Ruolo, UtenteCreateRequestDTO, UtenteUpdateRequestDTO} from '../../_models/user';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { ToastrService } from 'ngx-toastr';
 
 @Component({
   selector: 'app-user-management',
@@ -14,19 +14,20 @@ export class UserManagementComponent implements OnInit {
   selectedUser: UtenteResponseDTO | null = null;
   userForm: FormGroup;
   isEditMode: boolean = false;
-  message: string = '';
-  isError: boolean = false;
+  isLoading: boolean = false;
+  ruoli: Ruolo[] = ['ADMIN', 'IMPIEGATO', 'CLIENTE'];
 
   constructor(
     private userService: UserService,
-    private fb: FormBuilder
+    private fb: FormBuilder,
+    private toastr: ToastrService
   ) {
     this.userForm = this.fb.group({
       username: ['', [Validators.required, Validators.minLength(3), Validators.maxLength(50)]],
       email: ['', [Validators.required, Validators.email]],
-      password: [''],
-      nome: [''],
-      cognome: [''],
+      password: ['', [Validators.minLength(6)]],
+      nome: ['', Validators.maxLength(50)],
+      cognome: ['', Validators.maxLength(50)],
       ruolo: ['', Validators.required]
     });
   }
@@ -36,14 +37,16 @@ export class UserManagementComponent implements OnInit {
   }
 
   loadUsers(): void {
+    this.isLoading = true;
     this.userService.getAllUsers().subscribe({
       next: (data) => {
         this.users = data;
+        this.isLoading = false;
       },
       error: (err) => {
         console.error('Errore nel caricamento degli utenti:', err);
-        this.message = 'Impossibile caricare la lista degli utenti.';
-        this.isError = true;
+        this.toastr.error('Impossibile caricare la lista degli utenti');
+        this.isLoading = false;
       }
     });
   }
@@ -67,16 +70,19 @@ export class UserManagementComponent implements OnInit {
     this.selectedUser = null;
     this.isEditMode = false;
     this.userForm.reset();
-    this.userForm.get('password')?.setValidators(Validators.required);
+    this.userForm.get('password')?.setValidators([Validators.required, Validators.minLength(6)]);
     this.userForm.get('password')?.updateValueAndValidity();
+    this.userForm.get('ruolo')?.setValue('CLIENTE');
   }
 
   onSubmit(): void {
     if (this.userForm.invalid) {
-      this.message = 'Correggi gli errori nel form.';
-      this.isError = true;
+      this.userForm.markAllAsTouched();
+      this.toastr.error('Correggi gli errori nel form');
       return;
     }
+
+    this.isLoading = true;
 
     if (this.isEditMode && this.selectedUser) {
       const updateRequest: UtenteUpdateRequestDTO = {
@@ -89,16 +95,16 @@ export class UserManagementComponent implements OnInit {
       };
 
       this.userService.updateUser(this.selectedUser.id, updateRequest).subscribe({
-        next: (res) => {
-          this.message = 'Utente aggiornato con successo!';
-          this.isError = false;
+        next: () => {
+          this.toastr.success('Utente aggiornato con successo');
           this.loadUsers();
           this.createNewUser();
+          this.isLoading = false;
         },
         error: (err) => {
           console.error('Errore nell\'aggiornamento utente:', err);
-          this.message = err.error?.message || 'Errore durante l\'aggiornamento dell\'utente.';
-          this.isError = true;
+          this.toastr.error(err.error?.message || 'Errore durante l\'aggiornamento');
+          this.isLoading = false;
         }
       });
     } else {
@@ -112,16 +118,16 @@ export class UserManagementComponent implements OnInit {
       };
 
       this.userService.createUser(createRequest).subscribe({
-        next: (res) => {
-          this.message = 'Utente creato con successo!';
-          this.isError = false;
+        next: () => {
+          this.toastr.success('Utente creato con successo');
           this.loadUsers();
           this.createNewUser();
+          this.isLoading = false;
         },
         error: (err) => {
           console.error('Errore nella creazione utente:', err);
-          this.message = err.error?.message || 'Errore durante la creazione dell\'utente.';
-          this.isError = true;
+          this.toastr.error(err.error?.message || 'Errore durante la creazione');
+          this.isLoading = false;
         }
       });
     }
@@ -129,19 +135,25 @@ export class UserManagementComponent implements OnInit {
 
   deleteUser(id: number): void {
     if (confirm('Sei sicuro di voler eliminare questo utente?')) {
+      this.isLoading = true;
       this.userService.deleteUser(id).subscribe({
         next: () => {
-          this.message = 'Utente eliminato con successo!';
-          this.isError = false;
+          this.toastr.success('Utente eliminato con successo');
           this.loadUsers();
           this.createNewUser();
+          this.isLoading = false;
         },
         error: (err) => {
           console.error('Errore nell\'eliminazione utente:', err);
-          this.message = err.error?.message || 'Errore durante l\'eliminazione dell\'utente.';
-          this.isError = true;
+          this.toastr.error(err.error?.message || 'Errore durante l\'eliminazione');
+          this.isLoading = false;
         }
       });
     }
   }
+
+  get username() { return this.userForm.get('username'); }
+  get email() { return this.userForm.get('email'); }
+  get password() { return this.userForm.get('password'); }
+  get ruolo() { return this.userForm.get('ruolo'); }
 }

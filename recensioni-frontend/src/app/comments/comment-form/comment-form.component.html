@@ -1,24 +1,40 @@
-<div class="card p-3 mb-3">
-  <h5>{{ isEditMode ? 'Modifica il tuo commento' : 'Aggiungi un commento' }}</h5>
-  <hr>
-
-  <div *ngIf="message" [class.alert-success]="!isError" [class.alert-danger]="isError" class="alert">
-    {{ message }}
+<div class="card p-3 mb-3 shadow-sm">
+  <div class="d-flex justify-content-between align-items-center mb-2">
+    <h5 class="mb-0">
+      <fa-icon [icon]="['fas', isEditMode ? 'edit' : 'comment']" class="me-2"></fa-icon>
+      {{ isEditMode ? 'Modifica commento' : 'Aggiungi un commento' }}
+    </h5>
+    <button *ngIf="isEditMode" type="button" class="btn-close" (click)="onCancel()" aria-label="Annulla"></button>
   </div>
 
   <form [formGroup]="commentForm" (ngSubmit)="onSubmit()">
     <div class="mb-3">
-      <label for="contenuto" class="form-label">Contenuto del Commento</label>
-      <textarea id="contenuto" formControlName="contenuto" class="form-control" rows="2"
-                [class.is-invalid]="commentForm.get('contenuto')?.invalid && commentForm.get('contenuto')?.touched"></textarea>
-      <div *ngIf="commentForm.get('contenuto')?.invalid && commentForm.get('contenuto')?.touched" class="invalid-feedback">
-        Il contenuto è obbligatorio e non può superare i 500 caratteri.
+      <label for="contenuto" class="form-label visually-hidden">Contenuto del commento</label>
+      <textarea id="contenuto" formControlName="contenuto" class="form-control" rows="3"
+                [class.is-invalid]="contenuto?.invalid && (contenuto?.dirty || contenuto?.touched)"
+                placeholder="Scrivi il tuo commento qui..."></textarea>
+      <div *ngIf="contenuto?.invalid && (contenuto?.dirty || contenuto?.touched)" class="invalid-feedback">
+        <div *ngIf="contenuto?.errors?.['required']">Il contenuto è obbligatorio</div>
+        <div *ngIf="contenuto?.errors?.['maxlength']">Massimo 500 caratteri</div>
+      </div>
+      <div class="form-text text-end">
+        {{ (contenuto?.value?.length || 0) }}/500 caratteri
       </div>
     </div>
 
-    <button type="submit" class="btn btn-sm btn-primary me-2" [disabled]="commentForm.invalid">
-      {{ isEditMode ? 'Aggiorna Commento' : 'Invia Commento' }}
-    </button>
-    <button *ngIf="isEditMode" type="button" class="btn btn-sm btn-secondary" (click)="onCancel()">Annulla</button>
+    <div class="d-flex justify-content-end gap-2">
+      <button *ngIf="isEditMode" type="button" class="btn btn-outline-secondary" (click)="onCancel()">
+        <fa-icon [icon]="['fas', 'times']" class="me-1"></fa-icon>
+        Annulla
+      </button>
+      <button type="submit" class="btn btn-primary" [disabled]="commentForm.invalid || isLoading">
+        <fa-icon [icon]="['fas', isEditMode ? 'save' : 'paper-plane']" class="me-1"></fa-icon>
+        <span *ngIf="!isLoading">{{ isEditMode ? 'Salva modifiche' : 'Invia' }}</span>
+        <span *ngIf="isLoading">
+          <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+          Attendi...
+        </span>
+      </button>
+    </div>
   </form>
 </div>

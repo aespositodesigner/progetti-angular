@@ -1,30 +1,60 @@
 <div class="container mt-4">
-  <h2>Moderazione Recensioni</h2>
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>Moderazione Recensioni</h2>
+    <button class="btn btn-primary" (click)="loadReviewsForModeration()" [disabled]="isLoading">
+      <span *ngIf="!isLoading">Aggiorna</span>
+      <span *ngIf="isLoading">
+        <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+        Caricamento...
+      </span>
+    </button>
+  </div>
   <hr>
 
-  <div *ngIf="message" [class.alert-success]="!isError" [class.alert-danger]="isError" class="alert">
-    {{ message }}
+  <div *ngIf="isLoading && reviewsToModerate.length === 0" class="text-center py-4">
+    <div class="spinner-border text-primary" role="status">
+      <span class="visually-hidden">Caricamento...</span>
+    </div>
+    <p class="mt-2">Caricamento recensioni...</p>
   </div>
 
-  <div *ngIf="reviewsToModerate.length === 0 && !message" class="alert alert-info">
+  <div *ngIf="reviewsToModerate.length === 0 && !isLoading" class="alert alert-info">
+    <fa-icon [icon]="['fas', 'info-circle']" class="me-2"></fa-icon>
     Nessuna recensione in attesa di moderazione.
   </div>
 
   <div *ngIf="reviewsToModerate.length > 0">
-    <div *ngFor="let review of reviewsToModerate" class="card mb-3">
-      <div class="card-header">
-        Recensione di <strong>{{ review.autoreUsername }}</strong> per il Prodotto ID: {{ review.idProdotto }}
-        <span class="badge bg-warning ms-2">In Attesa di Approvazione</span>
+    <div *ngFor="let review of reviewsToModerate" class="card mb-3 shadow-sm">
+      <div class="card-header bg-light d-flex justify-content-between align-items-center">
+        <div>
+          <strong>{{ review.autoreUsername }}</strong> · Prodotto ID: {{ review.idProdotto }}
+          <span class="badge bg-warning ms-2">In Attesa</span>
+        </div>
+        <div>
+          <span class="badge bg-primary">{{ review.valutazione }}/5</span>
+        </div>
       </div>
       <div class="card-body">
         <h5 class="card-title">{{ review.titolo }}</h5>
         <p class="card-text">{{ review.contenuto }}</p>
-        <p class="card-text small text-muted">Valutazione: {{ review.valutazione }}/5</p>
-        <p class="card-text small text-muted">Creata il: {{ review.dataCreazione | date:'short' }}</p>
+        <p class="card-text small text-muted">
+          <fa-icon [icon]="['fas', 'calendar']" class="me-1"></fa-icon>
+          Creata il: {{ review.dataCreazione | date:'medium' }}
+        </p>
 
-        <div class="d-flex justify-content-end">
-          <button class="btn btn-success me-2" (click)="approveReview(review.id!)">Approva</button>
-          <button class="btn btn-danger" (click)="deleteReview(review.id!)">Elimina</button>
+        <div class="d-flex justify-content-end gap-2">
+          <button class="btn btn-success"
+                  (click)="approveReview(review.id!)"
+                  [disabled]="isLoading">
+            <fa-icon [icon]="['fas', 'check']" class="me-1"></fa-icon>
+            Approva
+          </button>
+          <button class="btn btn-danger"
+                  (click)="deleteReview(review.id!)"
+                  [disabled]="isLoading">
+            <fa-icon [icon]="['fas', 'trash']" class="me-1"></fa-icon>
+            Elimina
+          </button>
         </div>
       </div>
     </div>

@@ -111,4 +111,10 @@ export class AuthService
     const user = this.currentUserValue;
     return user?.ruolo === role;
   }
+
+  updateCurrentUser(user: UtenteResponseDTO): void
+  {
+    localStorage.setItem('current_user', JSON.stringify(user));
+    this.currentUserSubject.next(user);
+  }
 }

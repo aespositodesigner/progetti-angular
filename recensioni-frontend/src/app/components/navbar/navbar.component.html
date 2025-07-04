@@ -1,43 +1,83 @@
-<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary">
   <div class="container-fluid">
-    <a class="navbar-brand" routerLink="/">RecensioniApp</a>
-    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+    <a class="navbar-brand" routerLink="/" aria-label="Home">
+      <fa-icon [icon]="['fas', 'check-circle']" class="me-2"></fa-icon>
+      RecensioniApp
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+            aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
       <span class="navbar-toggler-icon"></span>
     </button>
     <div class="collapse navbar-collapse" id="navbarNav">
       <ul class="navbar-nav me-auto mb-2 mb-lg-0">
         <li class="nav-item">
-          <a class="nav-link" routerLink="/products" routerLinkActive="active">Prodotti</a>
+          <a class="nav-link" routerLink="/products" routerLinkActive="active"
+             [routerLinkActiveOptions]="{exact: true}" aria-current="page">
+            <fa-icon [icon]="['fas', 'box']" class="me-1"></fa-icon>
+            Prodotti
+          </a>
         </li>
         <li class="nav-item" *ngIf="authService.isLoggedIn()">
-          <a class="nav-link" routerLink="/profile" routerLinkActive="active">Profilo</a>
+          <a class="nav-link" routerLink="/profile" routerLinkActive="active">
+            <fa-icon [icon]="['fas', 'user']" class="me-1"></fa-icon>
+            Profilo
+          </a>
         </li>
-        <li class="nav-item dropdown" *ngIf="authService.isAdmin()">
-          <a class="nav-link dropdown-toggle" href="#" id="adminDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+        <li class="nav-item dropdown" *ngIf="isAdmin()">
+          <a class="nav-link dropdown-toggle" href="#" id="adminDropdown" role="button"
+             data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">
+            <fa-icon [icon]="['fas', 'cog']" class="me-1"></fa-icon>
             Admin
           </a>
           <ul class="dropdown-menu" aria-labelledby="adminDropdown">
-            <li><a class="dropdown-item" routerLink="/admin/products/new">Nuovo Prodotto</a></li>
-            <li><a class="dropdown-item" routerLink="/admin/users">Gestione Utenti</a></li>
-            <li><a class="dropdown-item" routerLink="/admin/reviews">Moderazione Recensioni</a></li>
+            <li>
+              <a class="dropdown-item" routerLink="/admin/products/new">
+                <fa-icon [icon]="['fas', 'plus']" class="me-1"></fa-icon>
+                Nuovo Prodotto
+              </a>
+            </li>
+            <li>
+              <a class="dropdown-item" routerLink="/admin/users">
+                <fa-icon [icon]="['fas', 'users']" class="me-1"></fa-icon>
+                Gestione Utenti
+              </a>
+            </li>
+            <li>
+              <a class="dropdown-item" routerLink="/admin/reviews">
+                <fa-icon [icon]="['fas', 'clipboard-check']" class="me-1"></fa-icon>
+                Moderazione Recensioni
+              </a>
+            </li>
           </ul>
         </li>
       </ul>
       <ul class="navbar-nav">
         <ng-container *ngIf="!authService.isLoggedIn()">
           <li class="nav-item">
-            <a class="nav-link" routerLink="/login" routerLinkActive="active">Login</a>
+            <a class="nav-link" routerLink="/login" routerLinkActive="active">
+              <fa-icon [icon]="['fas', 'sign-in-alt']" class="me-1"></fa-icon>
+              Login
+            </a>
           </li>
           <li class="nav-item">
-            <a class="nav-link" routerLink="/register" routerLinkActive="active">Registrati</a>
+            <a class="nav-link" routerLink="/register" routerLinkActive="active">
+              <fa-icon [icon]="['fas', 'user-plus']" class="me-1"></fa-icon>
+              Registrati
+            </a>
           </li>
         </ng-container>
         <ng-container *ngIf="authService.isLoggedIn()">
           <li class="nav-item">
-            <span class="nav-link text-white">Ciao, {{ currentUser?.username }}</span>
+            <span class="nav-link text-white">
+              <fa-icon [icon]="['fas', 'user']" class="me-1"></fa-icon>
+              Ciao, {{ currentUser?.username }}
+            </span>
           </li>
           <li class="nav-item">
-            <a class="nav-link" (click)="logout()" style="cursor: pointer;">Logout</a>
+            <a class="nav-link" (click)="logout()" style="cursor: pointer;" aria-label="Logout">
+              <fa-icon [icon]="['fas', 'sign-out-alt']" class="me-1"></fa-icon>
+              Logout
+            </a>
           </li>
         </ng-container>
       </ul>

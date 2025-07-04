@@ -1,36 +1,71 @@
-<div class="container mt-4">
-  <h2>Elenco Prodotti</h2>
+<div class="container my-4">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>
+      <fa-icon [icon]="['fas', 'box']" class="me-2"></fa-icon>
+      Elenco Prodotti
+    </h2>
 
-  <div *ngIf="authService.isAdmin()" class="mb-3 text-end">
-    <button class="btn btn-success" routerLink="/admin/products/new">Aggiungi Nuovo Prodotto</button>
+    <div *ngIf="authService.hasRole('ADMIN')">
+      <button class="btn btn-success" routerLink="/admin/products/new">
+        <fa-icon [icon]="['fas', 'plus']" class="me-1"></fa-icon>
+        Nuovo Prodotto
+      </button>
+    </div>
   </div>
 
-  <div *ngIf="errorMessage" class="alert alert-danger">
-    {{ errorMessage }}
+  <div *ngIf="isLoading" class="text-center py-5">
+    <div class="spinner-border text-primary" role="status">
+      <span class="visually-hidden">Caricamento...</span>
+    </div>
+    <p class="mt-2">Caricamento prodotti...</p>
   </div>
 
-  <div *ngIf="products.length === 0 && !errorMessage" class="alert alert-info">
-    Nessun prodotto trovato.
+  <div *ngIf="!isLoading && products.length === 0" class="alert alert-info">
+    <fa-icon [icon]="['fas', 'info-circle']" class="me-2"></fa-icon>
+    Nessun prodotto trovato
   </div>
 
   <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
-    <div class="col" *ngFor="let product of products">
+    <div class="col" *ngFor="let product of products; trackBy: trackByProductId">
       <div class="card h-100 shadow-sm">
+        <div *ngIf="product.immagineUrl" class="card-img-top-container">
+          <img [src]="product.immagineUrl" class="card-img-top" [alt]="product.nome">
+        </div>
         <div class="card-body d-flex flex-column">
-          <h5 class="card-title">{{ product.nome }}</h5>
-          <p class="card-text text-muted">{{ product.descrizione | slice:0:100 }}...</p>
-          <p class="card-text"><strong>Prezzo:</strong> {{ product.prezzo | currency:'EUR':'symbol':'1.2-2' }}</p>
-          <p class="card-text">
-            <strong>Disponibile:</strong>
-            <span [class.text-success]="product.disponibile" [class.text-danger]="!product.disponibile">
-              {{ product.disponibile ? 'Sì' : 'No' }}
-            </span>
-          </p>
-          <div class="mt-auto d-flex justify-content-between align-items-center">
-            <a [routerLink]="['/products', product.id]" class="btn btn-outline-primary btn-sm">Dettagli</a>
-            <div *ngIf="authService.isAdmin()">
-              <button class="btn btn-outline-secondary btn-sm me-2" (click)="editProduct(product.id)">Modifica</button>
-              <button class="btn btn-outline-danger btn-sm" (click)="deleteProduct(product.id)">Elimina</button>
+          <div class="d-flex justify-content-between align-items-start">
+            <h5 class="card-title mb-2">{{ product.nome }}</h5>
+            <span class="badge bg-secondary">{{ product.categoria }}</span>
+          </div>
+          <p class="card-text text-muted small">{{ product.descrizione | slice:0:100 }}{{ product.descrizione.length > 100 ? '...' : '' }}</p>
+
+          <div class="mt-auto">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <span class="h5 text-primary mb-0">{{ product.prezzo | currency:'EUR':'symbol':'1.2-2' }}</span>
+              <span class="badge" [ngClass]="{
+                'bg-success': product.disponibile,
+                'bg-danger': !product.disponibile
+              }">
+                {{ product.disponibile ? 'Disponibile' : 'Esaurito' }}
+              </span>
+            </div>
+
+            <div class="d-flex justify-content-between">
+              <a [routerLink]="['/products', product.id]" class="btn btn-outline-primary btn-sm">
+                <fa-icon [icon]="['fas', 'eye']" class="me-1"></fa-icon>
+                Dettagli
+              </a>
+
+              <div *ngIf="authService.hasRole('ADMIN')" class="btn-group btn-group-sm">
+                <button class="btn btn-outline-secondary" (click)="editProduct(product.id)">
+                  <fa-icon [icon]="['fas', 'edit']"></fa-icon>
+                </button>
+                <button class="btn btn-outline-danger"
+                        (click)="deleteProduct(product.id)"
+                        [disabled]="isDeleting[product.id!]">
+                  <fa-icon *ngIf="!isDeleting[product.id!]" [icon]="['fas', 'trash']"></fa-icon>
+                  <span *ngIf="isDeleting[product.id!]" class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+                </button>
+              </div>
             </div>
           </div>
         </div>

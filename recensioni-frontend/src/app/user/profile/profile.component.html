@@ -1,62 +1,134 @@
-<div class="container mt-4">
-  <h2>Il Mio Profilo</h2>
-  <hr>
+<div class="container my-4">
+  <div class="row justify-content-center">
+    <div class="col-lg-8">
+      <div class="card shadow">
+        <div class="card-header bg-primary text-white">
+          <h2 class="h5 mb-0">
+            <fa-icon [icon]="['fas', 'user']" class="me-2"></fa-icon>
+            Il Mio Profilo
+          </h2>
+        </div>
 
-  <div *ngIf="message" [class.alert-success]="!isError" [class.alert-danger]="isError" class="alert">
-    {{ message }}
-  </div>
+        <div class="card-body">
+          <div *ngIf="isLoading" class="text-center py-4">
+            <div class="spinner-border text-primary" role="status">
+              <span class="visually-hidden">Caricamento...</span>
+            </div>
+            <p class="mt-2">Caricamento del profilo...</p>
+          </div>
 
-  <div *ngIf="currentUser" class="card p-4">
-    <div *ngIf="!editMode; else editForm">
-      <p><strong>Username:</strong> {{ currentUser.username }}</p>
-      <p><strong>Email:</strong> {{ currentUser.email }}</p>
-      <p *ngIf="currentUser.nome"><strong>Nome:</strong> {{ currentUser.nome }}</p>
-      <p *ngIf="currentUser.cognome"><strong>Cognome:</strong> {{ currentUser.cognome }}</p>
-      <p><strong>Ruolo:</strong> {{ currentUser.ruolo }}</p>
-      <p><strong>Registrato il:</strong> {{ currentUser.dataRegistrazione | date:'short' }}</p>
-      <button class="btn btn-primary" (click)="toggleEditMode()">Modifica Profilo</button>
+          <div *ngIf="!isLoading && currentUser">
+            <div *ngIf="!editMode" class="profile-view">
+              <div class="row mb-3">
+                <div class="col-md-6">
+                  <p><strong>Username:</strong> {{ currentUser.username }}</p>
+                </div>
+                <div class="col-md-6">
+                  <p><strong>Email:</strong> {{ currentUser.email }}</p>
+                </div>
+              </div>
+
+              <div class="row mb-3">
+                <div class="col-md-6">
+                  <p><strong>Nome:</strong> {{ currentUser.nome || 'Non specificato' }}</p>
+                </div>
+                <div class="col-md-6">
+                  <p><strong>Cognome:</strong> {{ currentUser.cognome || 'Non specificato' }}</p>
+                </div>
+              </div>
+
+              <div class="row">
+                <div class="col-md-6">
+                  <p><strong>Ruolo:</strong>
+                    <span class="badge bg-secondary">{{ currentUser.ruolo }}</span>
+                  </p>
+                </div>
+                <div class="col-md-6">
+                  <p><strong>Registrato il:</strong> {{ currentUser.dataRegistrazione | date:'mediumDate' }}</p>
+                </div>
+              </div>
+
+              <div class="mt-4">
+                <button class="btn btn-primary" (click)="toggleEditMode()">
+                  <fa-icon [icon]="['fas', 'edit']" class="me-1"></fa-icon>
+                  Modifica Profilo
+                </button>
+              </div>
+            </div>
+
+            <div *ngIf="editMode" class="edit-form mt-3">
+              <form [formGroup]="profileForm" (ngSubmit)="onSubmit()">
+                <div class="row">
+                  <div class="col-md-6 mb-3">
+                    <label for="username" class="form-label">Username *</label>
+                    <input type="text" id="username" formControlName="username" class="form-control"
+                           [class.is-invalid]="username?.invalid && (username?.dirty || username?.touched)">
+                    <div *ngIf="username?.invalid && (username?.dirty || username?.touched)" class="invalid-feedback">
+                      <div *ngIf="username?.errors?.['required']">Campo obbligatorio</div>
+                      <div *ngIf="username?.errors?.['minlength'] || username?.errors?.['maxlength']">
+                        Lo username deve essere tra 3 e 50 caratteri
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="col-md-6 mb-3">
+                    <label for="email" class="form-label">Email *</label>
+                    <input type="email" id="email" formControlName="email" class="form-control"
+                           [class.is-invalid]="email?.invalid && (email?.dirty || email?.touched)">
+                    <div *ngIf="email?.invalid && (email?.dirty || email?.touched)" class="invalid-feedback">
+                      <div *ngIf="email?.errors?.['required']">Campo obbligatorio</div>
+                      <div *ngIf="email?.errors?.['email']">Inserisci un'email valida</div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="row">
+                  <div class="col-md-6 mb-3">
+                    <label for="nome" class="form-label">Nome</label>
+                    <input type="text" id="nome" formControlName="nome" class="form-control"
+                           [class.is-invalid]="nome?.invalid && (nome?.dirty || nome?.touched)">
+                    <div *ngIf="nome?.invalid && (nome?.dirty || nome?.touched)" class="invalid-feedback">
+                      Massimo 50 caratteri
+                    </div>
+                  </div>
+
+                  <div class="col-md-6 mb-3">
+                    <label for="cognome" class="form-label">Cognome</label>
+                    <input type="text" id="cognome" formControlName="cognome" class="form-control"
+                           [class.is-invalid]="cognome?.invalid && (cognome?.dirty || cognome?.touched)">
+                    <div *ngIf="cognome?.invalid && (cognome?.dirty || cognome?.touched)" class="invalid-feedback">
+                      Massimo 50 caratteri
+                    </div>
+                  </div>
+                </div>
+
+                <div class="mb-4">
+                  <label for="newPassword" class="form-label">Nuova Password</label>
+                  <input type="password" id="newPassword" formControlName="newPassword" class="form-control"
+                         [class.is-invalid]="newPassword?.invalid && (newPassword?.dirty || newPassword?.touched)"
+                         placeholder="Lascia vuoto per non modificare">
+                  <div *ngIf="newPassword?.invalid && (newPassword?.dirty || newPassword?.touched)" class="invalid-feedback">
+                    Minimo 6 caratteri
+                  </div>
+                  <div class="form-text">Inserisci solo se vuoi cambiare la password</div>
+                </div>
+
+                <div class="d-flex justify-content-end gap-2">
+                  <button type="button" class="btn btn-outline-secondary" (click)="toggleEditMode()">
+                    <fa-icon [icon]="['fas', 'times']" class="me-1"></fa-icon>
+                    Annulla
+                  </button>
+                  <button type="submit" class="btn btn-primary" [disabled]="profileForm.invalid || isLoading">
+                    <fa-icon [icon]="['fas', 'save']" class="me-1"></fa-icon>
+                    <span *ngIf="!isLoading">Salva Modifiche</span>
+                    <span *ngIf="isLoading">Salvataggio...</span>
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
-
-    <ng-template #editForm>
-      <form [formGroup]="profileForm" (ngSubmit)="onSubmit()">
-        <div class="mb-3">
-          <label for="username" class="form-label">Username</label>
-          <input type="text" id="username" formControlName="username" class="form-control"
-                 [class.is-invalid]="profileForm.get('username')?.invalid && profileForm.get('username')?.touched">
-          <div *ngIf="profileForm.get('username')?.invalid && profileForm.get('username')?.touched" class="invalid-feedback">
-            <div *ngIf="profileForm.get('username')?.errors?.['required']">Lo username è obbligatorio.</div>
-            <div *ngIf="profileForm.get('username')?.errors?.['minlength'] || profileForm.get('username')?.errors?.['maxlength']">Lo username deve avere tra 3 e 50 caratteri.</div>
-          </div>
-        </div>
-
-        <div class="mb-3">
-          <label for="email" class="form-label">Email</label>
-          <input type="email" id="email" formControlName="email" class="form-control"
-                 [class.is-invalid]="profileForm.get('email')?.invalid && profileForm.get('email')?.touched">
-          <div *ngIf="profileForm.get('email')?.invalid && profileForm.get('email')?.touched" class="invalid-feedback">
-            <div *ngIf="profileForm.get('email')?.errors?.['required']">L'email è obbligatoria.</div>
-            <div *ngIf="profileForm.get('email')?.errors?.['email']">Formato email non valido.</div>
-          </div>
-        </div>
-
-        <div class="mb-3">
-          <label for="nome" class="form-label">Nome</label>
-          <input type="text" id="nome" formControlName="nome" class="form-control">
-        </div>
-
-        <div class="mb-3">
-          <label for="cognome" class="form-label">Cognome</label>
-          <input type="text" id="cognome" formControlName="cognome" class="form-control">
-        </div>
-
-        <div class="mb-3">
-          <label for="newPassword" class="form-label">Nuova Password (lascia vuoto per non modificare)</label>
-          <input type="password" id="newPassword" formControlName="newPassword" class="form-control">
-        </div>
-
-        <button type="submit" class="btn btn-success me-2" [disabled]="profileForm.invalid">Salva Modifiche</button>
-        <button type="button" class="btn btn-secondary" (click)="toggleEditMode()">Annulla</button>
-      </form>
-    </ng-template>
   </div>
 </div>

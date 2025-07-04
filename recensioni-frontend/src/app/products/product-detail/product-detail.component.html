@@ -1,32 +1,102 @@
 <div *ngIf="product" class="container product-detail">
-  <h2>{{ product.nome }}</h2>
-  <p><strong>Descrizione:</strong> {{ product.descrizione }}</p>
-  <p><strong>Prezzo:</strong> {{ product.prezzo | currency:'EUR':'symbol':'1.2-2' }}</p>
-  <p><strong>Disponibilità:</strong> {{ product.disponibile ? 'Disponibile' : 'Non disponibile' }}</p>
-
-  <div class="product-actions mt-3">
-    <ng-container *ngIf="authService.isAdmin()">
-      <button class="btn btn-warning me-2" [routerLink]="['/admin/products/edit', product.id]">Modifica Prodotto</button>
-      <button class="btn btn-danger" (click)="deleteProduct(product.id!)">Elimina Prodotto</button>
-    </ng-container>
+  <div *ngIf="isLoading" class="text-center py-4">
+    <div class="spinner-border text-primary" role="status">
+      <span class="visually-hidden">Caricamento...</span>
+    </div>
+    <p class="mt-2">Caricamento dettagli prodotto...</p>
   </div>
 
-  <hr>
+  <div *ngIf="!isLoading">
+    <div class="row">
+      <div class="col-md-4 mb-4">
+        <div class="card shadow-sm">
+          <img *ngIf="product.immagineUrl" [src]="product.immagineUrl" class="card-img-top" [alt]="product.nome">
+          <div class="card-body">
+            <h2 class="h4">{{ product.nome }}</h2>
+            <p class="text-muted">{{ product.categoria }}</p>
+            <p class="h5 text-primary">{{ product.prezzo | currency:'EUR':'symbol':'1.2-2' }}</p>
+            <span class="badge" [ngClass]="{
+              'bg-success': product.disponibile,
+              'bg-danger': !product.disponibile
+            }">
+              {{ product.disponibile ? 'Disponibile' : 'Non disponibile' }}
+            </span>
+          </div>
+        </div>
+      </div>
 
-  <h3>Recensioni</h3>
-  <div *ngIf="authService.isLoggedIn()">
-    <app-review-form [idProdotto]="productId" (reviewSubmitted)="onReviewAdded($event)"></app-review-form>
-  </div>
-  <div *ngIf="reviews.length > 0; else noReviews">
-    <div *ngFor="let review of reviews" class="card mb-3">
-      <app-review-card [review]="review" (reviewDeleted)="loadProductReviews(productId!)"></app-review-card>
+      <div class="col-md-8">
+        <div class="card shadow-sm">
+          <div class="card-body">
+            <h3 class="h5">Descrizione</h3>
+            <p>{{ product.descrizione }}</p>
+
+            <div *ngIf="product.produttore" class="mt-3">
+              <h4 class="h6">Produttore</h4>
+              <p>{{ product.produttore }}</p>
+            </div>
+
+            <div class="product-actions mt-4">
+              <ng-container *ngIf="authService.hasRole('ADMIN')">
+                <button class="btn btn-warning me-2"
+                        [routerLink]="['/admin/products/edit', product.id]">
+                  <fa-icon [icon]="['fas', 'edit']" class="me-1"></fa-icon>
+                  Modifica
+                </button>
+                <button class="btn btn-danger"
+                        (click)="deleteProduct(product.id!)"
+                        [disabled]="isDeleting">
+                  <fa-icon *ngIf="!isDeleting" [icon]="['fas', 'trash']" class="me-1"></fa-icon>
+                  <span *ngIf="isDeleting">
+                    <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+                    Eliminazione...
+                  </span>
+                </button>
+              </ng-container>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-5">
+      <h3 class="mb-4">
+        <fa-icon [icon]="['fas', 'star']" class="me-2"></fa-icon>
+        Recensioni
+        <span *ngIf="product.punteggioMedio !== undefined" class="badge bg-primary ms-2">
+          {{ product.punteggioMedio | number:'1.1-1' }}/5 ({{ product.numeroRecensioni }})
+        </span>
+      </h3>
+
+      <div *ngIf="authService.isLoggedIn()" class="mb-4">
+        <app-review-form
+          [idProdotto]="productId!"
+          (reviewSubmitted)="onReviewAdded($event)">
+        </app-review-form>
+      </div>
+
+      <div *ngIf="reviews.length > 0; else noReviews">
+        <div *ngFor="let review of reviews" class="mb-4">
+          <app-review-card
+            [review]="review"
+            (reviewDeleted)="loadProductReviews(productId!)">
+          </app-review-card>
+        </div>
+      </div>
+      <ng-template #noReviews>
+        <div class="alert alert-info">
+          <fa-icon [icon]="['fas', 'info-circle']" class="me-2"></fa-icon>
+          Non ci sono ancora recensioni per questo prodotto. Sii il primo a scriverne una!
+        </div>
+      </ng-template>
     </div>
   </div>
-  <ng-template #noReviews>
-    <p>Non ci sono ancora recensioni per questo prodotto. Sii il primo a scriverne una!</p>
-  </ng-template>
 </div>
 
-<div *ngIf="!product">
-  <p>Prodotto non trovato.</p>
+<div *ngIf="!product && !isLoading" class="container text-center py-5">
+  <div class="alert alert-danger">
+    <fa-icon [icon]="['fas', 'exclamation-triangle']" class="me-2"></fa-icon>
+    Prodotto non trovato
+  </div>
+  <button class="btn btn-primary" routerLink="/products">Torna all'elenco prodotti</button>
 </div>

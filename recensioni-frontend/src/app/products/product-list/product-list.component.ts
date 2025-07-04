@@ -3,6 +3,7 @@ import { ProductService } from '../../_services/product.service';
 import { ProdottoDTO } from '../../_models/product';
 import { AuthService } from '../../_services/auth.service';
 import { Router } from '@angular/router';
+import { ToastrService } from 'ngx-toastr';
 
 @Component({
   selector: 'app-product-list',
@@ -11,27 +12,31 @@ import { Router } from '@angular/router';
 })
 export class ProductListComponent implements OnInit {
   products: ProdottoDTO[] = [];
-  errorMessage: string = '';
+  isLoading: boolean = false;
+  isDeleting: { [key: number]: boolean } = {};
 
   constructor(
     private productService: ProductService,
     public authService: AuthService,
-    private router: Router
-  ) { }
+    private router: Router,
+    private toastr: ToastrService
+  ) {}
 
   ngOnInit(): void {
     this.loadProducts();
   }
 
   loadProducts(): void {
+    this.isLoading = true;
     this.productService.getAllProducts().subscribe({
       next: (data) => {
         this.products = data;
-        this.errorMessage = '';
+        this.isLoading = false;
       },
       error: (err) => {
         console.error('Failed to load products', err);
-        this.errorMessage = 'Impossibile caricare i prodotti. Riprova più tardi.';
+        this.toastr.error('Impossibile caricare i prodotti');
+        this.isLoading = false;
       }
     });
   }
@@ -44,19 +49,22 @@ export class ProductListComponent implements OnInit {
 
   deleteProduct(id: number | undefined): void {
     if (id && confirm('Sei sicuro di voler eliminare questo prodotto?')) {
+      this.isDeleting[id] = true;
       this.productService.deleteProduct(id).subscribe({
         next: () => {
-          console.log('Product deleted successfully');
+          this.toastr.success('Prodotto eliminato con successo');
           this.loadProducts();
         },
         error: (err) => {
           console.error('Failed to delete product', err);
-          this.errorMessage = 'Impossibile eliminare il prodotto.';
-          if (err.status === 403) {
-            this.errorMessage += ' Non hai i permessi necessari.';
-          }
+          this.toastr.error(err.error?.message || 'Impossibile eliminare il prodotto');
+          this.isDeleting[id] = false;
         }
       });
     }
+  }
+
+  trackByProductId(index: number, product: ProdottoDTO): number {
+    return product.id!;
   }
 }

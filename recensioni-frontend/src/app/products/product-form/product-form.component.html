@@ -1,48 +1,100 @@
-<div class="container mt-4">
-  <h2>{{ isEditMode ? 'Modifica Prodotto' : 'Crea Nuovo Prodotto' }}</h2>
-  <hr>
+<div class="container my-4">
+  <div class="card shadow">
+    <div class="card-header bg-primary text-white">
+      <h2 class="h5 mb-0">
+        <fa-icon [icon]="['fas', isEditMode ? 'edit' : 'plus']" class="me-2"></fa-icon>
+        {{ isEditMode ? 'Modifica Prodotto' : 'Crea Nuovo Prodotto' }}
+      </h2>
+    </div>
 
-  <div *ngIf="message" [class.alert-success]="!isError" [class.alert-danger]="isError" class="alert">
-    {{ message }}
+    <div class="card-body">
+      <div *ngIf="isLoading" class="text-center py-4">
+        <div class="spinner-border text-primary" role="status">
+          <span class="visually-hidden">Caricamento...</span>
+        </div>
+        <p class="mt-2">{{ isEditMode ? 'Caricamento prodotto...' : 'Creazione prodotto...' }}</p>
+      </div>
+
+      <form *ngIf="!isLoading" [formGroup]="productForm" (ngSubmit)="onSubmit()">
+        <div class="row g-3">
+          <div class="col-md-6">
+            <label for="nome" class="form-label">Nome Prodotto *</label>
+            <input type="text" id="nome" formControlName="nome" class="form-control"
+                   [class.is-invalid]="nome?.invalid && (nome?.dirty || nome?.touched)">
+            <div *ngIf="nome?.invalid && (nome?.dirty || nome?.touched)" class="invalid-feedback">
+              <div *ngIf="nome?.errors?.['required']">Campo obbligatorio</div>
+              <div *ngIf="nome?.errors?.['minlength']">Minimo 3 caratteri</div>
+              <div *ngIf="nome?.errors?.['maxlength']">Massimo 100 caratteri</div>
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <label for="categoria" class="form-label">Categoria *</label>
+            <input type="text" id="categoria" formControlName="categoria" class="form-control"
+                   [class.is-invalid]="categoria?.invalid && (categoria?.dirty || categoria?.touched)">
+            <div *ngIf="categoria?.invalid && (categoria?.dirty || categoria?.touched)" class="invalid-feedback">
+              Campo obbligatorio
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <label for="prezzo" class="form-label">Prezzo (€) *</label>
+            <input type="number" id="prezzo" formControlName="prezzo" class="form-control" step="0.01" min="0.01"
+                   [class.is-invalid]="prezzo?.invalid && (prezzo?.dirty || prezzo?.touched)">
+            <div *ngIf="prezzo?.invalid && (prezzo?.dirty || prezzo?.touched)" class="invalid-feedback">
+              <div *ngIf="prezzo?.errors?.['required']">Campo obbligatorio</div>
+              <div *ngIf="prezzo?.errors?.['min']">Il prezzo deve essere positivo</div>
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <label for="produttore" class="form-label">Produttore</label>
+            <input type="text" id="produttore" formControlName="produttore" class="form-control">
+          </div>
+
+          <div class="col-12">
+            <label for="descrizione" class="form-label">Descrizione *</label>
+            <textarea id="descrizione" formControlName="descrizione" class="form-control" rows="3"
+                      [class.is-invalid]="descrizione?.invalid && (descrizione?.dirty || descrizione?.touched)"></textarea>
+            <div *ngIf="descrizione?.invalid && (descrizione?.dirty || descrizione?.touched)" class="invalid-feedback">
+              <div *ngIf="descrizione?.errors?.['required']">Campo obbligatorio</div>
+              <div *ngIf="descrizione?.errors?.['minlength']">Minimo 10 caratteri</div>
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <label for="immagineUrl" class="form-label">URL Immagine</label>
+            <input type="url" id="immagineUrl" formControlName="immagineUrl" class="form-control"
+                   [class.is-invalid]="immagineUrl?.invalid && (immagineUrl?.dirty || immagineUrl?.touched)">
+            <div *ngIf="immagineUrl?.invalid && (immagineUrl?.dirty || immagineUrl?.touched)" class="invalid-feedback">
+              Inserisci un URL valido per un'immagine (jpg, jpeg, png, webp)
+            </div>
+            <div class="form-text">Esempio: https://example.com/image.jpg</div>
+          </div>
+
+          <div class="col-md-6">
+            <div class="form-check form-switch mt-4 pt-3">
+              <input class="form-check-input" type="checkbox" id="disponibile" formControlName="disponibile">
+              <label class="form-check-label" for="disponibile">Disponibile</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="d-flex justify-content-end gap-2 mt-4">
+          <button type="button" class="btn btn-outline-secondary" routerLink="/products">
+            <fa-icon [icon]="['fas', 'times']" class="me-1"></fa-icon>
+            Annulla
+          </button>
+          <button type="submit" class="btn btn-primary" [disabled]="productForm.invalid || isLoading">
+            <fa-icon [icon]="['fas', 'save']" class="me-1"></fa-icon>
+            <span *ngIf="!isLoading">{{ isEditMode ? 'Salva modifiche' : 'Crea prodotto' }}</span>
+            <span *ngIf="isLoading">
+              <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+              Salvataggio...
+            </span>
+          </button>
+        </div>
+      </form>
+    </div>
   </div>
-
-  <form [formGroup]="productForm" (ngSubmit)="onSubmit()">
-    <div class="mb-3">
-      <label for="nome" class="form-label">Nome Prodotto</label>
-      <input type="text" id="nome" formControlName="nome" class="form-control"
-             [class.is-invalid]="productForm.get('nome')?.invalid && productForm.get('nome')?.touched">
-      <div *ngIf="productForm.get('nome')?.invalid && productForm.get('nome')?.touched" class="invalid-feedback">
-        Il nome è obbligatorio e deve avere almeno 3 caratteri.
-      </div>
-    </div>
-
-    <div class="mb-3">
-      <label for="descrizione" class="form-label">Descrizione</label>
-      <textarea id="descrizione" formControlName="descrizione" class="form-control" rows="3"></textarea>
-    </div>
-
-    <div class="mb-3">
-      <label for="categoria" class="form-label">Categoria</label>
-      <input type="text" id="categoria" formControlName="categoria" class="form-control"
-             [class.is-invalid]="productForm.get('categoria')?.invalid && productForm.get('categoria')?.touched">
-      <div *ngIf="productForm.get('categoria')?.invalid && productForm.get('categoria')?.touched" class="invalid-feedback">
-        La categoria è obbligatoria.
-      </div>
-    </div>
-
-    <div class="mb-3">
-      <label for="produttore" class="form-label">Produttore</label>
-      <input type="text" id="produttore" formControlName="produttore" class="form-control">
-    </div>
-
-    <div class="mb-3">
-      <label for="immagineUrl" class="form-label">URL Immagine</label>
-      <input type="url" id="immagineUrl" formControlName="immagineUrl" class="form-control">
-    </div>
-
-    <button type="submit" class="btn btn-primary" [disabled]="productForm.invalid">
-      {{ isEditMode ? 'Aggiorna Prodotto' : 'Crea Prodotto' }}
-    </button>
-    <button type="button" class="btn btn-secondary ms-2" (click)="router.navigateByUrl('/products')">Annulla</button>
-  </form>
 </div>

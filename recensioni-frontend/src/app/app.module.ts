@@ -19,8 +19,25 @@ import { ReviewCardComponent } from './reviews/review-card/review-card.component
 import { CommentListComponent } from './comments/comment-list/comment-list.component';
 import { AuthInterceptor } from './_helpers/auth.interceptor';
 import { ReviewModerationComponent } from './admin/review-moderation/review-moderation.component';
+import {ToastrModule} from "ngx-toastr";
+import {BrowserAnimationsModule} from "@angular/platform-browser/animations";
+import {FaIconComponent, FaIconLibrary} from "@fortawesome/angular-fontawesome";
+import {
+  faCheckCircle, faClipboardCheck, faEdit,
+  faPlus,
+  faSignInAlt,
+  faSignOutAlt, faTrash,
+  faUser,
+  faUserPlus,
+  faUsers
+} from "@fortawesome/free-solid-svg-icons";
+import {faSearch} from "@fortawesome/free-solid-svg-icons/faSearch";
+import {faBox} from "@fortawesome/free-solid-svg-icons/faBox";
+import {faCog} from "@fortawesome/free-solid-svg-icons/faCog";
 
 export function tokenGetter() {return localStorage.getItem('jwt_token');}
+
+let FontAwesomeModule;
 
 @NgModule({
   declarations: [
@@ -41,22 +58,50 @@ export function tokenGetter() {return localStorage.getItem('jwt_token');}
   ],
   imports: [
     BrowserModule,
+    BrowserAnimationsModule,
     AppRoutingModule,
     HttpClientModule,
     FormsModule,
+    ToastrModule.forRoot({
+      timeOut: 3000,
+      positionClass: 'toast-top-right',
+      preventDuplicates: true,
+    }),
+    FontAwesomeModule,
     ReactiveFormsModule,
     JwtModule.forRoot({
       config:
-      {
-        tokenGetter: tokenGetter,
-        allowedDomains: ['localhost:8080'],
-        disallowedRoutes: ['localhost:8080/recensioni/api/auth/login', 'localhost:8080/recensioni/api/auth/register'],
-      }
-    })
+        {
+          tokenGetter: tokenGetter,
+          allowedDomains: ['localhost:8080'],
+          disallowedRoutes: ['localhost:8080/recensioni/api/auth/login', 'localhost:8080/recensioni/api/auth/register'],
+        }
+    }),
+    FaIconComponent
   ],
   providers: [
     { provide: HTTP_INTERCEPTORS, useClass:AuthInterceptor, multi: true }
   ],
   bootstrap: [AppComponent]
 })
-export class AppModule { }
+export class AppModule
+{
+  constructor(library: FaIconLibrary)
+  {
+    library.addIcons(
+      faUser,
+      faSignInAlt,
+      faUserPlus,
+      faSignOutAlt,
+      faPlus,
+      faUsers,
+      faCheckCircle,
+      faBox,
+      faCog,
+      faClipboardCheck,
+      faEdit,
+      faTrash,
+      faSearch
+    );
+  }
+}

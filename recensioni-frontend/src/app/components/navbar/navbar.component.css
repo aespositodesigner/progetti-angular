@@ -1,26 +1,46 @@
 .navbar {
-  background-color: #343a40 !important; /* Colore scuro */
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  padding: 0.75rem 1rem;
 }
+
 .navbar-brand {
-  font-weight: bold;
+  font-weight: 600;
+  font-size: 1.25rem;
 }
+
 .nav-link {
-  color: rgba(255, 255, 255, 0.75);
+  padding: 0.5rem 1rem;
+  font-weight: 500;
+  transition: all 0.2s ease;
 }
+
 .nav-link:hover {
-  color: rgba(255, 255, 255, 1);
+  opacity: 0.8;
 }
-.nav-link.active {
-  color: white;
-  font-weight: bold;
-}
+
 .dropdown-menu {
-  background-color: #343a40;
+  border: none;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
 }
+
 .dropdown-item {
-  color: rgba(255, 255, 255, 0.75);
+  padding: 0.5rem 1.5rem;
 }
-.dropdown-item:hover {
-  background-color: #495057;
-  color: white;
+
+.navbar-toggler {
+  border: none;
+}
+
+.navbar-toggler:focus {
+  box-shadow: none;
+}
+
+@media (max-width: 991.98px) {
+  .navbar-collapse {
+    padding: 1rem 0;
+  }
+
+  .nav-item {
+    margin-bottom: 0.5rem;
+  }
 }

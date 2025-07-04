@@ -5,6 +5,7 @@ import { CommentoDTO } from '../../_models/comment';
 import { AuthService } from '../../_services/auth.service';
 import { ReviewService } from '../../_services/review.service';
 import { UtenteResponseDTO } from '../../_models/user';
+import { ToastrService } from 'ngx-toastr';
 
 @Component({
   selector: 'app-review-card',
@@ -21,37 +22,44 @@ export class ReviewCardComponent implements OnInit {
   showComments: boolean = false;
   showCommentForm: boolean = false;
   showEditForm: boolean = false;
-  message: string = '';
-  isError: boolean = false;
 
   isLoggedIn: boolean = false;
   canEditOrDelete: boolean = false;
   canApprove: boolean = false;
-
   isUseful: boolean | null = null;
   hasVoted: boolean = false;
 
   constructor(
     private commentService: CommentService,
     public authService: AuthService,
-    private reviewService: ReviewService
+    private reviewService: ReviewService,
+    private toastr: ToastrService
   ) { }
 
   ngOnInit(): void {
-    this.authService.currentUser.subscribe((user: UtenteResponseDTO | null) => {
-      this.isLoggedIn = user !== null;
-      if (user && this.review) {
-        this.canEditOrDelete = (user.id === this.review.idAutore) || this.authService.isAdmin();
-        this.canApprove = this.authService.isAdmin();
-
-        this.checkUserVote();
-      } else {
-        this.canEditOrDelete = false;
-        this.canApprove = false;
-        this.isUseful = null;
-        this.hasVoted = false;
+    this.authService.currentUser$.subscribe({
+      next: (user) => {
+        this.isLoggedIn = user !== null;
+        if (user && this.review) {
+          this.canEditOrDelete = (user.id === this.review.idAutore) || this.authService.hasRole('ADMIN');
+          this.canApprove = this.authService.hasRole('ADMIN');
+          this.checkUserVote();
+        } else {
+          this.resetPermissions();
+        }
+      },
+      error: (err) => {
+        console.error('Error fetching user data:', err);
+        this.resetPermissions();
       }
     });
+  }
+
+  private resetPermissions(): void {
+    this.canEditOrDelete = false;
+    this.canApprove = false;
+    this.isUseful = null;
+    this.hasVoted = false;
   }
 
   toggleComments(): void {
@@ -61,19 +69,12 @@ export class ReviewCardComponent implements OnInit {
     }
   }
 
-  toggleCommentForm(): void {
-    this.showCommentForm = !this.showCommentForm;
-  }
-
   loadComments(reviewId: number): void {
     this.commentService.getCommentsByReview(reviewId).subscribe({
-      next: (data) => {
-        this.comments = data;
-      },
+      next: (data) => this.comments = data,
       error: (err) => {
-        console.error('Errore nel caricamento dei commenti:', err);
-        this.message = 'Errore nel caricamento dei commenti.';
-        this.isError = true;
+        console.error('Error loading comments:', err);
+        this.toastr.error('Errore nel caricamento dei commenti');
       }
     });
   }
@@ -81,15 +82,13 @@ export class ReviewCardComponent implements OnInit {
   onCommentAdded(newComment: CommentoDTO): void {
     this.comments.push(newComment);
     this.showCommentForm = false;
-    this.message = 'Commento aggiunto con successo!';
-    this.isError = false;
+    this.toastr.success('Commento aggiunto con successo!');
   }
 
   onCommentDeleted(): void {
     if (this.review.id) {
       this.loadComments(this.review.id);
-      this.message = 'Commento eliminato con successo!';
-      this.isError = false;
+      this.toastr.success('Commento eliminato con successo!');
     }
   }
 
@@ -100,15 +99,13 @@ export class ReviewCardComponent implements OnInit {
   onReviewUpdated(updatedReview: RecensioneDTO): void {
     this.review = { ...this.review, ...updatedReview };
     this.showEditForm = false;
-    this.message = 'Recensione aggiornata con successo!';
-    this.isError = false;
+    this.toastr.success('Recensione aggiornata con successo!');
     this.reviewUpdated.emit(this.review);
   }
 
   onReviewEditCancelled(): void {
     this.showEditForm = false;
-    this.message = 'Modifica recensione annullata.';
-    this.isError = false;
+    this.toastr.info('Modifica recensione annullata');
   }
 
   deleteReview(): void {
@@ -116,14 +113,12 @@ export class ReviewCardComponent implements OnInit {
       if (this.review.id) {
         this.reviewService.deleteReview(this.review.id).subscribe({
           next: () => {
-            this.message = 'Recensione eliminata con successo!';
-            this.isError = false;
-            this.reviewDeleted.emit(this.review.id!);
+            this.toastr.success('Recensione eliminata con successo!');
+            this.reviewDeleted.emit(this.review.id);
           },
           error: (err) => {
-            console.error('Errore nell\'eliminazione della recensione:', err);
-            this.message = err.error?.message || 'Errore durante l\'eliminazione della recensione.';
-            this.isError = true;
+            console.error('Error deleting review:', err);
+            this.toastr.error(err.error?.message || 'Errore durante l\'eliminazione');
           }
         });
       }
@@ -136,14 +131,12 @@ export class ReviewCardComponent implements OnInit {
         this.reviewService.approveReview(this.review.id).subscribe({
           next: (updatedReview) => {
             this.review.approvata = updatedReview.approvata;
-            this.message = 'Recensione approvata con successo!';
-            this.isError = false;
+            this.toastr.success('Recensione approvata con successo!');
             this.reviewApproved.emit(this.review);
           },
           error: (err) => {
-            console.error('Errore nell\'approvazione della recensione:', err);
-            this.message = err.error?.message || 'Errore durante l\'approvazione della recensione.';
-            this.isError = true;
+            console.error('Error approving review:', err);
+            this.toastr.error(err.error?.message || 'Errore durante l\'approvazione');
           }
         });
       }
@@ -151,37 +144,51 @@ export class ReviewCardComponent implements OnInit {
   }
 
   checkUserVote(): void {
-    const currentUser = this.authService.getCurrentUserValue();
-    if (currentUser) {
-      if (currentUser.id === 1 && this.review.id === 1) {
-        this.isUseful = true;
-        this.hasVoted = true;
-      } else if (currentUser.id === 2 && this.review.id === 1) {
-        this.isUseful = false;
-        this.hasVoted = true;
-      } else {
-        this.isUseful = null;
-        this.hasVoted = false;
-      }
-    } else {
-      this.isUseful = null;
-      this.hasVoted = false;
+    const currentUser = this.authService.currentUserValue;
+    if (currentUser && this.review.id) {
+      this.reviewService.getMyVoteForReview(this.review.id).subscribe({
+        next: (vote) => {
+          this.isUseful = vote?.utile ?? null;
+          this.hasVoted = vote !== null;
+        },
+        error: (err) => {
+          console.error('Error checking user vote:', err);
+          this.isUseful = null;
+          this.hasVoted = false;
+        }
+      });
     }
   }
 
   vote(isUseful: boolean): void {
-    console.log(`Utente vota recensione ${this.review.id}: ${isUseful ? 'utile' : 'non utile'}`);
-    this.isUseful = isUseful;
-    this.hasVoted = true;
-    this.message = `Hai votato la recensione come ${isUseful ? 'utile' : 'non utile'}.`;
-    this.isError = false;
+    if (this.review.id) {
+      this.reviewService.voteReview(this.review.id, isUseful).subscribe({
+        next: () => {
+          this.isUseful = isUseful;
+          this.hasVoted = true;
+          this.toastr.success(`Voto registrato come ${isUseful ? 'utile' : 'non utile'}`);
+        },
+        error: (err) => {
+          console.error('Error voting:', err);
+          this.toastr.error(err.error?.message || 'Errore durante il voto');
+        }
+      });
+    }
   }
 
   removeVote(): void {
-    console.log(`Utente rimuove voto dalla recensione ${this.review.id}`);
-    this.isUseful = null;
-    this.hasVoted = false;
-    this.message = 'Voto rimosso con successo.';
-    this.isError = false;
+    if (this.review.id) {
+      this.reviewService.removeVote(this.review.id).subscribe({
+        next: () => {
+          this.isUseful = null;
+          this.hasVoted = false;
+          this.toastr.success('Voto rimosso con successo');
+        },
+        error: (err) => {
+          console.error('Error removing vote:', err);
+          this.toastr.error(err.error?.message || 'Errore durante la rimozione del voto');
+        }
+      });
+    }
   }
 }

@@ -1,30 +1,19 @@
-import { Injectable } from '@angular/core';
-import { CanActivate, ActivatedRouteSnapshot, RouterStateSnapshot, UrlTree, Router } from '@angular/router';
-import { Observable } from 'rxjs';
+import { inject } from '@angular/core';
+import { CanActivateFn, Router } from '@angular/router';
 import { AuthService } from '../_services/auth.service';
+import { ToastrService } from 'ngx-toastr';
 
-@Injectable({
-  providedIn: 'root'
-})
-export class AdminGuard implements CanActivate
-{
+export const adminGuard: CanActivateFn = (route, state) => {
+  const authService = inject(AuthService);
+  const router = inject(Router);
+  const toastr = inject(ToastrService);
 
-  constructor(private authService: AuthService, private router: Router) {}
-
-  canActivate(
-    route: ActivatedRouteSnapshot,
-    state: RouterStateSnapshot): Observable<boolean | UrlTree> | Promise<boolean | UrlTree> | boolean | UrlTree
+  if (authService.hasRole('ADMIN'))
   {
-
-    if (this.authService.isAdmin())
-    {
-      return true;
-    }
-    else
-    {
-      this.router.navigate(['/products']);
-      alert('Accesso negato: non sei un amministratore.');
-      return false;
-    }
+    return true;
   }
-}
+
+  toastr.error('Accesso negato: solo gli amministratori possono accedere a questa pagina');
+  router.navigate(['/']);
+  return false;
+};
