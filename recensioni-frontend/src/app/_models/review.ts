@@ -1,4 +1,5 @@
-export interface RecensioneDTO {
+export interface RecensioneDTO
+{
   id?: number;
   idProdotto?: number;
   titolo: string;
@@ -7,6 +8,6 @@ export interface RecensioneDTO {
   approvata: boolean;
   autoreUsername: string;
   idAutore?: number;
-  dataCreazione: Date;
-  dataUltimaModifica?: Date;
+  dataCreazione: Date | string;
+  dataUltimaModifica?: Date | string;
 }

@@ -2,7 +2,7 @@ export interface VotoRecensioneDTO
 {
   id?: number;
   utile: boolean;
-  dataVoto?: string;
+  dataVoto?: Date | string;
   idUtente?: number;
   idRecensione: number;
 }

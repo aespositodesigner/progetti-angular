@@ -1,4 +1,5 @@
-export interface ProdottoDTO {
+export interface ProdottoDTO
+{
   id?: number;
   nome: string;
   descrizione: string;
