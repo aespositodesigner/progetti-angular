@@ -2,6 +2,8 @@ import { NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
 import { HttpClientModule, HTTP_INTERCEPTORS } from '@angular/common/http';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { CommonModule, DatePipe, DecimalPipe, CurrencyPipe } from '@angular/common';
+import { RouterModule } from '@angular/router';
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
 import { JwtModule } from '@auth0/angular-jwt';
@@ -19,25 +21,29 @@ import { ReviewCardComponent } from './reviews/review-card/review-card.component
 import { CommentListComponent } from './comments/comment-list/comment-list.component';
 import { AuthInterceptor } from './_helpers/auth.interceptor';
 import { ReviewModerationComponent } from './admin/review-moderation/review-moderation.component';
-import {ToastrModule} from "ngx-toastr";
-import {BrowserAnimationsModule} from "@angular/platform-browser/animations";
-import {FaIconComponent, FaIconLibrary} from "@fortawesome/angular-fontawesome";
+import { ToastrModule } from 'ngx-toastr';
+import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
+import { FontAwesomeModule, FaIconLibrary } from '@fortawesome/angular-fontawesome';
 import {
-  faCheckCircle, faClipboardCheck, faEdit,
+  faCheckCircle,
+  faClipboardCheck,
+  faEdit,
   faPlus,
   faSignInAlt,
-  faSignOutAlt, faTrash,
+  faSignOutAlt,
+  faTrash,
   faUser,
   faUserPlus,
-  faUsers
-} from "@fortawesome/free-solid-svg-icons";
-import {faSearch} from "@fortawesome/free-solid-svg-icons/faSearch";
-import {faBox} from "@fortawesome/free-solid-svg-icons/faBox";
-import {faCog} from "@fortawesome/free-solid-svg-icons/faCog";
+  faUsers,
+  faSearch,
+  faBox,
+  faCog,
+  // Aggiungi tutte le altre icone che usi
+} from '@fortawesome/free-solid-svg-icons';
 
-export function tokenGetter() {return localStorage.getItem('jwt_token');}
-
-let FontAwesomeModule;
+export function tokenGetter() {
+  return localStorage.getItem('jwt_token');
+}
 
 @NgModule({
   declarations: [
@@ -59,28 +65,34 @@ let FontAwesomeModule;
   imports: [
     BrowserModule,
     BrowserAnimationsModule,
+    CommonModule,
+    RouterModule,
     AppRoutingModule,
     HttpClientModule,
     FormsModule,
+    ReactiveFormsModule,
+    FontAwesomeModule,
     ToastrModule.forRoot({
       timeOut: 3000,
       positionClass: 'toast-top-right',
       preventDuplicates: true,
     }),
-    FontAwesomeModule,
-    ReactiveFormsModule,
     JwtModule.forRoot({
-      config:
-        {
-          tokenGetter: tokenGetter,
-          allowedDomains: ['localhost:8080'],
-          disallowedRoutes: ['localhost:8080/recensioni/api/auth/login', 'localhost:8080/recensioni/api/auth/register'],
-        }
-    }),
-    FaIconComponent
+      config: {
+        tokenGetter: tokenGetter,
+        allowedDomains: ['localhost:8080'],
+        disallowedRoutes: [
+          'localhost:8080/recensioni/api/auth/login',
+          'localhost:8080/recensioni/api/auth/register'
+        ],
+      }
+    })
   ],
   providers: [
-    { provide: HTTP_INTERCEPTORS, useClass:AuthInterceptor, multi: true }
+    { provide: HTTP_INTERCEPTORS, useClass: AuthInterceptor, multi: true },
+    DatePipe,
+    DecimalPipe,
+    CurrencyPipe
   ],
   bootstrap: [AppComponent]
 })
