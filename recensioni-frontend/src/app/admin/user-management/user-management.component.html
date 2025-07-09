@@ -35,13 +35,13 @@
                       [ngClass]="{
                         'bg-danger': user.ruolo === 'ADMIN',
                         'bg-warning': user.ruolo === 'IMPIEGATO',
-                        'bg-info': user.ruolo === 'CLIENTE'
+                        'bg-secondary': user.ruolo === 'CLIENTE'
                       }">
                   {{ user.ruolo }}
                 </span>
               </div>
               <div class="btn-group btn-group-sm">
-                <button class="btn btn-outline-primary" (click)="selectUser(user)">
+                <button *ngIf="selectedUser?.id !== user.id" class="btn btn-outline-primary" (click)="selectUser(user)">
                   <fa-icon [icon]="['fas', 'edit']"></fa-icon>
                 </button>
                 <button class="btn btn-outline-danger" (click)="deleteUser(user.id)">
@@ -115,7 +115,7 @@
             </div>
 
             <div class="d-flex justify-content-end gap-2 mt-4">
-              <button type="button" class="btn btn-outline-secondary" (click)="createNewUser()">
+              <button type="button" class="btn btn-outline-secondary" (click)="cancelAndGoBack()">
                 <fa-icon [icon]="['fas', 'times']" class="me-1"></fa-icon>
                 Annulla
               </button>

@@ -1,0 +1,51 @@
+<div class="container-fluid login-page d-flex justify-content-center align-items-center min-vh-100">
+  <div class="row w-100 justify-content-center">
+    <div class="col-12 col-sm-10 col-md-8 col-lg-6 col-xl-4">
+      <mat-card class="login-card mat-elevation-z8 rounded-lg shadow-lg">
+        <mat-card-header class="justify-content-center pt-4 pb-3">
+          <mat-card-title class="text-center display-6 fw-bold text-primary">
+            <mat-icon class="align-middle me-2">directions_car</mat-icon>
+            Autonoleggio ELIS
+          </mat-card-title>
+        </mat-card-header>
+        <mat-card-content class="p-4">
+          <h3 class="text-center mb-4 text-secondary">Accedi al tuo account</h3>
+          <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+
+            <mat-form-field appearance="outline" class="w-100 mb-3">
+              <mat-label>Email</mat-label>
+              <input matInput type="email" formControlName="username" placeholder="admin@elis.org o utente@elis.org">
+              <mat-icon matSuffix>email</mat-icon>
+              <mat-error *ngIf="loginForm.get('username')?.hasError('required') && (loginForm.get('username')?.dirty || loginForm.get('username')?.touched)">
+                L'email è obbligatoria.
+              </mat-error>
+              <mat-error *ngIf="loginForm.get('username')?.hasError('email') && (loginForm.get('username')?.dirty || loginForm.get('username')?.touched)">
+                Inserisci un'email valida.
+              </mat-error>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="w-100 mb-4">
+              <mat-label>Password</mat-label>
+              <input matInput type="password" formControlName="password" placeholder="P4ssw0rd!1">
+              <mat-icon matSuffix>lock</mat-icon>
+              <mat-error *ngIf="loginForm.get('password')?.hasError('required') && (loginForm.get('password')?.dirty || loginForm.get('password')?.touched)">
+                La password è obbligatoria.
+              </mat-error>
+            </mat-form-field>
+
+            <div *ngIf="errorMessage" class="alert alert-danger text-center mb-4 fade show" role="alert">
+              {{ errorMessage }}
+            </div>
+
+            <button mat-raised-button color="primary" type="submit" [disabled]="!loginForm.valid" class="w-100 py-3 rounded-pill login-button">
+              Accedi
+            </button>
+          </form>
+        </mat-card-content>
+        <mat-card-footer class="text-center p-3 border-top bg-light rounded-bottom-lg">
+          <p class="mb-0 text-muted">Non hai un account? <a routerLink="/register" class="text-decoration-none text-primary fw-bold">Registrati qui</a></p>
+        </mat-card-footer>
+      </mat-card>
+    </div>
+  </div>
+</div>

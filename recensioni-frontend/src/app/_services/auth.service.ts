@@ -25,32 +25,30 @@ export class AuthService
   {
     const token = localStorage.getItem('jwt_token');
     const user = localStorage.getItem('current_user');
-
-    // ONLY attempt to process the token if it exists and is a non-empty string
-    if (token && user) { // Check for existence of both first
-      try {
-        // Now, safely check if the token is expired.
-        // The error indicates the library gets a non-JWT format,
-        // often if the token is an empty string, null, or otherwise invalid at the point of checking its expiration.
-        // The !this.jwtHelper.isTokenExpired(token) will throw if token is not a string or malformed.
-        if (!this.jwtHelper.isTokenExpired(token)) {
+    if (token && user)
+    {
+      try
+      {
+        if (!this.jwtHelper.isTokenExpired(token))
+        {
           this.currentUserSubject.next(JSON.parse(user));
-        } else {
-          // Token exists but is expired
+        }
+        else
+        {
           this.clearAuthData();
         }
-      } catch (e) {
-        // Catch any error during token processing (e.g., malformed token)
+      }
+      catch (e)
+      {
         console.error("Error processing token during initialization:", e);
         this.clearAuthData();
       }
-    } else {
-      // No token or user data found, so clear any potential stale data
+    }
+    else
+    {
       this.clearAuthData();
     }
   }
-
-  // ... rest of your AuthService remains the same
   login(credentials: LoginRequestDTO): Observable<AuthResponseDTO>
   {
     return this.http.post<AuthResponseDTO>(`${this.apiUrl}/login`, credentials).pipe(
@@ -76,17 +74,16 @@ export class AuthService
   {
     localStorage.setItem('jwt_token', response.token);
 
-    // This part is crucial for decoding and storing user info
-    // Ensure the token received from the backend (response.token) is always a valid JWT string
-    // before attempting to decode it.
-    if (response.token) { // Add this check!
+
+    if (response.token)
+    {
       const decoded = this.jwtHelper.decodeToken(response.token);
       const user: UtenteResponseDTO =
         {
           id: decoded.id,
           username: decoded.sub,
           email: decoded.email,
-          ruolo: decoded.roles?.[0] as Ruolo || 'CLIENTE', // Adjust 'roles' based on actual JWT payload
+          ruolo: decoded.ruolo as Ruolo || 'CLIENTE',
           nome: decoded.nome,
           cognome: decoded.cognome,
           dataRegistrazione: decoded.dataRegistrazione
@@ -96,7 +93,7 @@ export class AuthService
       this.currentUserSubject.next(user);
     } else {
       console.error("Login response did not contain a token!");
-      this.clearAuthData(); // Clear data if no token was received
+      this.clearAuthData();
     }
   }
 

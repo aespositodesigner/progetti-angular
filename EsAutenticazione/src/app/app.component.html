@@ -1,0 +1,67 @@
+<div class="app-container">
+  <mat-toolbar color="primary" class="app-navbar mat-elevation-z4">
+    <button mat-button routerLink="/home" class="navbar-brand-button">
+      <mat-icon class="brand-icon">directions_car</mat-icon>
+      <span class="brand-text">Autonoleggio ELIS</span>
+    </button>
+
+    <span class="spacer"></span>
+
+    <button mat-button routerLink="/home" class="nav-item-button">Home</button>
+    <button mat-button routerLink="/available-cars" class="nav-item-button">Auto Disponibili</button>
+    <button mat-button routerLink="/all-cars" class="nav-item-button">Tutte le Auto</button>
+
+    <ng-container *ngIf="!isLoggedIn">
+      <button mat-button routerLink="/login" class="nav-item-button">Login</button>
+      <button mat-raised-button color="accent" routerLink="/register" class="nav-item-button animated-button">Registrazione</button>
+    </ng-container>
+
+    <ng-container *ngIf="isLoggedIn && isAdmin">
+      <button mat-button [matMenuTriggerFor]="adminMenu" class="nav-item-button">
+        <mat-icon>admin_panel_settings</mat-icon> Admin
+      </button>
+      <mat-menu #adminMenu="matMenu">
+        <button mat-menu-item routerLink="/admin-dashboard">
+          <mat-icon>dashboard</mat-icon> Dashboard Admin
+        </button>
+        <button mat-menu-item routerLink="/admin/car-management">
+          <mat-icon>car_rental</mat-icon> Gestione Auto
+        </button>
+        <button mat-menu-item routerLink="/admin/rentals-management">
+          <mat-icon>receipt</mat-icon> Gestione Noleggi
+        </button>
+      </mat-menu>
+    </ng-container>
+
+    <ng-container *ngIf="isLoggedIn && isUser">
+      <button mat-button [matMenuTriggerFor]="userMenu" class="nav-item-button">
+        <mat-icon>person</mat-icon> Utente
+      </button>
+      <mat-menu #userMenu="matMenu">
+        <button mat-menu-item routerLink="/user-dashboard">
+          <mat-icon>dashboard</mat-icon> Dashboard Utente
+        </button>
+        <button mat-menu-item routerLink="/user/my-rentals">
+          <mat-icon>history</mat-icon> I Miei Noleggi
+        </button>
+        <button mat-menu-item routerLink="/user/rent-car">
+          <mat-icon>add_shopping_cart</mat-icon> Noleggia Auto
+        </button>
+        <button mat-menu-item routerLink="/user/car-availability">
+          <mat-icon>event_available</mat-icon> Disponibilità Auto
+        </button>
+      </mat-menu>
+    </ng-container>
+
+    <ng-container *ngIf="isLoggedIn">
+      <span class="navbar-text me-3 animate-fade-in">
+        Benvenuto, <span class="fw-bold">{{ username }}</span>!
+      </span>
+      <button mat-raised-button color="warn" (click)="onLogout()" class="nav-item-button animated-button">Logout</button>
+    </ng-container>
+  </mat-toolbar>
+
+  <div class="content-area">
+    <router-outlet></router-outlet>
+  </div>
+</div>

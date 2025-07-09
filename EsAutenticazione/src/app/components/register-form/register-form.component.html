@@ -1,0 +1,87 @@
+<div class="container-fluid register-page d-flex justify-content-center align-items-center min-vh-100">
+  <div class="row w-100 justify-content-center">
+    <div class="col-12 col-sm-10 col-md-8 col-lg-6 col-xl-4">
+      <mat-card class="register-card mat-elevation-z8 rounded-lg shadow-lg">
+        <mat-card-header class="justify-content-center pt-4 pb-3">
+          <mat-card-title class="text-center display-6 fw-bold text-primary">
+            <mat-icon class="align-middle me-2">person_add</mat-icon>
+            Registrati
+          </mat-card-title>
+        </mat-card-header>
+        <mat-card-content class="p-4">
+          <h3 class="text-center mb-4 text-secondary">Crea il tuo nuovo account</h3>
+          <form [formGroup]="registrationForm" (ngSubmit)="onRegister()">
+
+            <mat-form-field appearance="outline" class="w-100 mb-3">
+              <mat-label>Nome</mat-label>
+              <input matInput type="text" formControlName="nome" placeholder="Il tuo nome">
+              <mat-icon matSuffix>person_outline</mat-icon>
+              <mat-error *ngIf="registrationForm.get('nome')?.hasError('required') && (registrationForm.get('nome')?.dirty || registrationForm.get('nome')?.touched)">
+                Il nome è obbligatorio.
+              </mat-error>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="w-100 mb-3">
+              <mat-label>Cognome</mat-label>
+              <input matInput type="text" formControlName="cognome" placeholder="Il tuo cognome">
+              <mat-icon matSuffix>person_outline</mat-icon>
+              <mat-error *ngIf="registrationForm.get('cognome')?.hasError('required') && (registrationForm.get('cognome')?.dirty || registrationForm.get('cognome')?.touched)">
+                Il cognome è obbligatorio.
+              </mat-error>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="w-100 mb-3">
+              <mat-label>Email</mat-label>
+              <input matInput type="email" formControlName="email" placeholder="tua@email.com"> <!-- CAMBIATO DA 'username' A 'email' -->
+              <mat-icon matSuffix>email</mat-icon>
+              <mat-error *ngIf="registrationForm.get('email')?.hasError('required') && (registrationForm.get('email')?.dirty || registrationForm.get('email')?.touched)">
+                L'email è obbligatoria.
+              </mat-error>
+              <mat-error *ngIf="registrationForm.get('email')?.hasError('email') && (registrationForm.get('email')?.dirty || registrationForm.get('email')?.touched)">
+                Inserisci un'email valida.
+              </mat-error>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="w-100 mb-3">
+              <mat-label>Password</mat-label>
+              <input matInput type="password" formControlName="password" placeholder="Min. 6 caratteri">
+              <mat-icon matSuffix>lock_outline</mat-icon>
+              <mat-error *ngIf="registrationForm.get('password')?.hasError('required') && (registrationForm.get('password')?.dirty || registrationForm.get('password')?.touched)">
+                La password è obbligatoria.
+              </mat-error>
+              <mat-error *ngIf="registrationForm.get('password')?.hasError('minlength') && (registrationForm.get('password')?.dirty || registrationForm.get('password')?.touched)">
+                La password deve contenere almeno 6 caratteri.
+              </mat-error>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="w-100 mb-4">
+              <mat-label>Conferma Password</mat-label>
+              <input matInput type="password" formControlName="passwordConfirm" placeholder="Conferma la password">
+              <mat-icon matSuffix>lock</mat-icon>
+              <mat-error *ngIf="registrationForm.get('passwordConfirm')?.hasError('required') && (registrationForm.get('passwordConfirm')?.dirty || registrationForm.get('passwordConfirm')?.touched)">
+                La conferma password è obbligatoria.
+              </mat-error>
+              <mat-error *ngIf="registrationForm.get('passwordConfirm')?.hasError('passwordMismatch') && (registrationForm.get('passwordConfirm')?.dirty || registrationForm.get('passwordConfirm')?.touched)">
+                Le password non corrispondono.
+              </mat-error>
+            </mat-form-field>
+
+            <div *ngIf="errorMessage" class="alert alert-danger text-center mb-4 fade show" role="alert">
+              {{ errorMessage }}
+            </div>
+            <div *ngIf="successMessage" class="alert alert-success text-center mb-4 fade show" role="alert">
+              {{ successMessage }}
+            </div>
+
+            <button mat-raised-button color="primary" type="submit" [disabled]="registrationForm.invalid" class="w-100 py-3 rounded-pill register-button">
+              Registrati
+            </button>
+          </form>
+        </mat-card-content>
+        <mat-card-footer class="text-center p-3 border-top bg-light rounded-bottom-lg">
+          <p class="mb-0 text-muted">Hai già un account? <a routerLink="/login" class="text-decoration-none text-primary fw-bold">Accedi qui</a></p>
+        </mat-card-footer>
+      </mat-card>
+    </div>
+  </div>
+</div>

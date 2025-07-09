@@ -8,7 +8,7 @@ export interface ProdottoDTO
   immagineUrl?: string;
   categoria: string;
   produttore?: string;
-  dataAggiunta: Date | string;
+  dataAggiunta?: Date | string;
   punteggioMedio?: number;
   numeroRecensioni?: number;
 }

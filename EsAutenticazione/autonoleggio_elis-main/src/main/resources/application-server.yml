@@ -1,0 +1,12 @@
+spring:
+  datasource:
+    url: jdbc:mariadb://192.168.100.12:3306/autonoleggio?serverTimezone=Europe/Amsterdam
+    driver-class-name: org.mariadb.jdbc.Driver
+    username: root
+    password: toor
+
+  jpa:
+    database-platform: org.hibernate.dialect.MariaDBDialect
+    show-sql: false
+    hibernate:
+      ddl-auto: update

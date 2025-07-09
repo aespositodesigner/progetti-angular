@@ -1,0 +1,45 @@
+<div class="container my-5">
+  <h2 class="text-center mb-4 text-primary animate__fadeInDown">I Miei Noleggi</h2>
+
+  <div *ngIf="errorMessage" class="alert alert-danger text-center animate__fadeIn" role="alert">
+    {{ errorMessage }}
+  </div>
+
+  <div *ngIf="isLoading" class="text-center my-5 animate__fadeIn">
+    <mat-spinner color="primary"></mat-spinner>
+    <p class="mt-3 text-muted">Caricamento noleggi in corso...</p>
+  </div>
+
+  <div *ngIf="!isLoading && userRentals.length === 0 && !errorMessage" class="text-center my-5 animate__fadeIn">
+    <mat-icon class="display-1 text-muted animate__zoomIn">directions_car</mat-icon>
+    <p class="lead mt-3">Nessun noleggio trovato al momento.</p>
+    <p class="text-muted">Inizia a noleggiare un'auto per vederla qui!</p>
+  </div>
+
+  <mat-accordion *ngIf="!isLoading && userRentals.length > 0" class="animate__fadeInUp">
+    <mat-expansion-panel *ngFor="let rental of userRentals" class="mb-3 mat-elevation-z4 animate__slideInUp">
+      <mat-expansion-panel-header>
+        <mat-panel-title class="font-weight-bold text-dark">
+          <mat-icon class="me-2 text-info">directions_car</mat-icon>
+          {{ rental.automobileDTO.marca }} {{ rental.automobileDTO.modello }}
+        </mat-panel-title>
+        <mat-panel-description class="text-muted">
+          Dal {{ rental.dataInizio | date:'dd/MM/yyyy' }} al {{ rental.dataFine | date:'dd/MM/yyyy' }}
+        </mat-panel-description>
+      </mat-expansion-panel-header>
+
+      <div class="row g-3 p-3">
+        <div class="col-md-6">
+          <p class="mb-1"><strong><mat-icon class="me-1 text-secondary">vpn_key</mat-icon> Targa:</strong> {{ rental.automobileDTO.targa }}</p>
+          <p class="mb-1"><strong><mat-icon class="me-1 text-secondary">calendar_today</mat-icon> Periodo:</strong> {{ rental.dataInizio | date:'dd/MM/yyyy' }} - {{ rental.dataFine | date:'dd/MM/yyyy' }}</p>
+          <p class="mb-1"><strong><mat-icon class="me-1 text-secondary">euro</mat-icon> Prezzo totale:</strong> {{ rental.prezzo | currency:'EUR':'symbol':'1.2-2':'it' }}</p>
+        </div>
+        <div class="col-md-6 d-flex justify-content-end align-items-center">
+          <button mat-flat-button color="primary" (click)="downloadInvoice(rental.idNoleggio)" class="download-button">
+            <mat-icon>download</mat-icon> Scarica Fattura
+          </button>
+        </div>
+      </div>
+    </mat-expansion-panel>
+  </mat-accordion>
+</div>

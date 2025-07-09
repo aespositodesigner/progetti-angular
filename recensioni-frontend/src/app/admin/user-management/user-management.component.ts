@@ -3,6 +3,7 @@ import { UserService } from '../../_services/user.service';
 import {UtenteResponseDTO, Ruolo, UtenteCreateRequestDTO, UtenteUpdateRequestDTO} from '../../_models/user';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { ToastrService } from 'ngx-toastr';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-user-management',
@@ -20,7 +21,8 @@ export class UserManagementComponent implements OnInit {
   constructor(
     private userService: UserService,
     private fb: FormBuilder,
-    private toastr: ToastrService
+    private toastr: ToastrService,
+    private router: Router
   ) {
     this.userForm = this.fb.group({
       username: ['', [Validators.required, Validators.minLength(3), Validators.maxLength(50)]],
@@ -49,6 +51,12 @@ export class UserManagementComponent implements OnInit {
         this.isLoading = false;
       }
     });
+  }
+
+  cancelAndGoBack(): void
+  {
+    this.router.navigate(['/admin/users']);
+    this.router.navigate(['/products']);
   }
 
   selectUser(user: UtenteResponseDTO): void {

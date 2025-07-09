@@ -1,0 +1,6 @@
+.list-group-item.active .badge.bg-info
+{
+  background-color: #f8f9fa !important;
+  color: #0d6efd !important;
+  border: 1px solid #0d6efd;
+}

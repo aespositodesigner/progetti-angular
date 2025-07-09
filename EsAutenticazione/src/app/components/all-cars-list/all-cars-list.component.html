@@ -1,0 +1,66 @@
+<div class="main-container">
+  <div class="content-area container my-5">
+    <h2 class="text-center mb-5 text-primary display-5 animate-fade-in-up">
+      <mat-icon class="align-middle me-2">directions_car</mat-icon> Il Nostro Parco Auto Completo
+    </h2>
+
+    <div *ngIf="isLoading" class="text-center my-5 animate-fade-in">
+      <mat-spinner color="primary" diameter="60"></mat-spinner>
+      <p class="mt-3 text-muted fs-5">Caricamento automobili...</p>
+    </div>
+
+    <div *ngIf="errorMessage" class="alert alert-danger text-center my-4 animate-fade-in" role="alert">
+      <mat-icon class="align-middle me-2">error_outline</mat-icon> {{ errorMessage }}
+    </div>
+
+    <div *ngIf="!isLoading && allCars.length > 0" class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+      <div class="col" *ngFor="let car of allCars">
+        <mat-card class="car-card mat-elevation-z6 rounded-lg hover-effect animate-card-entry">
+          <mat-card-header class="d-flex align-items-center justify-content-between p-3">
+            <mat-card-title class="mb-0 fs-5 text-dark fw-bold">{{ car.marca }} {{ car.modello }}</mat-card-title>
+            <mat-card-subtitle class="mb-0 text-muted">{{ car.targa }}</mat-card-subtitle>
+          </mat-card-header>
+          <div class="car-image-container">
+            <img mat-card-image
+                 [src]="car.foto && car.foto.length > 0 ? car.foto[0] : 'https://placehold.co/400x250/cccccc/ffffff?text=Nessuna+Foto'"
+                 alt="Immagine di {{ car.marca }} {{ car.modello }}"
+                 class="car-image rounded-top-lg"
+                 onerror="this.onerror=null;this.src='https://placehold.co/400x250/cccccc/ffffff?text=Nessuna+Foto';"
+            >
+          </div>
+          <mat-card-content class="p-3">
+            <p class="mb-2 text-muted">Prezzo al giorno:</p>
+            <p class="text-success fw-bold fs-4 mb-3">
+              <mat-icon class="align-middle me-1">euro_symbol</mat-icon>{{ car.prezzo | currency:'EUR':'symbol':'1.2-2' }}
+            </p>
+          </mat-card-content>
+          <mat-card-actions class="d-flex justify-content-end p-3 border-top">
+            <button mat-flat-button color="primary" (click)="viewCarDetails(car)">
+              <mat-icon>info</mat-icon> Dettagli
+            </button>
+
+            <ng-container *ngIf="authService.isAdmin()">
+              <button mat-flat-button color="accent" class="ms-2" (click)="editCar(car)">
+                <mat-icon>edit</mat-icon> Modifica
+              </button>
+              <button mat-flat-button color="warn" class="ms-2" (click)="deleteCar(car.targa)">
+                <mat-icon>delete</mat-icon> Elimina
+              </button>
+            </ng-container>
+
+            <ng-container *ngIf="authService.isUser()">
+              <button mat-flat-button color="primary" class="ms-2" (click)="rentCar(car)">
+                <mat-icon>add_shopping_cart</mat-icon> Noleggia
+              </button>
+            </ng-container>
+          </mat-card-actions>
+        </mat-card>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="!isLoading && allCars.length === 0 && !errorMessage" class="text-center my-5 animate-fade-in">
+    <mat-icon class="display-1 text-muted mb-3">sentiment_dissatisfied</mat-icon>
+    <p class="lead text-muted">Non ci sono automobili da visualizzare nel parco auto al momento.</p>
+  </div>
+</div>

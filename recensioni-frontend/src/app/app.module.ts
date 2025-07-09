@@ -33,13 +33,27 @@ import {
   faSignOutAlt,
   faTrash,
   faUser,
+  faSave,
   faUserPlus,
   faUsers,
+  faTimes,
+  faComments,
+  faCheck,
+  faUndo,
+  faMinus,
+  faCommentSlash,
+  faStar,
+  faThumbsUp,
+  faThumbsDown,
   faSearch,
   faBox,
+  faComment,
   faCog,
+  faUsersCog,
   faInfoCircle,
   faEye,
+  faCalendar,
+  faPaperPlane,
 } from '@fortawesome/free-solid-svg-icons';
 
 export function tokenGetter() {
@@ -113,10 +127,24 @@ export class AppModule
       faCog,
       faClipboardCheck,
       faEdit,
+      faTimes,
+      faSave,
+      faComments,
+      faCheck,
+      faUndo,
+      faMinus,
+      faCommentSlash,
+      faStar,
+      faThumbsUp,
+      faThumbsDown,
       faTrash,
+      faComment,
       faSearch,
+      faPaperPlane,
+      faUsersCog,
       faInfoCircle,
-      faEye
+      faEye,
+      faCalendar
     );
   }
 }

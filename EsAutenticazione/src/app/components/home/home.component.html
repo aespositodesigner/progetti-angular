@@ -1,0 +1,129 @@
+<!-- src/app/components/home/home.component.html -->
+<div class="main-container">
+  <!-- RIMOZIONE: <mat-toolbar> è stata rimossa, sarà gestita da app.component.html -->
+  <div class="content-area container my-5">
+    <div *ngIf="!isLoggedIn" class="text-center fade-in">
+      <mat-card class="welcome-card p-5 mat-elevation-z6 rounded-lg">
+        <mat-card-title class="display-4 mb-4 text-primary">Benvenuto in Autonoleggio ELIS</mat-card-title>
+        <mat-card-content>
+          <p class="lead mb-4 text-muted">La tua soluzione ideale per il noleggio auto. Accedi o registrati per scoprire tutte le nostre offerte!</p>
+          <button mat-raised-button color="primary" routerLink="/login" class="me-3 animated-button">
+            <mat-icon>login</mat-icon> Accedi
+          </button>
+          <button mat-stroked-button color="accent" routerLink="/register" class="animated-button">
+            <mat-icon>how_to_reg</mat-icon> Registrati
+          </button>
+        </mat-card-content>
+      </mat-card>
+      <div class="mt-4">
+        <p class="text-muted">Oppure, esplora il nostro parco auto disponibile:</p>
+        <button mat-flat-button color="accent" routerLink="/all-cars">
+          <mat-icon>directions_car</mat-icon> Guarda le Auto
+        </button>
+      </div>
+    </div>
+
+    <div *ngIf="isLoggedIn && isAdmin" class="fade-in">
+      <h2 class="text-center mb-4 text-primary">Dashboard Amministratore</h2>
+      <div class="row g-4">
+        <div class="col-12 col-md-6 col-lg-4">
+          <mat-card class="dashboard-card mat-elevation-z4 rounded-lg hover-effect" (click)="goToAdminCarManagement()">
+            <mat-card-header>
+              <mat-card-title><mat-icon>car_rental</mat-icon> Gestione Automobili</mat-card-title>
+            </mat-card-header>
+            <mat-card-content>
+              <p>Aggiungi, modifica o elimina automobili nel parco auto.</p>
+            </mat-card-content>
+            <mat-card-actions class="justify-content-center">
+              <button mat-flat-button color="primary" (click)="goToAdminCarManagement()">Gestisci</button>
+            </mat-card-actions>
+          </mat-card>
+        </div>
+        <div class="col-12 col-md-6 col-lg-4">
+          <mat-card class="dashboard-card mat-elevation-z4 rounded-lg hover-effect" (click)="goToAdminRentalsManagement()">
+            <mat-card-header>
+              <mat-card-title><mat-icon>receipt</mat-icon> Gestione Noleggi</mat-card-title>
+            </mat-card-header>
+            <mat-card-content>
+              <p>Visualizza ed elimina i noleggi esistenti.</p>
+            </mat-card-content>
+            <mat-card-actions class="justify-content-center">
+              <button mat-flat-button color="primary" (click)="goToAdminRentalsManagement()">Gestisci</button>
+            </mat-card-actions>
+          </mat-card>
+        </div>
+        <div class="col-12 col-md-6 col-lg-4">
+          <mat-card class="dashboard-card mat-elevation-z4 rounded-lg hover-effect" (click)="goToAllCars()">
+            <mat-card-header>
+              <mat-card-title><mat-icon>list</mat-icon> Visualizza Tutte le Auto</mat-card-title>
+            </mat-card-header>
+            <mat-card-content>
+              <p>Esplora l'intero inventario delle automobili.</p>
+            </mat-card-content>
+            <mat-card-actions class="justify-content-center">
+              <button mat-flat-button color="primary" (click)="goToAllCars()">Vedi Catalogo</button>
+            </mat-card-actions>
+          </mat-card>
+        </div>
+      </div>
+    </div>
+
+    <div *ngIf="isLoggedIn && isUser" class="fade-in">
+      <h2 class="text-center mb-4 text-primary">Dashboard Utente</h2>
+      <div class="row g-4">
+        <div class="col-12 col-md-6 col-lg-4">
+          <mat-card class="dashboard-card mat-elevation-z4 rounded-lg hover-effect" (click)="goToRentCar()">
+            <mat-card-header>
+              <mat-card-title><mat-icon>add_shopping_cart</mat-icon> Noleggia Nuova Auto</mat-card-title>
+            </mat-card-header>
+            <mat-card-content>
+              <p>Trova e prenota la tua prossima auto a noleggio.</p>
+            </mat-card-content>
+            <mat-card-actions class="justify-content-center">
+              <button mat-flat-button color="primary" (click)="goToRentCar()">Noleggia Ora</button>
+            </mat-card-actions>
+          </mat-card>
+        </div>
+        <div class="col-12 col-md-6 col-lg-4">
+          <mat-card class="dashboard-card mat-elevation-z4 rounded-lg hover-effect" (click)="goToUserRentals()">
+            <mat-card-header>
+              <mat-card-title><mat-icon>history</mat-icon> I Miei Noleggi</mat-card-title>
+            </mat-card-header>
+            <mat-card-content>
+              <p>Visualizza la cronologia dei tuoi noleggi e scarica le fatture.</p>
+            </mat-card-content>
+            <mat-card-actions class="justify-content-center">
+              <button mat-flat-button color="primary" (click)="goToUserRentals()">Vedi Noleggi</button>
+            </mat-card-actions>
+          </mat-card>
+        </div>
+        <div class="col-12 col-md-6 col-lg-4">
+          <mat-card class="dashboard-card mat-elevation-z4 rounded-lg hover-effect" (click)="goToCarAvailability()">
+            <mat-card-header>
+              <mat-card-title><mat-icon>event_available</mat-icon> Disponibilità Auto</mat-card-title>
+            </mat-card-header>
+            <mat-card-content>
+              <p>Controlla la disponibilità di un'auto per il mese corrente.</p>
+            </mat-card-content>
+            <mat-card-actions class="justify-content-center">
+              <button mat-flat-button color="primary" (click)="goToCarAvailability()">Controlla</button>
+            </mat-card-actions>
+          </mat-card>
+        </div>
+        <div class="col-12 col-md-6 col-lg-4">
+          <mat-card class="dashboard-card mat-elevation-z4 rounded-lg hover-effect" (click)="goToAllCars()">
+            <mat-card-header>
+              <mat-card-title><mat-icon>list</mat-icon> Visualizza Tutte le Auto</mat-card-title>
+            </mat-card-header>
+            <mat-card-content>
+              <p>Esplora l'intero inventario delle automobili.</p>
+            </mat-card-content>
+            <mat-card-actions class="justify-content-center">
+              <button mat-flat-button color="primary" (click)="goToAllCars()">Vedi Catalogo</button>
+            </mat-card-actions>
+          </mat-card>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

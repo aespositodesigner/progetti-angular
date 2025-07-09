@@ -11,8 +11,7 @@ import { ReviewModerationComponent } from './admin/review-moderation/review-mode
 import {authGuard} from "./_guards/auth.guard";
 import {adminGuard} from "./_guards/admin.guard";
 
-let AdminGuard;
-let AuthGuard;
+
 const routes: Routes = [
   { path: '', redirectTo: '/products', pathMatch: 'full' },
   { path: 'login', component: LoginComponent },
@@ -29,9 +28,21 @@ const routes: Routes = [
     component: ProductFormComponent,
     canActivate: [authGuard, adminGuard]
   },
-  { path: 'admin/products/edit/:id', component: ProductFormComponent, canActivate: [AuthGuard, AdminGuard] },
-  { path: 'admin/users', component: UserManagementComponent, canActivate: [AuthGuard, AdminGuard] },
-  { path: 'admin/reviews', component: ReviewModerationComponent, canActivate: [AuthGuard, AdminGuard] },
+  {
+    path: 'admin/products/edit/:id',
+    component: ProductFormComponent,
+    canActivate: [authGuard, adminGuard]
+  },
+  {
+    path: 'admin/users',
+    component: UserManagementComponent,
+    canActivate: [authGuard, adminGuard]
+  },
+  {
+    path: 'admin/reviews',
+    component: ReviewModerationComponent,
+    canActivate: [authGuard, adminGuard]
+  },
   { path: '**', redirectTo: '/products' }
 ];
 

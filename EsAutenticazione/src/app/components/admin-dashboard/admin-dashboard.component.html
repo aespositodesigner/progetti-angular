@@ -1,0 +1,53 @@
+<div class="main-container">
+  <div class="content-area container my-5 fade-in">
+    <h2 class="text-center mb-4 text-primary">Pannello di Controllo Amministratore</h2>
+
+    <div *ngIf="errorMessage" class="alert alert-danger text-center my-4" role="alert">
+      <mat-icon class="align-middle me-2">error_outline</mat-icon> {{ errorMessage }}
+    </div>
+
+    <div class="row g-4 justify-content-center">
+      <div class="col-12 col-md-6 col-lg-4">
+        <mat-card class="dashboard-card mat-elevation-z4 rounded-lg hover-effect" (click)="goToCarManagement()">
+          <mat-card-header>
+            <mat-card-title><mat-icon>directions_car</mat-icon> Gestione Automobili</mat-card-title>
+          </mat-card-header>
+          <mat-card-content>
+            <p>Aggiungi, modifica e rimuovi le auto dal parco veicoli.</p>
+          </mat-card-content>
+          <mat-card-actions class="justify-content-center">
+            <button mat-flat-button color="primary">Vai</button>
+          </mat-card-actions>
+        </mat-card>
+      </div>
+
+      <div class="col-12 col-md-6 col-lg-4">
+        <mat-card class="dashboard-card mat-elevation-z4 rounded-lg hover-effect" (click)="goToRentalsManagement()">
+          <mat-card-header>
+            <mat-card-title><mat-icon>receipt</mat-icon> Gestione Noleggi</mat-card-title>
+          </mat-card-header>
+          <mat-card-content>
+            <p>Visualizza e gestisci tutti i noleggi attivi e passati.</p>
+          </mat-card-content>
+          <mat-card-actions class="justify-content-center">
+            <button mat-flat-button color="primary">Vai</button>
+          </mat-card-actions>
+        </mat-card>
+      </div>
+
+      <div class="col-12 col-md-6 col-lg-4">
+        <mat-card class="dashboard-card mat-elevation-z4 rounded-lg hover-effect" (click)="goToAllCars()">
+          <mat-card-header>
+            <mat-card-title><mat-icon>list</mat-icon> Visualizza Tutte le Auto</mat-card-title>
+          </mat-card-header>
+          <mat-card-content>
+            <p>Esplora l'intero inventario delle automobili disponibili.</p>
+          </mat-card-content>
+          <mat-card-actions class="justify-content-center">
+            <button mat-flat-button color="primary">Vai</button>
+          </mat-card-actions>
+        </mat-card>
+      </div>
+    </div>
+  </div>
+</div>

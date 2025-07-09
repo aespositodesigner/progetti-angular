@@ -1,0 +1,137 @@
+.main-container
+{
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(135deg, #f0f2f5 0%, #e0e5ec 100%);
+  font-family: 'Roboto', sans-serif;
+}
+
+mat-toolbar
+{
+  background-color: #3f51b5;
+  color: white;
+  padding: 0 20px;
+}
+
+.spacer
+{
+  flex: 1 1 auto;
+}
+
+mat-toolbar button
+{
+  color: white;
+  margin-left: 10px;
+}
+
+mat-toolbar button.mat-raised-button
+{
+  background-color: #ff4081;
+  color: white;
+  font-weight: bold;
+}
+
+.content-area
+{
+  flex-grow: 1;
+  padding-top: 30px;
+  padding-bottom: 30px;
+}
+
+.welcome-card
+{
+  background-color: #ffffff;
+  border-radius: 15px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+  animation: slideInUp 0.8s ease-out;
+}
+
+.welcome-card .mat-card-title
+{
+  color: #3f51b5;
+  font-weight: 700;
+}
+
+.welcome-card .lead
+{
+  color: #666;
+  font-size: 1.25rem;
+}
+
+.animated-button
+{
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.animated-button:hover
+{
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+
+.dashboard-card
+{
+  background-color: #ffffff;
+  border-radius: 12px;
+  padding: 20px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s ease-in-out;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+}
+
+.dashboard-card:hover
+{
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.2);
+  background-color: #f8f9fa;
+}
+
+.dashboard-card .mat-card-title
+{
+  color: #3f51b5;
+  font-size: 1.5rem;
+  margin-bottom: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dashboard-card .mat-card-title mat-icon
+{
+  font-size: 2rem;
+  margin-right: 10px;
+  color: #ff4081;
+}
+
+.dashboard-card p
+{
+  color: #777;
+  font-size: 1rem;
+}
+
+@keyframes fadeIn
+{
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideInUp
+{
+  from
+  {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to
+  {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in
+{
+  animation: fadeIn 0.8s ease-out;
+}
