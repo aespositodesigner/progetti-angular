@@ -171,10 +171,14 @@
           <ng-container matColumnDef="actions">
             <th mat-header-cell *matHeaderCellDef> Azioni </th>
             <td mat-cell *matCellDef="let car">
-              <button mat-icon-button color="primary" (click)="openEditForm(car)" matTooltip="Modifica Auto">
+              <button mat-icon-button color="primary" (click)="openEditForm(car)" matTooltip="Modifica Auto"
+                      [disabled]="hasAssociatedRentals(car.targa)"
+                      [matTooltip]="hasAssociatedRentals(car.targa) ? 'Impossibile modificare: l\'auto ha noleggi associati.' : 'Modifica Auto'">
                 <mat-icon>edit</mat-icon>
               </button>
-              <button mat-icon-button color="warn" (click)="deleteCar(car.targa)" matTooltip="Elimina Auto">
+              <button mat-icon-button color="warn" (click)="deleteCar(car.targa)" matTooltip="Elimina Auto"
+                      [disabled]="hasAssociatedRentals(car.targa)"
+                      [matTooltip]="hasAssociatedRentals(car.targa) ? 'Impossibile eliminare: l\'auto ha noleggi associati.' : 'Elimina Auto'">
                 <mat-icon>delete</mat-icon>
               </button>
               <button mat-icon-button (click)="openFotoForm(car)" matTooltip="Gestisci Foto">

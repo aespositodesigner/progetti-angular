@@ -1,9 +1,11 @@
 import { Component, OnInit } from '@angular/core';
 import { CarService } from "../../services/car.service";
-import { AutomobileDTO, MessageDTO } from "../../models/automobile.interface";
+import { AutomobileDTO, MessageDTO, NoleggioDTO } from "../../models/automobile.interface";
 import { AuthService } from "../../services/auth.service";
 import { Router } from '@angular/router';
-import {HttpErrorResponse} from "@angular/common/http";
+import { HttpErrorResponse } from "@angular/common/http";
+import { forkJoin } from 'rxjs';
+import { RentalService } from '../../services/rental.service';
 
 @Component({
   selector: 'app-all-cars-list',
@@ -17,47 +19,65 @@ export class AllCarsListComponent implements OnInit
   successMessage: string = '';
   isLoading: boolean = true;
 
-  constructor(private carService: CarService, public authService: AuthService, private router: Router) { }
+  allRentals: NoleggioDTO[] = [];
+
+  constructor(
+    private carService: CarService,
+    public authService: AuthService,
+    private router: Router,
+    private rentalService: RentalService
+  ) { }
 
   ngOnInit(): void
   {
-    this.fetchAllCars();
+    this.fetchAllCarsAndRentals();
   }
 
-  fetchAllCars(): void
+  fetchAllCarsAndRentals(): void
   {
     this.isLoading = true;
     this.errorMessage = '';
+    this.successMessage = '';
     this.allCars = [];
+    this.allRentals = [];
 
-    this.carService.getAllCars().subscribe({
-      next: (response) =>
+    forkJoin({
+      cars: this.carService.getAllCars(),
+      rentals: this.rentalService.getAllRentalsAdmin()
+    }).subscribe({
+      next: ({ cars, rentals }) =>
       {
-        if (Array.isArray(response))
+        if (Array.isArray(cars))
         {
-          this.allCars = response;
+          this.allCars = cars;
           if (this.allCars.length === 0)
           {
             this.errorMessage = 'Nessuna automobile trovata nel sistema.';
           }
         }
+        else if (cars && 'message' in cars)
+        {
+          this.errorMessage = cars.message;
+        }
         else
         {
-          if (response && 'message' in response)
-          {
-            this.errorMessage = response.message;
-          }
-          else
-          {
-            this.errorMessage = 'Errore durante il recupero delle auto.';
-          }
+          this.errorMessage = 'Errore sconosciuto durante il recupero delle auto.';
+        }
+
+        if (Array.isArray(rentals))
+        {
+          this.allRentals = rentals;
+        }
+        else if (rentals && 'message' in rentals)
+        {
+          console.warn('Errore durante il recupero dei noleggi:', rentals.message);
         }
         this.isLoading = false;
       },
-      error: (err) =>
+      error: (err: HttpErrorResponse) =>
       {
-        this.errorMessage = 'Errore di rete o server durante il recupero delle auto.';
-        console.error('Errore nel fetch di tutte le auto:', err);
+        this.errorMessage = `Errore di rete o server durante il recupero dei dati: ${err.message || err.error?.message || 'Errore sconosciuto'}`;
+        console.error('Errore nel fetch di auto e noleggi:', err);
         this.isLoading = false;
       }
     });
@@ -66,7 +86,7 @@ export class AllCarsListComponent implements OnInit
   viewCarDetails(car: AutomobileDTO): void
   {
     console.log('Visualizza dettagli per auto:', car);
-    alert(`Dettagli Auto:\nMarca: ${car.marca}\nModello: ${car.modello}\nTarga: ${car.targa}\nPrezzo: ${car.prezzo} EUR/giorno`);
+    console.log(`Dettagli Auto:\nMarca: ${car.marca}\nModello: ${car.modello}\nTarga: ${car.targa}\nPrezzo: ${car.prezzo} EUR/giorno`);
   }
 
   editCar(car: AutomobileDTO): void
@@ -77,40 +97,23 @@ export class AllCarsListComponent implements OnInit
 
   deleteCar(targa: string): void
   {
+    if (this.hasAssociatedRentals(targa))
+    {
+      this.errorMessage = 'Impossibile eliminare: l\'auto ha noleggi associati.';
+      return;
+    }
+
     if (confirm(`Sei sicuro di voler eliminare l'auto con targa ${targa}?`))
     {
       this.carService.deleteCar(targa).subscribe({
-        next: (response: string) =>
+        next: (response: any) =>
         {
-          if (response)
-          {
-            try
-            {
-              const messageDTO: MessageDTO = JSON.parse(response);
-              if (messageDTO.code === 200)
-              {
-                this.successMessage = messageDTO.message;
-              }
-              else
-              {
-                this.errorMessage = messageDTO.message;
-              }
-            }
-            catch (e)
-            {
-              this.successMessage = `Automobile ${targa} eliminata con successo.`;
-              console.warn('Impossibile parsare la risposta di deleteCar come JSON, trattato come successo:', response);
-            }
-          }
-          else
-          {
-            this.successMessage = `Automobile ${targa} eliminata con successo (risposta vuota dal server).`;
-          }
-          this.fetchAllCars();
+          this.successMessage = response || `Automobile ${targa} eliminata con successo.`;
+          this.fetchAllCarsAndRentals();
         },
-        error: (err: HttpErrorResponse) =>
+        error: (err: Error) =>
         {
-          this.errorMessage = `Errore durante l'eliminazione dell'auto: ${err.status} - ${err.error?.message || err.message || 'Errore sconosciuto'}`;
+          this.errorMessage = err.message;
           console.error('Errore deleteCar:', err);
         }
       });
@@ -121,5 +124,9 @@ export class AllCarsListComponent implements OnInit
   {
     console.log('Noleggia auto:', car);
     this.router.navigate(['/user/rent-car'], { queryParams: { targa: car.targa } });
+  }
+
+  hasAssociatedRentals(targa: string): boolean {
+    return this.allRentals.some(rental => rental.automobileDTO.targa === targa);
   }
 }

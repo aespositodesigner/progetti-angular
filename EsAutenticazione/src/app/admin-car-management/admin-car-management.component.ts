@@ -1,25 +1,31 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, OnInit, ViewChild, OnDestroy, AfterViewInit } from '@angular/core';
 import { MatTableDataSource } from '@angular/material/table';
 import { MatPaginator } from '@angular/material/paginator';
 import { MatSort } from '@angular/material/sort';
 import { ActivatedRoute, Router } from '@angular/router';
-import { AutomobileDTO, MessageDTO } from "../models/automobile.interface";
+import { AutomobileDTO, MessageDTO, NoleggioDTO } from "../models/automobile.interface";
 import { FotoRequest, MergeAutomobile } from "../models/car-management";
 import { CarService } from "../services/car.service";
 import { AuthService } from "../services/auth.service";
 import { HttpErrorResponse } from "@angular/common/http";
+import { Subject, forkJoin } from 'rxjs';
+import { takeUntil } from 'rxjs/operators';
+import { MatDialog } from '@angular/material/dialog';
+import { ConfirmationDialogComponent } from "../components/confirmation-dialog/confirmation-dialog.component";
+import { RentalService } from "../services/rental.service";
 
 @Component({
   selector: 'app-admin-car-management',
   templateUrl: './admin-car-management.component.html',
   styleUrls: ['./admin-car-management.component.css']
 })
-export class AdminCarManagementComponent implements OnInit
+export class AdminCarManagementComponent implements OnInit, AfterViewInit, OnDestroy
 {
   displayedColumns: string[] = ['marca', 'modello', 'targa', 'prezzo', 'actions'];
   allCars: AutomobileDTO[] = [];
   dataSource = new MatTableDataSource<AutomobileDTO>();
 
+  allRentals: NoleggioDTO[] = [];
 
   @ViewChild(MatPaginator) paginator!: MatPaginator;
   @ViewChild(MatSort) sort!: MatSort;
@@ -41,12 +47,20 @@ export class AdminCarManagementComponent implements OnInit
   currentPage: number = 0;
   totalItems: number = 0;
 
+  private destroy$: Subject<void> = new Subject<void>();
+
+  public dialog: MatDialog;
+
   constructor(
     private carService: CarService,
     private authService: AuthService,
     private router: Router,
-    private route: ActivatedRoute
-  ) { }
+    private route: ActivatedRoute,
+    private rentalService: RentalService,
+    dialog: MatDialog
+  ) {
+    this.dialog = dialog;
+  }
 
   ngOnInit(): void
   {
@@ -58,42 +72,72 @@ export class AdminCarManagementComponent implements OnInit
       return;
     }
 
-    this.fetchCars();
+    this.fetchCarsAndRentals();
   }
 
   ngAfterViewInit()
   {
     this.dataSource.sort = this.sort;
+    if (this.paginator) {
+      this.dataSource.paginator = this.paginator;
+    }
   }
 
-  fetchCars(): void
-  {
+  ngOnDestroy(): void {
+    this.destroy$.next();
+    this.destroy$.complete();
+  }
+
+  fetchCarsAndRentals(): void {
     this.isLoading = true;
-    this.carService.getAllCars().subscribe({
-      next: (response: AutomobileDTO[] | MessageDTO) =>
-      {
-        if (Array.isArray(response))
+    this.clearMessages();
+
+    forkJoin({
+      cars: this.carService.getAllCars(),
+      rentals: this.rentalService.getAllRentalsAdmin()
+    }).pipe(takeUntil(this.destroy$))
+      .subscribe({
+        next: ({ cars, rentals }) =>
         {
-          this.allCars = response;
-          this.dataSource.data = response;
-          this.totalItems = response.length;
-          this.currentPage = 0;
-          if (this.paginator)
+          if (Array.isArray(cars))
           {
-            this.paginator.firstPage();
+            this.allCars = cars;
+            this.dataSource.data = cars;
+            this.totalItems = cars.length;
+            this.currentPage = 0;
+            if (this.paginator)
+            {
+              this.paginator.firstPage();
+            }
+
+            if (cars.length === 0)
+            {
+              this.successMessage = 'Nessuna automobile trovata nel sistema.';
+            }
+            else
+            {
+              this.successMessage = `Trovate ${cars.length} automobili nel sistema.`;
+            }
           }
-
-
-          if (response.length === 0)
+          else if (cars && 'message' in cars)
           {
-            this.successMessage = 'Nessuna automobile trovata nel sistema.';
+            this.errorMessage = cars.message;
           }
           else
           {
-            this.successMessage = `Trovate ${response.length} automobili nel sistema.`;
+            this.errorMessage = 'Errore sconosciuto durante il recupero delle auto.';
           }
 
-          this.route.queryParams.subscribe(params =>
+          if (Array.isArray(rentals))
+          {
+            this.allRentals = rentals;
+          }
+          else if (rentals && 'message' in rentals)
+          {
+            console.warn('Errore durante il recupero dei noleggi:', rentals.message);
+          }
+
+          this.route.queryParams.pipe(takeUntil(this.destroy$)).subscribe(params =>
           {
             const targaToEdit = params['targa'];
             if (targaToEdit)
@@ -104,39 +148,32 @@ export class AdminCarManagementComponent implements OnInit
                 this.openEditForm(carToEdit);
                 this.router.navigate([],
                   {
-                  queryParams: { targa: null },
-                  queryParamsHandling: 'merge'
-                });
+                    queryParams: { targa: null },
+                    queryParamsHandling: 'merge'
+                  });
               }
               else
               {
                 this.errorMessage = `Impossibile trovare l'auto con targa ${targaToEdit} per la modifica.`;
                 this.router.navigate([],
                   {
-                  queryParams: { targa: null },
-                  queryParamsHandling: 'merge'
-                });
+                    queryParams: { targa: null },
+                    queryParamsHandling: 'merge'
+                  });
               }
             }
           });
+
+          this.isLoading = false;
+        },
+        error: (err: HttpErrorResponse) => {
+          this.errorMessage = `Errore durante il recupero dei dati: ${err.status} - ${err.message || err.error?.message || 'Errore di rete'}`;
+          this.isLoading = false;
+          console.error('Errore fetchCarsAndRentals:', err);
         }
-        else if (response && 'message' in response)
-        {
-          this.errorMessage = response.message;
-        }
-        else
-        {
-          this.errorMessage = 'Errore sconosciuto durante il recupero delle auto.';
-        }
-        this.isLoading = false;
-      },
-      error: (err: HttpErrorResponse) =>
-      {
-        this.errorMessage = `Errore durante il recupero delle auto: ${err.status} - ${err.message || err.error?.message || 'Errore di rete'}`;
-        this.isLoading = false;
-      }
-    });
+      });
   }
+
 
   openAddForm(): void
   {
@@ -235,43 +272,39 @@ export class AdminCarManagementComponent implements OnInit
     this.clearMessages();
     const payload =
       {
-      marca: this.newCar.marca,
-      modello: this.newCar.modello,
-      targa: this.newCar.targa,
-      prezzo: Number(this.newCar.prezzo),
-      paths: []
-    };
+        marca: this.newCar.marca,
+        modello: this.newCar.modello,
+        targa: this.newCar.targa,
+        prezzo: Number(this.newCar.prezzo),
+        paths: []
+      };
 
-    this.carService.addCar(payload).subscribe({
-      next: (response: AutomobileDTO | MessageDTO) =>
-      {
-        if ('targa' in response)
+    this.carService.addCar(payload)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe({
+        next: (response: AutomobileDTO | MessageDTO) =>
         {
-          this.successMessage = `Automobile ${response.marca} ${response.modello} aggiunta con successo!`;
-          this.closeForm();
-          this.fetchCars();
-        }
-        else if ('message' in response)
+          if ('targa' in response)
+          {
+            this.successMessage = `Automobile ${response.marca} ${response.modello} aggiunta con successo!`;
+            this.closeForm();
+            this.fetchCarsAndRentals();
+          }
+          else if (response && 'message' in response)
+          {
+            this.errorMessage = response.message;
+          }
+          else
+          {
+            this.errorMessage = 'Risposta inattesa dal server durante l\'aggiunta.';
+          }
+        },
+        error: (err: HttpErrorResponse) =>
         {
-          this.errorMessage = response.message;
+          this.errorMessage = err.message;
+          console.error('Errore durante l\'aggiunta dell\'automobile:', err);
         }
-        else
-        {
-          this.errorMessage = 'Risposta inattesa dal server durante l\'aggiunta.';
-        }
-      },
-      error: (err: HttpErrorResponse) =>
-      {
-        if (err.error)
-        {
-          this.errorMessage = err.error.message || `Errore durante l'aggiunta: ${err.status} - ${err.statusText}`;
-        }
-        else
-        {
-          this.errorMessage = `Errore di connessione: ${err.message}`;
-        }
-      }
-    });
+      });
   }
 
   updateCar(): void
@@ -279,39 +312,47 @@ export class AdminCarManagementComponent implements OnInit
     this.clearMessages();
     if (this.selectedCar)
     {
+      if (this.hasAssociatedRentals(this.selectedCar.targa)) {
+        this.errorMessage = 'Impossibile modificare: l\'auto ha noleggi associati.';
+        return;
+      }
+
       const carToUpdate: MergeAutomobile =
         {
-        id: this.selectedCar.id,
-        marca: this.selectedCar.marca,
-        modello: this.selectedCar.modello,
-        targa: this.selectedCar.targa,
-        prezzo: this.selectedCar.prezzo,
-        paths: this.selectedCar.foto
-      };
+          id: this.selectedCar.id,
+          marca: this.selectedCar.marca,
+          modello: this.selectedCar.modello,
+          targa: this.selectedCar.targa,
+          prezzo: this.selectedCar.prezzo,
+          paths: this.selectedCar.foto
+        };
 
-      this.carService.updateCar(carToUpdate).subscribe({
-        next: (response: AutomobileDTO | MessageDTO) =>
-        {
-          if ('targa' in response)
+      this.carService.updateCar(carToUpdate)
+        .pipe(takeUntil(this.destroy$))
+        .subscribe({
+          next: (response: AutomobileDTO | MessageDTO) =>
           {
-            this.successMessage = `Automobile ${response.marca} ${response.modello} modificata con successo!`;
-            this.closeForm();
-            this.fetchCars();
-          }
-          else if ('message' in response)
+            if ('targa' in response)
+            {
+              this.successMessage = `Automobile ${response.marca} ${response.modello} modificata con successo!`;
+              this.closeForm();
+              this.fetchCarsAndRentals();
+            }
+            else if (response && 'message' in response)
+            {
+              this.errorMessage = response.message;
+            }
+            else
+            {
+              this.errorMessage = 'Risposta inattesa dal server durante la modifica.';
+            }
+          },
+          error: (err: HttpErrorResponse) =>
           {
-            this.errorMessage = response.message;
+            this.errorMessage = err.message;
+            console.error('Errore durante la modifica dell\'automobile:', err);
           }
-          else
-          {
-            this.errorMessage = 'Risposta inattesa dal server durante la modifica.';
-          }
-        },
-        error: (err: HttpErrorResponse) =>
-        {
-          this.errorMessage = `Errore durante la modifica dell\'automobile: ${err.status} - ${err.error?.message || err.message || 'Errore sconosciuto'}`;
-        }
-      });
+        });
     }
   }
 
@@ -320,26 +361,29 @@ export class AdminCarManagementComponent implements OnInit
     this.clearMessages();
     if (this.fotoRequest.targa && this.fotoRequest.path)
     {
-      this.carService.addFoto(this.fotoRequest).subscribe({
-        next: () =>
-        {
-          this.successMessage = 'Foto aggiunta con successo!';
-          this.fotoRequest.path = '';
-          this.fetchCars();
-          if (this.selectedCar && this.selectedCar.targa === this.fotoRequest.targa)
+      this.carService.addFoto(this.fotoRequest)
+        .pipe(takeUntil(this.destroy$))
+        .subscribe({
+          next: () =>
           {
-            const updatedCar = this.allCars.find(c => c.targa === this.selectedCar?.targa);
-            if (updatedCar)
+            this.successMessage = 'Foto aggiunta con successo!';
+            this.fotoRequest.path = '';
+            this.fetchCarsAndRentals();
+            if (this.selectedCar && this.selectedCar.targa === this.fotoRequest.targa)
             {
-              this.selectedCar = { ...updatedCar };
+              const updatedCar = this.allCars.find(c => c.targa === this.selectedCar?.targa);
+              if (updatedCar)
+              {
+                this.selectedCar = { ...updatedCar };
+              }
             }
+          },
+          error: (err: HttpErrorResponse) =>
+          {
+            this.errorMessage = err.message;
+            console.error('Errore durante l\'aggiunta della foto:', err);
           }
-        },
-        error: (err: HttpErrorResponse) =>
-        {
-          this.errorMessage = `Errore durante l\'aggiunta della foto: ${err.status} - ${err.error?.message || err.message || 'Errore sconosciuto'}`;
-        }
-      });
+        });
     }
     else
     {
@@ -350,75 +394,93 @@ export class AdminCarManagementComponent implements OnInit
   deleteFoto(targa: string, path: string): void
   {
     this.clearMessages();
-    if (confirm(`Sei sicuro di voler eliminare la foto ${path} dall'automobile ${targa}?`))
-    {
-      const request: FotoRequest = { targa: targa, path: path };
-      this.carService.deleteFoto(request).subscribe({
-        next: () =>
-        {
-          this.successMessage = 'Foto eliminata con successo!';
-          this.fetchCars();
-          if (this.selectedCar && this.selectedCar.targa === targa)
-          {
-            const updatedCar = this.allCars.find(c => c.targa === targa);
-            if (updatedCar)
+    const dialogRef = this.dialog.open(ConfirmationDialogComponent, {
+      width: '350px',
+      data: {
+        title: 'Conferma Eliminazione Foto',
+        message: `Sei sicuro di voler eliminare la foto ${path} dall'automobile ${targa}?`
+      }
+    });
+
+    dialogRef.afterClosed().pipe(takeUntil(this.destroy$)).subscribe(result => {
+      if (result) {
+        const fotoRequestToDelete: FotoRequest = { targa: targa, path: path };
+        this.carService.deleteFoto(fotoRequestToDelete)
+          .pipe(takeUntil(this.destroy$))
+          .subscribe({
+            next: () =>
             {
-              this.selectedCar = { ...updatedCar };
-            }
-            else
+              this.successMessage = 'Foto eliminata con successo!';
+              this.fetchCarsAndRentals();
+              if (this.selectedCar && this.selectedCar.targa === targa)
+              {
+                const updatedCar = this.allCars.find(c => c.targa === targa);
+                if (updatedCar)
+                {
+                  this.selectedCar = { ...updatedCar };
+                }
+                else
+                {
+                  this.selectedCar = null;
+                }
+              }
+            },
+            error: (err: HttpErrorResponse) =>
             {
-              this.selectedCar = null;
+              this.errorMessage = err.message;
+              console.error('Errore durante l\'eliminazione della foto:', err);
             }
-          }
-        },
-        error: (err: HttpErrorResponse) =>
-        {
-          this.errorMessage = `Errore durante l\'eliminazione della foto: ${err.status} - ${err.error?.message || err.message || 'Errore sconosciuto'}`;
-        }
-      });
-    }
+          });
+      }
+    });
   }
 
   deleteCar(targa: string): void
   {
     this.clearMessages();
-    if (confirm(`Sei sicuro di voler eliminare l'automobile con targa ${targa}?`))
-    {
-      this.carService.deleteCar(targa).subscribe({
-        next: (response: string) =>
-        {
-          if (response)
-          {
-            try
-            {
-              const messageDTO: MessageDTO = JSON.parse(response);
-              if (messageDTO.code === 200)
-              {
-                this.successMessage = messageDTO.message;
-              }
-              else
-              {
-                this.errorMessage = messageDTO.message;
-              }
-            }
-            catch (e)
-            {
-              this.successMessage = `Automobile ${targa} eliminata con successo.`;
-            }
-          }
-          else
-          {
-            this.successMessage = `Automobile ${targa} eliminata con successo (risposta vuota dal server).`;
-          }
-          this.fetchCars();
-          this.closeForm();
-        },
-        error: (err: HttpErrorResponse) =>
-        {
-          this.errorMessage = `Errore durante l'eliminazione dell'automobile: ${err.status} - ${err.error?.message || err.message || 'Errore sconosciuto'}`;
+
+    if (this.hasAssociatedRentals(targa)) {
+      this.errorMessage = 'Impossibile eliminare: l\'auto ha noleggi associati.';
+      return;
+    }
+
+    const dialogRef = this.dialog.open(ConfirmationDialogComponent,
+      {
+        width: '350px',
+        data: {
+          title: 'Conferma Eliminazione Auto',
+          message: `Sei sicuro di voler eliminare l'automobile con targa ${targa}?`
         }
       });
-    }
+
+    dialogRef.afterClosed().pipe(takeUntil(this.destroy$)).subscribe(result =>
+    {
+      if (result) {
+        this.isLoading = true;
+        this.carService.deleteCar(targa)
+          .pipe(takeUntil(this.destroy$))
+          .subscribe({
+            next: (response: any) =>
+            {
+              this.successMessage = response || `Automobile ${targa} eliminata con successo.`;
+              this.fetchCarsAndRentals();
+              this.closeForm();
+              this.isLoading = false;
+            },
+            error: (err: Error) =>
+            {
+              this.isLoading = false;
+              this.errorMessage = err.message;
+              console.error('Errore durante l\'eliminazione dell\'automobile:', err);
+            }
+          });
+      }
+    });
+  }
+
+  hasAssociatedRentals(targa: string): boolean
+  {
+    return this.allRentals.some(rental => rental.automobileDTO.targa === targa);
   }
 }
 

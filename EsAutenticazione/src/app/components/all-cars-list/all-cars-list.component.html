@@ -12,6 +12,9 @@
     <div *ngIf="errorMessage" class="alert alert-danger text-center my-4 animate-fade-in" role="alert">
       <mat-icon class="align-middle me-2">error_outline</mat-icon> {{ errorMessage }}
     </div>
+    <div *ngIf="successMessage" class="alert alert-success text-center my-4 animate-fade-in" role="alert">
+      <mat-icon class="align-middle me-2">check_circle_outline</mat-icon> {{ successMessage }}
+    </div>
 
     <div *ngIf="!isLoading && allCars.length > 0" class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
       <div class="col" *ngFor="let car of allCars">
@@ -40,10 +43,14 @@
             </button>
 
             <ng-container *ngIf="authService.isAdmin()">
-              <button mat-flat-button color="accent" class="ms-2" (click)="editCar(car)">
+              <button mat-flat-button color="accent" class="ms-2" (click)="editCar(car)"
+                      [disabled]="hasAssociatedRentals(car.targa)"
+                      [matTooltip]="hasAssociatedRentals(car.targa) ? 'Impossibile modificare: l\'auto ha noleggi associati.' : 'Modifica Auto'">
                 <mat-icon>edit</mat-icon> Modifica
               </button>
-              <button mat-flat-button color="warn" class="ms-2" (click)="deleteCar(car.targa)">
+              <button mat-flat-button color="warn" class="ms-2" (click)="deleteCar(car.targa)"
+                      [disabled]="hasAssociatedRentals(car.targa)"
+                      [matTooltip]="hasAssociatedRentals(car.targa) ? 'Impossibile eliminare: l\'auto ha noleggi associati.' : 'Elimina Auto'">
                 <mat-icon>delete</mat-icon> Elimina
               </button>
             </ng-container>
