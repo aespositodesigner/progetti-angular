@@ -8,8 +8,8 @@ import { AuthService } from '../../services/auth.service';
 import { Ruolo } from '../../models/ruolo.enum';
 import { MatDialog } from '@angular/material/dialog';
 import { ConfirmationDialogComponent } from '../confirmation-dialog/confirmation-dialog.component';
-import {MergeNoleggio} from "../../models/merge-noleggio";
-
+import { MergeNoleggio } from "../../models/merge-noleggio";
+import {CarDetailsDialogComponent} from "../car-details-dialog/car-details-dialog.component";
 
 @Component({
   selector: 'app-car-list',
@@ -34,13 +34,13 @@ export class CarListComponent implements OnInit
     private carService: CarService,
     private router: Router,
     private authService: AuthService,
-    public dialog: MatDialog
+    public dialog: MatDialog // MatDialog è già iniettato
   ) { }
 
   ngOnInit(): void
   {
     this.isLoading = false;
-    this.isUserLoggedIn = this.authService.isLoggedIn() && this.authService.hasRole(Ruolo.UTENTE_STANDARD);
+    this.isUserLoggedIn = this.authService.isLoggedIn();
   }
 
   onStartDateChange(event: MatDatepickerInputEvent<Date>): void
@@ -138,14 +138,30 @@ export class CarListComponent implements OnInit
     return this.cars.slice(startIndex, startIndex + this.itemsPerPage);
   }
 
+  viewCarDetails(car: AutomobileDTO): void
+  {
+    this.dialog.open(CarDetailsDialogComponent,
+      {
+      width: '850px',
+      maxWidth: '90vw',
+      data: car
+    });
+  }
+
+
   onRentCar(car: AutomobileDTO): void
   {
     this.clearMessages();
 
-    if (!this.isUserLoggedIn)
+    if (!this.authService.isLoggedIn())
     {
-      this.errorMessage = 'Devi essere loggato come utente standard per noleggiare un\'auto.';
+      this.errorMessage = 'Devi essere loggato per noleggiare un\'auto.';
       this.router.navigate(['/login']);
+      return;
+    }
+
+    if (!this.authService.hasRole(Ruolo.UTENTE_STANDARD)) {
+      this.errorMessage = 'Solo gli utenti standard possono noleggiare un\'auto.';
       return;
     }
 
@@ -173,11 +189,11 @@ export class CarListComponent implements OnInit
 
         const rentalRequest: MergeNoleggio =
           {
-          idAutomobile: car.id!,
-          targa: car.targa,
-          dataInizio: this.formatDateForBackend(this.startDate!),
-          dataFine: this.formatDateForBackend(this.endDate!)
-        };
+            idAutomobile: car.id!,
+            targa: car.targa,
+            dataInizio: this.formatDateForBackend(this.startDate!),
+            dataFine: this.formatDateForBackend(this.endDate!)
+          };
 
         this.carService.rentCar(rentalRequest).subscribe({
           next: (response) =>

@@ -312,7 +312,8 @@ export class AdminCarManagementComponent implements OnInit, AfterViewInit, OnDes
     this.clearMessages();
     if (this.selectedCar)
     {
-      if (this.hasAssociatedRentals(this.selectedCar.targa)) {
+      if (this.hasAssociatedRentals(this.selectedCar.targa))
+      {
         this.errorMessage = 'Impossibile modificare: l\'auto ha noleggi associati.';
         return;
       }
@@ -347,9 +348,9 @@ export class AdminCarManagementComponent implements OnInit, AfterViewInit, OnDes
               this.errorMessage = 'Risposta inattesa dal server durante la modifica.';
             }
           },
-          error: (err: HttpErrorResponse) =>
+          error: (err: any) =>
           {
-            this.errorMessage = err.message;
+            this.errorMessage = `Errore di comunicazione: ${err.message || 'Verifica la connessione o il server.'}`;
             console.error('Errore durante la modifica dell\'automobile:', err);
           }
         });

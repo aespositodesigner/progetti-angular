@@ -1,0 +1,72 @@
+.dialog-card
+{
+  max-width: 850px;
+  width: 90vw;
+  max-height: 90vh;
+  border-radius: 12px;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.mat-card-content
+{
+  flex-grow: 1;
+  overflow-y: auto;
+  padding-right: 15px;
+}
+
+@keyframes fadeInScale
+{
+  from
+  {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to
+  {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-fade-in-scale
+{
+  animation: fadeInScale 0.3s ease-out forwards;
+}
+
+.photo-gallery
+{
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1rem;
+}
+
+.photo-item
+{
+  position: relative;
+  overflow: hidden;
+  border-radius: 0.5rem;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  height: 160px;
+}
+
+.photo-item img
+{
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.3s ease-in-out;
+}
+
+.photo-item img:hover {
+  transform: scale(1.05);
+}
+
+@media (max-width: 768px) {
+  .photo-item {
+    height: 120px;
+  }
+}

@@ -6,6 +6,10 @@ import { Router } from '@angular/router';
 import { HttpErrorResponse } from "@angular/common/http";
 import { forkJoin } from 'rxjs';
 import { RentalService } from '../../services/rental.service';
+import { MatDialog } from '@angular/material/dialog';
+import {ConfirmationDialogComponent} from "../confirmation-dialog/confirmation-dialog.component";
+import {CarDetailsDialogComponent} from "../car-details-dialog/car-details-dialog.component";
+
 
 @Component({
   selector: 'app-all-cars-list',
@@ -25,7 +29,8 @@ export class AllCarsListComponent implements OnInit
     private carService: CarService,
     public authService: AuthService,
     private router: Router,
-    private rentalService: RentalService
+    private rentalService: RentalService,
+    private dialog: MatDialog
   ) { }
 
   ngOnInit(): void
@@ -85,8 +90,12 @@ export class AllCarsListComponent implements OnInit
 
   viewCarDetails(car: AutomobileDTO): void
   {
-    console.log('Visualizza dettagli per auto:', car);
-    console.log(`Dettagli Auto:\nMarca: ${car.marca}\nModello: ${car.modello}\nTarga: ${car.targa}\nPrezzo: ${car.prezzo} EUR/giorno`);
+    this.dialog.open(CarDetailsDialogComponent,
+      {
+        width: '850px',
+        maxWidth: '90vw',
+        data: car
+      });
   }
 
   editCar(car: AutomobileDTO): void
@@ -97,27 +106,40 @@ export class AllCarsListComponent implements OnInit
 
   deleteCar(targa: string): void
   {
+    this.clearMessages();
+
     if (this.hasAssociatedRentals(targa))
     {
       this.errorMessage = 'Impossibile eliminare: l\'auto ha noleggi associati.';
       return;
     }
 
-    if (confirm(`Sei sicuro di voler eliminare l'auto con targa ${targa}?`))
-    {
-      this.carService.deleteCar(targa).subscribe({
-        next: (response: any) =>
-        {
-          this.successMessage = response || `Automobile ${targa} eliminata con successo.`;
-          this.fetchAllCarsAndRentals();
-        },
-        error: (err: Error) =>
-        {
-          this.errorMessage = err.message;
-          console.error('Errore deleteCar:', err);
-        }
-      });
-    }
+    const dialogRef = this.dialog.open(ConfirmationDialogComponent, {
+      width: '350px',
+      data: {
+        title: 'Conferma Eliminazione Auto',
+        message: `Sei sicuro di voler eliminare l'auto con targa ${targa}?`
+      }
+    });
+
+    dialogRef.afterClosed().subscribe(result => {
+      if (result) { // Se l'utente ha confermato (result è true)
+        this.carService.deleteCar(targa).subscribe({
+          next: (response: any) =>
+          {
+            this.successMessage = response || `Automobile ${targa} eliminata con successo.`;
+            this.fetchAllCarsAndRentals(); // Ricarica la lista dopo l'eliminazione
+          },
+          error: (err: Error) =>
+          {
+            this.errorMessage = err.message;
+            console.error('Errore deleteCar:', err);
+          }
+        });
+      } else {
+        this.successMessage = 'Eliminazione annullata.'; // Messaggio se l'utente annulla
+      }
+    });
   }
 
   rentCar(car: AutomobileDTO): void
@@ -126,7 +148,14 @@ export class AllCarsListComponent implements OnInit
     this.router.navigate(['/user/rent-car'], { queryParams: { targa: car.targa } });
   }
 
-  hasAssociatedRentals(targa: string): boolean {
+  hasAssociatedRentals(targa: string): boolean
+  {
     return this.allRentals.some(rental => rental.automobileDTO.targa === targa);
+  }
+
+  clearMessages(): void
+  {
+    this.successMessage = '';
+    this.errorMessage = '';
   }
 }

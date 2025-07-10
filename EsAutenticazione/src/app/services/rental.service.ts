@@ -36,10 +36,30 @@ export class RentalService
     return this.http.post<NoleggioDTO[] | MessageDTO>(RENTAL_API.FIND_ALL_NOLEGGI_BY_DATA, request, { headers });
   }
 
-  deleteRental(id: number): Observable<MessageDTO>
+  deleteRental(id: number): Observable<string>
   {
     const headers = this.getAuthHeaders();
-    return this.http.delete<MessageDTO>(`${RENTAL_API.ELIMINA_NOLEGGIO_BY_ID}${id}`, { headers });
+    return this.http.delete(`${RENTAL_API.ELIMINA_NOLEGGIO_BY_ID}${id}`, { headers, responseType: 'text' })
+      .pipe(
+        catchError((error: HttpErrorResponse) =>
+        {
+          let errorMessage = 'Errore durante l\'eliminazione del noleggio.';
+          if (error.error && typeof error.error === 'string')
+          {
+            errorMessage = error.error;
+          }
+          else if (error.error && error.error.message)
+          {
+            errorMessage = error.error.message;
+          }
+          else if (error.status === 401 || error.status === 403)
+          {
+            errorMessage = 'Non autorizzato ad eliminare noleggi.';
+          }
+          console.error('Errore deleteRental:', error);
+          return of(errorMessage);
+        })
+      );
   }
 
   getAllRentalsAdmin(): Observable<NoleggioDTO[] | MessageDTO>

@@ -34,6 +34,7 @@ import { ConfirmationDialogComponent } from './components/confirmation-dialog/co
 import {MatTooltipModule} from "@angular/material/tooltip";
 import { UserRentalsListComponent } from './components/user-rentals-list/user-rentals-list.component';
 import {MatExpansionModule} from "@angular/material/expansion";
+import { CarDetailsDialogComponent } from './components/car-details-dialog/car-details-dialog.component';
 
 @NgModule({
   declarations: [
@@ -49,6 +50,7 @@ import {MatExpansionModule} from "@angular/material/expansion";
     AdminRentalsManagementComponent,
     ConfirmationDialogComponent,
     UserRentalsListComponent,
+    CarDetailsDialogComponent,
   ],
   imports: [
     BrowserModule,

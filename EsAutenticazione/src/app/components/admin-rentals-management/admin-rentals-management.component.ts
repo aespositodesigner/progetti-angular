@@ -7,13 +7,16 @@ import { MatDatepickerInputEvent } from '@angular/material/datepicker';
 import { NoleggioDTO, MessageDTO, DateControllerRequest } from '../../models/automobile.interface';
 import { RentalService } from '../../services/rental.service';
 import { AuthService } from '../../services/auth.service';
+import { MatDialog } from '@angular/material/dialog';
+import {ConfirmationDialogComponent} from "../confirmation-dialog/confirmation-dialog.component";
 
 @Component({
   selector: 'app-admin-rentals-management',
   templateUrl: './admin-rentals-management.component.html',
   styleUrls: ['./admin-rentals-management.component.css']
 })
-export class AdminRentalsManagementComponent implements OnInit, AfterViewInit {
+export class AdminRentalsManagementComponent implements OnInit, AfterViewInit
+{
   displayedColumns: string[] = [
     'idNoleggio',
     'automobile',
@@ -40,14 +43,17 @@ export class AdminRentalsManagementComponent implements OnInit, AfterViewInit {
   itemsPerPage: number = 5;
   currentPage: number = 0;
   totalItems: number = 0;
+  private dataSource: any;
 
   constructor(
     private rentalService: RentalService,
     private authService: AuthService,
-    private router: Router
+    private router: Router,
+    public dialog: MatDialog
   ) { }
 
-  ngOnInit(): void {
+  ngOnInit(): void
+  {
     if (!this.authService.isAdmin())
     {
       this.errorMessage = 'Accesso non autorizzato. Solo gli amministratori possono gestire i noleggi.';
@@ -92,9 +98,9 @@ export class AdminRentalsManagementComponent implements OnInit, AfterViewInit {
 
       const request: DateControllerRequest =
         {
-        dataInizio: this.formatDate(this.startDate),
-        dataFine: this.formatDate(this.endDate)
-      };
+          dataInizio: this.formatDate(this.startDate),
+          dataFine: this.formatDate(this.endDate)
+        };
 
       this.rentalService.getRentalsByDateRange(request).subscribe({
         next: (response) =>
@@ -151,7 +157,7 @@ export class AdminRentalsManagementComponent implements OnInit, AfterViewInit {
     const startIndex = this.currentPage * this.itemsPerPage;
     const filteredData = this.allRentals.filter(rental =>
     {
-      const filterValue = (this.paginator as any)?._inputElement?.value || '';
+      const filterValue = (document.getElementById('rentalFilterInput') as HTMLInputElement)?.value || '';
       const searchStr = (rental.idNoleggio + ' ' + rental.automobileDTO.marca + ' ' + rental.automobileDTO.modello + ' ' + rental.automobileDTO.targa + ' ' + rental.utente.username).toLowerCase();
       return searchStr.includes(filterValue.toLowerCase());
     });
@@ -163,28 +169,36 @@ export class AdminRentalsManagementComponent implements OnInit, AfterViewInit {
   deleteRental(idNoleggio: number): void
   {
     this.clearMessages();
-    if (confirm(`Sei sicuro di voler eliminare il noleggio con ID ${idNoleggio}?`))
+    const dialogRef = this.dialog.open(ConfirmationDialogComponent,
     {
-      this.rentalService.deleteRental(idNoleggio).subscribe({
-        next: (response: MessageDTO) =>
-        {
-          if (response.code === 200)
+      width: '350px',
+      data: {
+        title: 'Conferma Eliminazione Noleggio',
+        message: `Sei sicuro di voler eliminare il noleggio con ID ${idNoleggio}?`
+      }
+    });
+
+    dialogRef.afterClosed().subscribe(result => {
+      if (result)
+      {
+        this.rentalService.deleteRental(idNoleggio).subscribe({
+          next: (response: string) =>
           {
-            this.successMessage = response.message || 'Noleggio eliminato con successo!';
+            this.successMessage = response || 'Noleggio eliminato con successo!';
             this.checkAndFetchRentals();
-          }
-          else
+          },
+          error: (err: any) =>
           {
-            this.errorMessage = response.message || 'Errore durante l\'eliminazione del noleggio.';
+            this.errorMessage = err.message || 'Errore durante l\'eliminazione del noleggio.';
+            console.error('Errore deleteRental:', err);
           }
-        },
-        error: (err) =>
-        {
-          this.errorMessage = 'Errore di rete o server durante l\'eliminazione del noleggio.';
-          console.error('Errore deleteRental:', err);
-        }
-      });
-    }
+        });
+      }
+      else
+      {
+        this.successMessage = 'Eliminazione annullata.';
+      }
+    });
   }
 
   applyFilter(event: Event)
