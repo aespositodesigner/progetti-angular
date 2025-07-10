@@ -1,0 +1,163 @@
+@import '@angular/material/prebuilt-themes/indigo-pink.css';
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+html, body
+{
+  height: 100%;
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  background-color: #f8f9fa;
+  color: #212529;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  box-sizing: border-box;
+}
+
+*, *::before, *::after
+{
+  box-sizing: inherit;
+}
+
+.snackbar-success
+{
+  background-color: #28a745 !important;
+  color: white !important;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.snackbar-error
+{
+  background-color: #dc3545 !important;
+  color: white !important;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.custom-navbar-animation
+{
+  animation: slideDownFadeIn 0.8s ease-out forwards;
+}
+
+@keyframes slideDownFadeIn
+{
+  from
+  {
+    opacity: 0;
+    transform: translateY(-50px);
+  }
+  to
+  {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.custom-main-content-animation
+{
+  animation: fadeIn 1s ease-out forwards;
+}
+
+@keyframes fadeIn
+{
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.custom-footer-animation
+{
+  animation: slideUpFadeIn 0.8s ease-out forwards;
+}
+
+@keyframes slideUpFadeIn
+{
+  from
+  {
+    opacity: 0;
+    transform: translateY(50px);
+  }
+  to
+  {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hover-link-animation
+{
+  position: relative;
+  overflow: hidden;
+  transition: color 0.3s ease-in-out;
+}
+
+.hover-link-animation::before
+{
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background-color: #007bff;
+  transform: translateX(-100%);
+  transition: transform 0.3s ease-in-out;
+}
+
+.hover-link-animation:hover::before {
+  transform: translateX(0);
+}
+
+mat-card
+{
+  border-radius: 12px !important;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1) !important;
+  transition: all 0.3s ease-in-out;
+}
+
+mat-card:hover
+{
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15) !important;
+}
+
+mat-form-field .mat-form-field-wrapper {
+  padding-bottom: 0.5em !important;
+}
+
+a
+{
+  color: #007bff;
+  text-decoration: none;
+  transition: color 0.2s ease-in-out;
+}
+a:hover
+{
+  color: #0056b3;
+  text-decoration: underline;
+}
+
+.animate-button-pop
+{
+  transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+}
+.animate-button-pop:hover
+{
+  transform: scale(1.02);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+}
+.animate-button-pop:active
+{
+  transform: scale(0.98);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+@media (max-width: 600px)
+{
+  mat-card
+  {
+    padding: 20px !important;
+  }
+  .mat-card-title
+  {
+    font-size: 1.5rem !important;
+  }
+}
