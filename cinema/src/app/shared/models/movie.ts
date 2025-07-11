@@ -63,3 +63,9 @@ export interface FilmConSpettacoli
   film: Film;
   spettacoli: Spettacolo[];
 }
+
+export interface ModificaPrezzoBigliettoRequest
+{
+  spettacoloId: number;
+  nuovoPrezzo: number;
+}

@@ -1,5 +1,4 @@
 import { NgModule } from '@angular/core';
-
 import {CommonModule} from "@angular/common";
 import { HomePageComponent } from './features/home/home-page/home-page.component';
 import { AdminDashboardComponent } from './features/admin/admin-dashboard/admin-dashboard.component';
@@ -8,12 +7,10 @@ import { ClienteDashboardComponent } from './features/cliente/cliente-dashboard/
 
 @NgModule({
   declarations: [
-
-  
     HomePageComponent,
-        AdminDashboardComponent,
-        EmployeeDashboardComponent,
-        ClienteDashboardComponent
+    AdminDashboardComponent,
+    EmployeeDashboardComponent,
+    ClienteDashboardComponent
   ],
   imports: [
     CommonModule,
